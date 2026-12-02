@@ -64,6 +64,13 @@ function assetsFor(entry) {
 }
 const mainAssets = assetsFor('index.html')
 
+// The VAB logo intro's 3D scene and Three.js: the inline script in index.html preloads them
+// on visits where the intro will play, so they are not queued behind the hero images.
+const INTRO_SCENE = 'src/intro/VABLogoScene.ts'
+if (!manifest[INTRO_SCENE]) throw new Error(`No build chunk for ${INTRO_SCENE}`)
+const introModules = assetsFor(INTRO_SCENE).js.map((f) => `/${f}`)
+if (!template.includes("'__VAB_INTRO_MODULES__'")) throw new Error('index.html: intro preload placeholder missing')
+
 const CHAT_LOADER = '<script src="/assets/js/easy-peasy-chat.js" defer></script>'
 const written = []
 for (const route of server.ROUTES) {
@@ -75,6 +82,7 @@ for (const route of server.ROUTES) {
     ...page.js.filter((f) => !mainAssets.js.includes(f)).map((f) => `<link rel="modulepreload" href="/${f}">`),
   ].join('\n    ')
   const out = template
+    .replace("'__VAB_INTRO_MODULES__'", `'${introModules.join(',')}'`)
     .replace('<html lang="en">', `<html lang="${lang}">`)
     .replace('<!--app-analytics-->', analyticsHtml)
     .replace('<!--app-head-->', `${headHtml}\n    ${preload}`)

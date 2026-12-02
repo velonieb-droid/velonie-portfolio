@@ -35,6 +35,18 @@
             })
             // Failsafe: if the app never takes over, the hero entrance still plays.
             setTimeout(release, 4000)
+            // Fetch the intro's 3D scripts now, at high priority, before the page's images fill
+            // the connection (scripts/build.mjs fills in their hashed URLs; nothing in dev).
+            var intro = '__VAB_INTRO_MODULES__'
+            if (intro.charAt(0) === '/') {
+              intro.split(',').forEach(function (href) {
+                var l = document.createElement('link')
+                l.rel = 'modulepreload'
+                l.href = href
+                l.setAttribute('fetchpriority', 'high')
+                document.head.appendChild(l)
+              })
+            }
           }
         } catch (e) {}
       })(document.documentElement)
