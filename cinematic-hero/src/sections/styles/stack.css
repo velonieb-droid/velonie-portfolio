@@ -1,0 +1,229 @@
+/* Technology ecosystem */
+.stack__layout {
+  display: grid;
+  gap: clamp(2rem, 1rem + 3vw, 4rem);
+  align-items: center;
+}
+
+@media (min-width: 1000px) {
+  .stack__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.eco {
+  --r: 41%;
+  position: relative;
+  width: min(100%, 34rem);
+  aspect-ratio: 1;
+  justify-self: center;
+}
+
+.eco__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.eco__orbit {
+  fill: none;
+  stroke: rgb(var(--c-ice-rgb) / 0.14);
+  stroke-width: 0.4;
+  stroke-dasharray: 1.5 2.5;
+}
+
+.eco__orbit--inner {
+  stroke: rgb(var(--c-cyan-rgb) / 0.25);
+  stroke-dasharray: none;
+  animation: orbit-spin 40s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes orbit-spin {
+  to { rotate: 360deg; }
+}
+
+.eco__spoke {
+  stroke: rgb(var(--c-ice-rgb) / 0.18);
+  stroke-width: 0.5;
+  stroke-dasharray: 100;
+  transition: stroke 0.4s ease, stroke-width 0.4s ease;
+}
+
+.eco__spoke.is-active {
+  stroke: var(--c-cyan);
+  stroke-width: 0.9;
+  filter: drop-shadow(0 0 2px var(--c-cyan));
+  stroke-dasharray: 6 4;
+  animation: spoke-flow 1.6s linear infinite;
+}
+
+@keyframes spoke-flow {
+  to { stroke-dashoffset: -20; }
+}
+
+.eco__hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-content: center;
+  width: 26%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 1px solid rgb(var(--c-cyan-rgb) / 0.5);
+  background: radial-gradient(circle at 35% 30%, rgb(var(--c-electric-rgb) / 0.7), #061730 75%);
+  box-shadow: 0 0 0 10px rgb(var(--c-electric-rgb) / 0.08), 0 0 60px rgb(var(--c-electric-rgb) / 0.55);
+  text-align: center;
+}
+
+.eco__hub span {
+  color: var(--c-white);
+  font: 600 clamp(0.6rem, 0.5rem + 0.35vw, 0.78rem)/1.35 var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eco__nodes {
+  position: absolute;
+  inset: 0;
+}
+
+.eco__node {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid rgb(var(--c-ice-rgb) / 0.25);
+  border-radius: 999px;
+  background: #07182e;
+  color: var(--c-text-soft);
+  font: 600 0.86rem/1 var(--font-display);
+  white-space: nowrap;
+  cursor: pointer;
+  /* place on the ring, keep text upright */
+  transform: translate(-50%, -50%) rotate(var(--a)) translateX(calc(var(--eco-size, 17rem) * 0.82)) rotate(calc(var(--a) * -1));
+  transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.4s ease;
+}
+
+.eco {
+  --eco-size: min(41vw, 17rem);
+}
+
+@media (max-width: 999px) {
+  .eco {
+    --eco-size: min(36vw, 14.5rem);
+  }
+}
+
+.eco__node:hover {
+  color: var(--c-white);
+  border-color: rgb(var(--c-cyan-rgb) / 0.6);
+}
+
+.eco__node[aria-pressed='true'] {
+  color: #fff;
+  border-color: var(--c-cyan);
+  background: linear-gradient(180deg, rgb(var(--c-electric-rgb) / 0.85), rgb(var(--c-electric-rgb) / 0.5));
+  box-shadow: 0 0 30px -4px rgb(var(--c-cyan-rgb) / 0.8);
+}
+
+.stack__detail {
+  padding: clamp(1.4rem, 1.1rem + 1vw, 2.2rem);
+  border: 1px solid var(--glass-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  box-shadow: var(--shadow-card);
+  animation: explorer-in 0.5s var(--ease-out);
+}
+
+.stack__title {
+  margin: 0 0 0.75rem;
+  color: var(--c-white);
+  font: 640 var(--fs-h3)/1.2 var(--font-display);
+}
+
+.stack__copy {
+  margin: 0 0 1.4rem;
+  color: var(--c-text-soft);
+  font: 400 var(--fs-body)/1.65 var(--font-text);
+}
+
+.stack__items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.75rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.stack__items li {
+  animation: item-pop 0.45s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 0.05s);
+}
+
+.stack__items .tech-logo {
+  min-height: 2.1rem;
+  padding: 0 0.9rem;
+  border: 1px solid rgb(var(--c-ice-rgb) / 0.18);
+  border-radius: 999px;
+  background: rgb(4 12 24 / 0.5);
+}
+
+@keyframes item-pop {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+
+.stack__source {
+  margin: 0;
+  color: var(--c-text-faint);
+  font: 400 0.8rem/1.4 var(--font-text);
+}
+
+/* Small screens: the ring becomes a chip row; the hub hides */
+@media (max-width: 640px) {
+  .eco {
+    aspect-ratio: auto;
+    width: 100%;
+  }
+
+  .eco__lines,
+  .eco__hub {
+    display: none;
+  }
+
+  .eco__nodes {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .eco__node {
+    position: static;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eco__orbit--inner,
+  .eco__spoke.is-active,
+  .stack__items li,
+  .stack__detail { animation: none; }
+}
+
+html[data-motion='paused'] .eco__orbit--inner,
+html[data-motion='paused'] .eco__spoke.is-active,
+html[data-motion='paused'] .stack__items li,
+html[data-motion='paused'] .stack__detail {
+  animation: none;
+}

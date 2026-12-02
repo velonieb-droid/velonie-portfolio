@@ -1,0 +1,279 @@
+/* Projects: filterable index + featured detail view */
+.projects__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+}
+
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding: 0 0.6rem 0 1rem;
+  border: 1px solid rgb(var(--c-ice-rgb) / 0.16);
+  border-radius: 999px;
+  background: rgb(9 38 74 / 0.35);
+  color: var(--c-text-soft);
+  font: 600 0.88rem/1 var(--font-display);
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.filter:hover {
+  color: var(--c-white);
+  border-color: rgb(var(--c-cyan-rgb) / 0.45);
+}
+
+.filter[aria-pressed='true'] {
+  color: #fff;
+  border-color: rgb(var(--c-cyan-rgb) / 0.7);
+  background: rgb(var(--c-electric-rgb) / 0.4);
+}
+
+.filter__count {
+  display: grid;
+  place-items: center;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: rgb(4 12 24 / 0.6);
+  color: var(--c-ice);
+  font: 700 0.74rem/1 var(--font-display);
+}
+
+.projects__explorer {
+  display: grid;
+  gap: clamp(1.25rem, 1rem + 1vw, 2rem);
+}
+
+@media (min-width: 1000px) {
+  .projects__explorer {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+  }
+
+  .pdetail {
+    position: sticky;
+    top: calc(var(--nav-h) + 1.5rem);
+  }
+}
+
+.projects__index {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.projects__index li {
+  animation: pindex-in 0.5s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 0.05s);
+}
+
+@keyframes pindex-in {
+  from {
+    opacity: 0;
+    translate: 0 0.6rem;
+  }
+}
+
+.pindex {
+  display: grid;
+  gap: 0.3rem;
+  width: 100%;
+  padding: 0.95rem 1.1rem;
+  border: 1px solid rgb(var(--c-ice-rgb) / 0.12);
+  border-radius: var(--radius-md);
+  background: rgb(6 20 38 / 0.6);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    translate 0.45s var(--ease-out);
+}
+
+.pindex:hover {
+  border-color: rgb(var(--c-cyan-rgb) / 0.4);
+  translate: 4px 0;
+}
+
+.pindex[aria-pressed='true'] {
+  border-color: rgb(var(--c-cyan-rgb) / 0.75);
+  background:
+    linear-gradient(90deg, rgb(var(--c-electric-rgb) / 0.28), rgb(9 38 74 / 0.5));
+  box-shadow: inset 3px 0 0 var(--c-cyan);
+}
+
+.pindex__client {
+  color: var(--c-text-faint);
+  font: 600 0.72rem/1.3 var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pindex__title {
+  color: var(--c-white);
+  font: 600 1rem/1.3 var(--font-display);
+}
+
+.pindex__status {
+  justify-self: start;
+  margin-top: 0.2rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font: 600 0.72rem/1.2 var(--font-text);
+}
+
+/* Status kinds stay visually distinct: research/proposals never look like delivered systems */
+.pindex__status--research,
+.pdetail__status--research { --st: 255 196 92; }
+.pindex__status--audit,
+.pdetail__status--audit { --st: 255 160 120; }
+.pindex__status--configuration,
+.pdetail__status--configuration { --st: 140 234 255; }
+.pindex__status--active,
+.pdetail__status--active { --st: 0 200 255; }
+.pindex__status--built,
+.pdetail__status--built { --st: 96 186 255; }
+.pindex__status--overview,
+.pdetail__status--overview { --st: 190 205 225; }
+
+.pindex__status {
+  border: 1px solid rgb(var(--st) / 0.45);
+  background: rgb(var(--st) / 0.1);
+  color: rgb(var(--st));
+}
+
+.pdetail {
+  padding: clamp(1.4rem, 1rem + 1.4vw, 2.4rem);
+  border: 1px solid var(--glass-border-strong);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(90% 60% at 100% 0%, rgb(var(--c-electric-rgb) / 0.18), transparent 60%),
+    var(--glass-bg);
+  box-shadow: var(--shadow-raised);
+  animation: pdetail-in 0.55s var(--ease-out);
+}
+
+@keyframes pdetail-in {
+  from {
+    opacity: 0;
+    translate: 1rem 0;
+  }
+}
+
+.pdetail__client {
+  margin: 0 0 0.6rem;
+  color: var(--c-cyan);
+  font: 700 0.74rem/1.3 var(--font-display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pdetail__title {
+  margin: 0 0 0.9rem;
+  color: var(--c-white);
+  font: 640 clamp(1.4rem, 1.1rem + 1vw, 2rem)/1.15 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.pdetail__summary {
+  margin: 0 0 1.25rem;
+  color: var(--c-text-soft);
+  font: 400 var(--fs-body)/1.65 var(--font-text);
+}
+
+.pdetail__tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+}
+
+.pdetail .flow {
+  margin-bottom: 1.25rem;
+}
+
+.pdetail__more {
+  margin-bottom: 1.25rem;
+  border-top: 1px solid rgb(var(--c-ice-rgb) / 0.1);
+}
+
+.pdetail__more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  color: var(--c-ice);
+  font: 600 0.9rem/1 var(--font-display);
+  cursor: pointer;
+  list-style: none;
+}
+
+.pdetail__more summary::-webkit-details-marker {
+  display: none;
+}
+
+.pdetail__list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pdetail__list li {
+  position: relative;
+  padding-left: 1.2rem;
+  color: var(--c-text-soft);
+  font: 400 0.96rem/1.55 var(--font-text);
+}
+
+.pdetail__list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 2px;
+  background: var(--c-cyan);
+  rotate: 45deg;
+}
+
+.pdetail__status {
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgb(var(--st) / 0.35);
+  border-radius: var(--radius-sm);
+  background: rgb(var(--st) / 0.06);
+}
+
+.pdetail__status p {
+  margin: 0;
+  color: var(--c-text-soft);
+  font: 400 0.92rem/1.55 var(--font-text);
+}
+
+.pdetail__status .pdetail__status-label {
+  margin-bottom: 0.4rem;
+  color: rgb(var(--st));
+  font: 700 0.8rem/1.3 var(--font-display);
+  letter-spacing: 0.04em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects__index li,
+  .pdetail { animation: none; }
+}
+
+html[data-motion='paused'] .projects__index li,
+html[data-motion='paused'] .pdetail {
+  animation: none;
+}

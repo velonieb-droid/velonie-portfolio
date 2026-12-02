@@ -1,0 +1,304 @@
+/* About + career story */
+.about__layout {
+  display: grid;
+  gap: clamp(2rem, 1rem + 3vw, 4.5rem);
+  align-items: center;
+}
+
+@media (min-width: 1000px) {
+  .about__layout {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+}
+
+.portrait {
+  position: relative;
+  margin: 0 auto;
+  width: min(100%, 27rem);
+  padding-top: 2rem;
+}
+
+.portrait__glow {
+  position: absolute;
+  inset: 8% 4% 18%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(var(--c-electric-rgb) / 0.55), transparent);
+  filter: blur(6px);
+}
+
+/* Founder cut-out on a stage ring, echoing the hero */
+.portrait::after {
+  content: '';
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 14%;
+  height: 16%;
+  border-radius: 50%;
+  border: 2px solid rgb(var(--c-cyan-rgb) / 0.55);
+  box-shadow: 0 0 30px rgb(var(--c-cyan-rgb) / 0.45), inset 0 0 30px rgb(var(--c-electric-rgb) / 0.5);
+  z-index: 0;
+}
+
+.portrait__img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(180deg, #000 70%, transparent 96%);
+}
+
+.portrait__card {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 0.35rem;
+  justify-items: start;
+  margin: -2.75rem 1rem 0;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--glass-border-strong);
+  border-radius: var(--radius-md);
+  background: rgb(6 20 38 / 0.92);
+  box-shadow: var(--shadow-raised);
+}
+
+.portrait__name {
+  color: var(--c-white);
+  font: 640 1.15rem/1.2 var(--font-display);
+}
+
+.portrait__role {
+  color: var(--c-text-soft);
+  font: 500 0.82rem/1.4 var(--font-text);
+}
+
+.about__cards {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 700px) {
+  .about__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.about__cards > .reveal {
+  height: 100%;
+}
+
+.about__card {
+  height: 100%;
+  padding: 1.4rem 1.5rem;
+}
+
+.about__card h3 {
+  margin: 0 0 0.6rem;
+  color: var(--c-ice);
+  font: 700 0.78rem/1.2 var(--font-display);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.about__card p {
+  margin: 0;
+  color: var(--c-text-soft);
+  font: 400 0.98rem/1.65 var(--font-text);
+}
+
+.about__location {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1.5rem 0 0;
+  color: var(--c-white);
+  font: 500 0.95rem/1.5 var(--font-text);
+}
+
+.about__location::before {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--c-cyan);
+  box-shadow: 0 0 0 4px rgb(var(--c-cyan-rgb) / 0.18);
+}
+
+/* Career timeline */
+.career__layout {
+  display: grid;
+  gap: clamp(1.5rem, 1rem + 2vw, 3rem);
+}
+
+@media (min-width: 1000px) {
+  .career__layout {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    align-items: start;
+  }
+}
+
+.career__track {
+  --track: linear-gradient(90deg, #6e86a8 0%, #6e86a8 55%, var(--c-electric) 78%, var(--c-cyan) 100%);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.career__track::before {
+  content: '';
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  top: 0.85rem;
+  height: 2px;
+  background: var(--track);
+  opacity: 0.85;
+}
+
+.career__node {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0 0 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--c-text-soft);
+  text-align: left;
+  cursor: pointer;
+}
+
+.career__dot {
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  border: 2px solid #6e86a8;
+  background: #061426;
+  transition: background-color 0.3s ease, box-shadow 0.4s ease, scale 0.4s var(--ease-out);
+}
+
+.career__node--digital .career__dot {
+  border-color: var(--c-cyan);
+}
+
+.career__node[aria-pressed='true'] .career__dot {
+  scale: 1.15;
+  background: radial-gradient(circle, var(--c-ice) 25%, var(--c-electric) 70%);
+  box-shadow: 0 0 0 6px rgb(var(--c-cyan-rgb) / 0.15), 0 0 24px rgb(var(--c-cyan-rgb) / 0.6);
+}
+
+.career__node--engineering[aria-pressed='true'] .career__dot {
+  background: radial-gradient(circle, #e6eef8 25%, #6e86a8 75%);
+  box-shadow: 0 0 0 6px rgb(110 134 168 / 0.2);
+}
+
+.career__period {
+  color: var(--c-white);
+  font: 700 0.95rem/1 var(--font-display);
+}
+
+.career__role-short {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  color: var(--c-text-faint);
+  font: 500 0.78rem/1.35 var(--font-text);
+}
+
+.career__node:hover .career__period,
+.career__node[aria-pressed='true'] .career__period {
+  color: var(--c-ice);
+}
+
+.career__detail {
+  padding: clamp(1.3rem, 1rem + 1vw, 2rem);
+  border: 1px solid var(--glass-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  box-shadow: var(--shadow-card);
+  animation: explorer-in 0.45s var(--ease-out);
+}
+
+.career__detail--digital {
+  border-color: rgb(var(--c-cyan-rgb) / 0.45);
+  background:
+    radial-gradient(80% 70% at 100% 0%, rgb(var(--c-electric-rgb) / 0.22), transparent 60%),
+    var(--glass-bg);
+}
+
+.career__detail-period {
+  margin: 0 0 0.4rem;
+  color: var(--c-cyan);
+  font: 700 0.78rem/1 var(--font-display);
+  letter-spacing: 0.16em;
+}
+
+.career__detail-role {
+  margin: 0 0 0.7rem;
+  color: var(--c-white);
+  font: 640 clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem)/1.25 var(--font-display);
+}
+
+.career__detail p:last-child {
+  margin: 0;
+  color: var(--c-text-soft);
+  font: 400 var(--fs-body)/1.65 var(--font-text);
+}
+
+.career__applies .glass {
+  padding: clamp(1.3rem, 1rem + 1vw, 2rem);
+}
+
+.career__applies h3 {
+  margin: 0 0 0.9rem;
+  color: var(--c-white);
+  font: 640 1.2rem/1.25 var(--font-display);
+}
+
+.career__applies p {
+  margin: 0 0 0.85rem;
+  color: var(--c-text-soft);
+  font: 400 0.96rem/1.65 var(--font-text);
+}
+
+.career__applies p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .career__track {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .career__track::before {
+    left: 0.85rem;
+    right: auto;
+    top: 0.85rem;
+    bottom: 0.85rem;
+    width: 2px;
+    height: auto;
+    background: linear-gradient(180deg, #6e86a8 0%, #6e86a8 55%, var(--c-electric) 78%, var(--c-cyan) 100%);
+  }
+
+  .career__node {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 0.75rem;
+    min-height: 3rem;
+  }
+
+  .career__role-short {
+    -webkit-line-clamp: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .career__detail { animation: none; }
+}

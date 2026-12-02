@@ -1,0 +1,508 @@
+/* ──────────────────────────────────────────────────────────────
+   Stage layers (percentages of the 0.95-aspect stage)
+
+   z-map, back → front:
+    1 glow              2 trail B           3 back panels
+    4 particle texture (back), connectors
+    5 platform back half + disc lighting
+    6 live particles (WebGL), trail A back half
+    7 FOUNDER           8 platform front rim 9 trail A front half
+   10 resting flare    11 mid panels        13 front panels
+   14 particle texture (front)
+   15 lens-flare sweep
+   ────────────────────────────────────────────────────────────── */
+
+/* Glow and light column behind the founder */
+.stage-glow {
+  inset: 0;
+  z-index: 1;
+}
+
+.stage-glow .enter {
+  position: absolute;
+  inset: 0;
+}
+
+.stage-glow__halo {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 4%;
+  height: 74%;
+  background: radial-gradient(closest-side, rgb(var(--c-electric-rgb) / 0.55), rgb(var(--c-electric-rgb) / 0.18) 55%, transparent 100%);
+}
+
+.stage-glow__beam {
+  position: absolute;
+  left: 22%;
+  width: 56%;
+  top: 6%;
+  bottom: 24%;
+  background: linear-gradient(0deg, rgb(var(--c-cyan-rgb) / 0.34) 0%, rgb(var(--c-electric-rgb) / 0.1) 45%, transparent 100%);
+  clip-path: polygon(28% 100%, 72% 100%, 100% 0, 0 0);
+  mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
+  mix-blend-mode: screen;
+}
+
+/* ── Energy trails ── */
+.trail img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.trail__enter,
+.trail__drift {
+  position: relative;
+}
+
+/* Glint window: slides along the ribbon while its image counter-slides */
+.trail__glint {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 34%;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 38%, #000 62%, transparent);
+  mix-blend-mode: screen;
+  translate: -100% 0;
+}
+
+.trail__glint img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 294.12%; /* = ribbon width (1 / 0.34) */
+  max-width: none;
+  translate: 34% 0; /* resting pose = first keyframe, so the parked window shows nothing */
+  filter: brightness(2.1) saturate(1.25);
+}
+
+.trail--b {
+  left: -2%;
+  top: -3%;
+  width: 112%;
+  z-index: 2;
+  mix-blend-mode: screen;
+}
+
+.trail--a {
+  left: -5%;
+  top: 44%;
+  width: 110%;
+  mix-blend-mode: screen;
+}
+
+.trail--a-back {
+  z-index: 6;
+  clip-path: inset(0 0 52% 0);
+}
+
+.trail--a-front {
+  z-index: 9;
+  clip-path: inset(48% 0 0 0);
+}
+
+/* ── particles.png texture planes ── */
+.particle-texture img {
+  width: 100%;
+  height: auto;
+}
+
+.particle-texture--back {
+  left: -10%;
+  top: -4%;
+  width: 120%;
+  z-index: 4;
+  mix-blend-mode: screen;
+}
+
+.particle-texture--front {
+  left: -6%;
+  top: 38%;
+  width: 112%;
+  z-index: 14;
+  mix-blend-mode: screen;
+}
+
+.particle-texture__drift {
+  opacity: 0.75; /* resting value when motion is reduced */
+}
+
+/* ── Lens flare ── */
+.flare img {
+  width: 100%;
+  height: auto;
+}
+
+/* Resting flare centred on the platform's front rim, between the two front panels */
+.flare--rest {
+  left: 19%;
+  width: 62%;
+  top: 69%;
+  z-index: 10;
+  mix-blend-mode: screen;
+}
+
+/* Cinematic sweep across the platform horizon */
+.flare--sweep {
+  left: -10%;
+  width: 120%;
+  top: 50%;
+  z-index: 15;
+  mix-blend-mode: screen;
+}
+
+.flare--sweep .flare__inner {
+  opacity: 0; /* visible only while the sweep animation runs */
+}
+
+/* ── Data connectors ── */
+.connectors {
+  inset: 0;
+  z-index: 4;
+}
+
+.connectors svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Glow = a wide, faint under-stroke (no CSS filter: the pulses repaint the SVG every frame) */
+.connectors__glow {
+  fill: none;
+  stroke: rgb(var(--c-cyan-rgb) / 0.16);
+  stroke-width: 7;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.connectors__path {
+  fill: none;
+  stroke: url(#connector-stroke);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+
+.connectors__pulse {
+  fill: none;
+  stroke: var(--c-ice);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 7 93;
+  stroke-dashoffset: 100;
+}
+
+/* ── Platform: back half behind the founder, front rim in front ── */
+.platform {
+  left: 3%;
+  width: 94%;
+  bottom: 5%;
+}
+
+.platform--back {
+  z-index: 5;
+}
+
+.platform--front {
+  z-index: 8;
+}
+
+.platform .enter {
+  position: relative;
+}
+
+.platform__img {
+  position: relative;
+  width: 100%;
+  height: auto;
+}
+
+.platform--back .platform__img {
+  clip-path: inset(0 0 58.6% 0);
+}
+
+.platform--front .platform__img {
+  clip-path: inset(41% 0 0 0);
+}
+
+.platform__reflection {
+  position: absolute;
+  left: 0;
+  top: 86%;
+  width: 100%;
+  height: auto;
+  transform: scaleY(-1);
+  opacity: 0.22;
+  filter: blur(2px);
+  mask-image: linear-gradient(0deg, #000 0%, transparent 42%);
+}
+
+.platform__floor-light {
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  top: 48%;
+  height: 80%;
+  background: radial-gradient(closest-side, rgb(var(--c-electric-rgb) / 0.5), rgb(var(--c-cyan-rgb) / 0.1) 60%, transparent);
+  mix-blend-mode: screen;
+}
+
+/* Disc lighting: breathing glow, two counter-rotating light sweeps, emitted pulse rings.
+   The disc box is a square squashed to the platform's ellipse (scaleY), so plain
+   rotation reads as light travelling around a physical stage. */
+.platform-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.platform-light__glow {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 6%;
+  height: 68%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(var(--c-cyan-rgb) / 0.5), rgb(var(--c-electric-rgb) / 0.22) 58%, transparent 100%);
+}
+
+.platform-light__disc {
+  position: absolute;
+  left: 7%;
+  width: 86%;
+  aspect-ratio: 1;
+  top: 39%;
+  translate: 0 -50%;
+  transform: scaleY(0.36);
+}
+
+.platform-light__sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg 220deg, rgb(var(--c-cyan-rgb) / 0) 220deg, rgb(var(--c-cyan-rgb) / 0.8) 318deg, rgb(var(--c-ice-rgb) / 1) 336deg, transparent 346deg 360deg);
+  mask-image: radial-gradient(closest-side, transparent 72%, #000 81%, #000 93%, transparent 100%);
+}
+
+.platform-light__sweep--counter {
+  opacity: 0.6;
+  mask-image: radial-gradient(closest-side, transparent 48%, #000 56%, #000 64%, transparent 71%);
+}
+
+.platform-light__pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid rgb(var(--c-ice-rgb) / 0.9);
+  box-shadow:
+    0 0 30px rgb(var(--c-cyan-rgb) / 0.85),
+    inset 0 0 30px rgb(var(--c-cyan-rgb) / 0.6);
+  opacity: 0;
+}
+
+/* ── Founder ── */
+.founder {
+  left: 14%;
+  width: 72%;
+  bottom: 24%;
+  z-index: 7;
+}
+
+.founder .enter,
+.founder__float {
+  position: relative;
+}
+
+.founder__img {
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(180deg, #000 74%, transparent 97%);
+  filter: saturate(0.92) contrast(1.05) brightness(0.96) drop-shadow(0 0 36px rgb(var(--c-electric-rgb) / 0.3));
+}
+
+/* Scene light on the founder: platform blue from below, cyan rim from the right */
+.founder__tint {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, rgb(var(--c-electric-rgb) / 0.72) 0%, rgb(var(--c-electric-rgb) / 0.2) 34%, transparent 58%),
+    linear-gradient(270deg, rgb(var(--c-cyan-rgb) / 0.36) 0%, transparent 24%),
+    linear-gradient(90deg, rgb(var(--c-electric-rgb) / 0.24) 0%, transparent 22%);
+  mix-blend-mode: soft-light;
+  -webkit-mask-image: var(--founder-mask), linear-gradient(180deg, #000 74%, transparent 97%);
+  mask-image: var(--founder-mask), linear-gradient(180deg, #000 74%, transparent 97%);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* ── Glass panels ── */
+.glass-panel {
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+}
+
+.glass-panel--back {
+  z-index: 3;
+}
+
+.glass-panel--mid {
+  z-index: 11;
+}
+
+.glass-panel--front {
+  z-index: 13;
+}
+
+.glass-panel--mid,
+.glass-panel--front {
+  pointer-events: auto;
+}
+
+/* Resting pose; the ambient float/sway (Web Animations) moves around it. */
+.glass-panel__body {
+  position: relative;
+  transform: perspective(1000px) rotateY(var(--ry)) rotateZ(var(--rz));
+  filter: var(--glow-panel);
+  transition:
+    scale 0.7s var(--ease-out),
+    filter 0.7s var(--ease-out);
+}
+
+.glass-panel__body img {
+  width: 100%;
+  height: auto;
+}
+
+.glass-panel--back .glass-panel__body {
+  opacity: 0.78;
+  filter: var(--glow-panel) saturate(0.88) brightness(0.86);
+}
+
+.glass-panel--mid:hover .glass-panel__body,
+.glass-panel--front:hover .glass-panel__body {
+  scale: 1.035;
+  filter: drop-shadow(0 22px 44px rgb(0 0 0 / 0.5)) drop-shadow(0 0 30px rgb(var(--c-cyan-rgb) / 0.4));
+}
+
+/* Edge light: a 1.5 px ring cut to the artwork's own border (inset 2.78 % / 3.33 %,
+   radius ≈ 46 px of 900), with a bright arc rotating inside it. */
+.glass-panel__edge {
+  position: absolute;
+  left: 2.78%;
+  right: 2.78%;
+  top: 3.33%;
+  bottom: 3.2%;
+  padding: 1.5px;
+  overflow: hidden;
+  border-radius: 5.4% / 6.6%;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.glass-panel__edge-spin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 170%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: conic-gradient(from 0deg, transparent 0deg 240deg, rgb(var(--c-cyan-rgb) / 0) 240deg, rgb(var(--c-cyan-rgb) / 0.95) 322deg, #fff 338deg, transparent 350deg 360deg);
+}
+
+/* ── Debug layer switches (dev only, rendered with ?debug=1) ──
+   Hidden with visibility, never display:none (see README implementation note). */
+.hero[data-fx-traila='off'] .trail--a,
+.hero[data-fx-trailb='off'] .trail--b,
+.hero[data-fx-particletexture='off'] .particle-texture,
+.hero[data-fx-lensflare='off'] .flare,
+.hero[data-fx-wavetexture='off'] .wave-grid-fallback,
+.hero[data-fx-panels='off'] .glass-panel,
+.hero[data-fx-panels='off'] .connectors,
+.hero[data-fx-platformlight='off'] .platform-light,
+.hero[data-fx-platformlight='off'] .platform__floor-light {
+  visibility: hidden !important;
+}
+
+.fx-debug {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 50;
+  width: 15.5rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgb(var(--c-ice-rgb) / 0.3);
+  border-radius: 0.9rem;
+  background: rgb(var(--c-navy-rgb) / 0.94);
+  color: var(--c-white);
+  font: 500 0.8rem/1.4 var(--font-text);
+  box-shadow: 0 18px 50px -12px rgb(0 0 0 / 0.7);
+}
+
+.fx-debug__title {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 0.2rem;
+  font: 700 0.78rem/1 var(--font-display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-ice);
+}
+
+.fx-debug__title span {
+  color: var(--c-white);
+  letter-spacing: 0;
+}
+
+.fx-debug__meta {
+  margin: 0 0 0.6rem;
+  color: var(--c-text-faint);
+  font-size: 0.72rem;
+}
+
+.fx-debug ul {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.fx-debug label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.fx-debug input {
+  accent-color: var(--c-electric);
+}
+
+.fx-debug button {
+  width: 100%;
+  min-height: 2.2rem;
+  border: 1px solid rgb(var(--c-ice-rgb) / 0.3);
+  border-radius: 999px;
+  background: rgb(var(--c-electric-rgb) / 0.2);
+  color: var(--c-white);
+  font: 600 0.78rem/1 var(--font-display);
+  cursor: pointer;
+}

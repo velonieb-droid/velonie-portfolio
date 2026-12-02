@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--app-analytics-->
+    <meta charset="UTF-8" />
+    <!-- Before first paint: JS available + the visitor's saved Pause motion choice (no reveal flash). -->
+    <script>
+      ;(function (d) {
+        d.setAttribute('data-js', '')
+        try {
+          d.setAttribute('data-motion', localStorage.getItem('vab-motion-paused') === '1' ? 'paused' : 'on')
+        } catch (e) {
+          d.setAttribute('data-motion', 'on')
+        }
+        // VAB logo intro (src/intro): direct homepage visits, once per session (?intro=1 forces,
+        // ?intro=0 disables), never with reduced or paused motion. The hero renders underneath
+        // with its entrance held (data-hero-hold) until the intro hands over.
+        try {
+          var q = location.search
+          var home = location.pathname === '/' || location.pathname === '/index.html'
+          var calm = matchMedia('(prefers-reduced-motion: reduce)').matches || d.getAttribute('data-motion') === 'paused'
+          var seen = sessionStorage.getItem('vab-intro-seen') === '1'
+          if (home && !calm && !/[?&]intro=0/.test(q) && (/[?&]intro=1/.test(q) || !seen)) {
+            d.setAttribute('data-intro', 'pending')
+            d.setAttribute('data-hero-hold', '')
+            var release = function () {
+              if (d.getAttribute('data-intro') !== 'pending') return
+              d.setAttribute('data-intro', 'done')
+              d.removeAttribute('data-hero-hold')
+            }
+            // Skip works even before the app has hydrated.
+            document.addEventListener('click', function (e) {
+              var t = e.target
+              if (t && t.closest && t.closest('[data-intro-skip]')) release()
+            })
+            // Failsafe: if the app never takes over, the hero entrance still plays.
+            setTimeout(release, 4000)
+          }
+        } catch (e) {}
+      })(document.documentElement)
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!--app-head-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400..800&display=swap"
+    />
+  </head>
+  <body>
+    <div id="root"><!--app-html--></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <!--app-body-end-->
+  </body>
+</html>

@@ -1,0 +1,393 @@
+/* ──────────────────────────────────────────────────────────────
+   Free Tools: directory (/tools/), Automation ROI Calculator and
+   SMS Segment Calculator. Page-level additions to the design
+   system's form kit (design-system/pages.css). Prefix: tl-.
+   ────────────────────────────────────────────────────────────── */
+
+/* ── Directory: search, category filter, tool cards ── */
+.tl-finder {
+  display: grid;
+  gap: 0.9rem;
+  margin-bottom: 1.75rem;
+  max-width: 44rem;
+}
+
+.tl-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tl-filter {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid rgb(var(--c-ice-rgb) / 0.22);
+  border-radius: 999px;
+  background: rgb(4 10 22 / 0.6);
+  color: var(--c-text-soft);
+  font: 600 0.88rem/1 var(--font-display);
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.tl-filter:hover {
+  border-color: rgb(var(--c-ice-rgb) / 0.4);
+  color: var(--c-white);
+}
+
+.tl-filter:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.tl-filter[aria-pressed='true'] {
+  border-color: rgb(var(--c-cyan-rgb) / 0.6);
+  background: rgb(var(--c-cyan-rgb) / 0.12);
+  color: var(--c-white);
+}
+
+.tl-tool-card {
+  position: relative;
+}
+
+.tl-tool-card[hidden] {
+  display: none;
+}
+
+.tl-tool-card .ds-card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The whole card is the link target (the title link is stretched). */
+.tl-tool-card .ds-card__title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.tl-tool-card .ds-card__title a:focus-visible {
+  outline: none;
+}
+
+.tl-tool-card:has(.ds-card__title a:focus-visible) {
+  box-shadow: var(--focus-ring);
+}
+
+.tl-tagrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tl-tag {
+  padding: 0.2rem 0.65rem;
+  border: 1px solid rgb(var(--c-ice-rgb) / 0.22);
+  border-radius: 999px;
+  color: var(--c-text-soft);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+}
+
+.tl-tag--live {
+  border-color: rgb(124 245 196 / 0.4);
+  color: #a9f7d6;
+}
+
+.tl-go {
+  margin-top: auto;
+  color: var(--c-ice);
+  font: 700 var(--fs-small) / 1.3 var(--font-display);
+}
+
+.tl-empty {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+  margin-top: 1.5rem;
+  color: var(--c-text-soft);
+}
+
+.tl-empty p {
+  margin: 0;
+}
+
+/* ── Calculators ── */
+.tl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1rem 0 0;
+}
+
+.ds-fieldset .tl-actions {
+  margin: 0;
+}
+
+.tl-fieldset-gap {
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 560px) {
+  .tl-row-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.tl-task-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tl-task-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 0.75rem;
+  align-items: end;
+  padding: 0.9rem;
+  border: 1px solid var(--c-hairline);
+  border-radius: var(--radius-sm);
+  background: rgb(var(--c-ice-rgb) / 0.03);
+}
+
+.tl-task-row__wide {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 559px) {
+  .tl-task-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.tl-icon-btn {
+  justify-content: center;
+  min-width: 2.75rem;
+  padding: 0;
+}
+
+.tl-output {
+  min-height: 3rem;
+}
+
+.tl-empty-state {
+  margin: 0 0 0.5rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px dashed rgb(var(--c-ice-rgb) / 0.25);
+  border-radius: var(--radius-sm);
+  color: var(--c-text-soft);
+  font-size: var(--fs-small);
+  line-height: 1.6;
+}
+
+.tl-results .ds-result {
+  min-width: 0;
+}
+
+.tl-results dd {
+  overflow-wrap: anywhere;
+}
+
+.tl-results .tl-result-note {
+  margin-top: 0.3rem;
+  color: var(--c-text-faint);
+  font: 400 var(--fs-micro) / 1.45 var(--font-text);
+}
+
+.tl-result--full {
+  grid-column: 1 / -1;
+}
+
+.tl-results .tl-neg {
+  color: #ffb3a1;
+}
+
+.tl-bars {
+  display: grid;
+  gap: 0.65rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.tl-bar-row {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr) auto;
+  gap: 0.65rem;
+  align-items: center;
+  color: var(--c-text-soft);
+  font-size: var(--fs-micro);
+}
+
+.tl-bar-row b {
+  color: var(--c-white);
+  font-variant-numeric: tabular-nums;
+}
+
+.tl-bar-track {
+  height: 0.7rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(var(--c-ice-rgb) / 0.08);
+}
+
+.tl-bar {
+  height: 100%;
+  border-radius: 999px;
+  transition: width var(--dur-med) var(--ease-out);
+}
+
+.tl-bar--good {
+  background: var(--c-electric);
+}
+
+.tl-bar--good2 {
+  background: var(--c-cyan);
+}
+
+.tl-bar--cost {
+  background: #f5b83a;
+}
+
+@media (max-width: 559px) {
+  .tl-bar-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .tl-bar-row .tl-bar-track {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}
+
+.tl-sub {
+  margin: 1.25rem 0 0.6rem;
+  color: var(--c-ice);
+  font: 700 var(--fs-micro) / 1.4 var(--font-text);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.tl-cta-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgb(var(--c-cyan-rgb) / 0.3);
+  border-radius: var(--radius-sm);
+  background: rgb(var(--c-cyan-rgb) / 0.06);
+  color: var(--c-text-soft);
+  font-size: var(--fs-small);
+}
+
+.tl-cta-box p {
+  flex: 1 1 14rem;
+  margin: 0;
+}
+
+.tl-cta-box strong {
+  color: var(--c-white);
+}
+
+/* SMS notes */
+.tl-findings {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+  color: var(--c-text-soft);
+  font-size: var(--fs-small);
+  line-height: 1.55;
+}
+
+.tl-findings li {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.tl-findings li::before {
+  position: absolute;
+  left: 0;
+  top: 0.1em;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  font: 700 0.75rem/1.15rem var(--font-text);
+  text-align: center;
+}
+
+.tl-finding--ok::before {
+  content: '✓';
+  background: rgb(124 245 196 / 0.16);
+  color: #7cf5c4;
+}
+
+.tl-finding--warn::before {
+  content: '!';
+  background: rgb(245 184 58 / 0.18);
+  color: #f5c96a;
+}
+
+.tl-findings code {
+  overflow-wrap: anywhere;
+}
+
+/* SMS segment split */
+.tl-segs {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tl-segs li {
+  padding: 0.65rem 0.85rem;
+  border-left: 3px solid var(--c-cyan);
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+  background: rgb(var(--c-ice-rgb) / 0.04);
+}
+
+.tl-seg-meta {
+  color: var(--c-text-faint);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.tl-seg-text {
+  margin: 0.2rem 0 0;
+  color: var(--c-white);
+  font-size: var(--fs-small);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Guide: ordered lists ("How to use the calculator") keep their numbers. */
+.tl-page .ds-prose__main ol.ds-list--check {
+  padding-left: 1.4rem;
+  list-style: decimal;
+}
+
+.tl-page .ds-prose__main ol.ds-list--check li {
+  padding-left: 0.3rem;
+}
+
+.tl-page .ds-prose__main ol.ds-list--check li::before {
+  content: none;
+}
+
+.tl-page .ds-prose__main ol.ds-list--check li::marker {
+  color: var(--c-ice);
+  font-weight: 700;
+}

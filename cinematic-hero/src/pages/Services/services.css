@@ -1,0 +1,5 @@
+/* Service pages: page-specific spacing only (everything else is the design system). */
+
+.svc-proof__actions {
+  margin-top: var(--space-5);
+}

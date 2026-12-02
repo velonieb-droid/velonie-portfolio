@@ -1,0 +1,522 @@
+/* ──────────────────────────────────────────────────────────────
+   Free tools, group B: SEO meta, FAQ schema, AI prompt builder, invoice.
+   Page-specific layout only; every colour comes from styles/variables.css.
+   Shared form styles live in design-system/pages.css (.ds-*).
+   ────────────────────────────────────────────────────────────── */
+
+/* ── Common ── */
+.tb-stack {
+  display: grid;
+  gap: var(--ds-gap);
+}
+
+.tb-box {
+  min-width: 0;
+  padding: clamp(1.2rem, 1rem + 1vw, 1.9rem);
+  border-radius: var(--radius-md);
+}
+
+.tb-group-title {
+  margin: 0.5rem 0 0;
+  font: 700 var(--fs-micro) / 1.4 var(--font-text);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-ice);
+}
+
+.tb-form {
+  display: grid;
+  gap: 1.1rem;
+  min-width: 0;
+}
+
+.tb-req {
+  margin-left: 0.2em;
+  color: var(--c-ice);
+}
+
+.tb-sub {
+  margin: 0 0 0.5rem;
+  color: var(--c-text-faint);
+  font-size: var(--fs-small);
+}
+
+.tb-hint {
+  margin: 0;
+  color: var(--c-text-faint);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+.tb-empty {
+  margin: 0 0 1rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px dashed var(--glass-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--c-text-soft);
+  line-height: 1.55;
+}
+
+.tb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.75rem;
+  margin-top: 1.1rem;
+}
+
+.tb-actions .btn,
+.tb-actions .ds-btn-quiet {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+/* Output areas keep a stable minimum height, so results do not push the page around. */
+.tb-output-body {
+  min-height: 12rem;
+}
+
+/* 44 px square icon buttons (move up / move down / remove). */
+.ds-btn-quiet.tb-icon-btn {
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.6rem;
+  font-size: 1rem;
+}
+
+.tb-row-tools {
+  display: flex;
+  gap: 0.4rem;
+  flex: none;
+}
+
+/* File inputs: a visually hidden input, its label styled as a button. */
+.tb-file-label {
+  cursor: pointer;
+}
+
+.tb-file-input:focus-visible + .tb-file-label {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Counters next to a label (character counts). */
+.tb-count--good {
+  color: var(--c-ice);
+}
+
+.tb-count--warn {
+  color: var(--c-white);
+  font-weight: 600;
+}
+
+/* Status line that stays until replaced (the page checker). */
+.tb-status {
+  min-height: 1.4em;
+  margin: 0.75rem 0 0;
+  color: var(--c-text-soft);
+  font-size: var(--fs-small);
+}
+
+.tb-status--ok {
+  color: var(--c-ice);
+}
+
+.tb-status--bad {
+  color: var(--c-white);
+  font-weight: 600;
+}
+
+/* Check / warning / problem marker lists (page checks, prompt checklist). */
+.tb-marks {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--c-text-soft);
+}
+
+.tb-marks li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+}
+
+.tb-mark {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.05rem;
+  border-radius: 50%;
+  font: 700 0.75rem/1.25rem var(--font-text);
+  text-align: center;
+}
+
+.tb-mark--ok {
+  background: rgb(var(--c-cyan-rgb) / 0.16);
+  color: var(--c-ice);
+}
+
+.tb-mark--warn {
+  background: rgb(var(--c-ice-rgb) / 0.12);
+  color: var(--c-white);
+}
+
+.tb-mark--bad {
+  background: rgb(var(--c-electric-rgb) / 0.35);
+  color: var(--c-white);
+}
+
+kbd.tb-kbd {
+  padding: 0.05rem 0.35rem;
+  border: 1px solid var(--glass-border-strong);
+  border-radius: 4px;
+  background: rgb(var(--c-ice-rgb) / 0.06);
+  font: 600 0.82em/1.4 var(--font-text);
+  color: var(--c-white);
+}
+
+/* ── SEO meta generator: page checker ── */
+.tb-analyzer__head {
+  margin: 0 0 0.5rem;
+  font: 700 1.2rem/1.3 var(--font-display);
+  color: var(--c-white);
+}
+
+.tb-analyzer__intro {
+  margin: 0 0 1.1rem;
+  max-width: var(--measure);
+  color: var(--c-text-soft);
+  line-height: 1.6;
+}
+
+.tb-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.tb-inline > .ds-input {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.tb-details {
+  margin-top: 1rem;
+  border: 1px solid var(--c-hairline);
+  border-radius: var(--radius-sm);
+  background: rgb(var(--c-ice-rgb) / 0.03);
+}
+
+.tb-details > summary {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem;
+  color: var(--c-ice);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tb-details > summary:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+.tb-details__body {
+  display: grid;
+  gap: 1rem;
+  padding: 0 1rem 1rem;
+}
+
+.tb-an-results {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--c-hairline);
+}
+
+.tb-an-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 900px) {
+  .tb-an-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 2rem;
+  }
+}
+
+.tb-an-grid h3 {
+  margin: 1.25rem 0 0.7rem;
+  font: 700 1rem/1.35 var(--font-display);
+  color: var(--c-white);
+}
+
+.tb-an-grid > div > h3:first-child {
+  margin-top: 0;
+}
+
+.tb-an-current {
+  margin: 0;
+}
+
+.tb-an-current dt {
+  color: var(--c-text-faint);
+  font: 600 var(--fs-micro) / 1.4 var(--font-text);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tb-an-current dd {
+  margin: 0.15rem 0 0.75rem;
+  color: var(--c-white);
+  overflow-wrap: anywhere;
+}
+
+.tb-an-current dd.tb-missing {
+  color: var(--c-text-faint);
+  font-style: italic;
+}
+
+.tb-suggest {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tb-suggest__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--c-hairline);
+  border-radius: var(--radius-sm);
+  background: rgb(var(--c-ice-rgb) / 0.03);
+}
+
+.tb-suggest__body {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.tb-suggest__text {
+  margin: 0 0 0.2rem;
+  color: var(--c-white);
+  overflow-wrap: anywhere;
+}
+
+.tb-kwlist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tb-kw {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+  max-width: 100%;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--glass-border-strong);
+  border-radius: 999px;
+  font-size: var(--fs-small);
+  overflow-wrap: anywhere;
+}
+
+.tb-kw strong {
+  color: var(--c-white);
+}
+
+.tb-kw span {
+  color: var(--c-text-faint);
+}
+
+/* Approximate search result preview */
+.tb-serp {
+  margin: 0 0 1.1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--c-hairline);
+  border-radius: var(--radius-sm);
+  background: rgb(var(--c-navy-rgb) / 0.6);
+  overflow-wrap: anywhere;
+}
+
+.tb-serp__url {
+  color: var(--c-text-faint);
+  font-size: 0.78rem;
+}
+
+.tb-serp__title {
+  margin: 0.2rem 0;
+  color: var(--c-ice);
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+.tb-serp__desc {
+  color: var(--c-text-soft);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+/* ── FAQ schema generator / invoice line items ── */
+.tb-rows {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tb-row {
+  display: grid;
+  gap: 0.9rem;
+  min-width: 0;
+  padding: 0.9rem;
+  border: 1px solid var(--c-hairline);
+  border-radius: var(--radius-sm);
+  background: rgb(var(--c-ice-rgb) / 0.03);
+}
+
+.tb-row__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.tb-row__title {
+  margin: 0;
+  color: var(--c-text-soft);
+  font: 700 0.85rem/1.3 var(--font-text);
+}
+
+.tb-item-numbers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.6rem;
+  align-items: end;
+}
+
+.tb-item-numbers .tb-row-tools {
+  justify-self: end;
+}
+
+.tb-item-amount {
+  align-self: center;
+  color: var(--c-white);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 560px) {
+  .tb-item-numbers {
+    grid-template-columns: minmax(0, 5.5rem) minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+
+  .tb-item-amount {
+    text-align: right;
+  }
+}
+
+.tb-row__err {
+  margin: 0;
+  color: var(--c-white);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.tb-row__err:empty {
+  display: none;
+}
+
+/* ── AI prompt builder ── */
+.ds-input.tb-prompt-output {
+  min-height: 18rem;
+  font: 0.86rem/1.6 ui-monospace, 'Cascadia Code', Consolas, monospace;
+}
+
+.tb-edited {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--glass-border-strong);
+  border-radius: var(--radius-sm);
+  background: rgb(var(--c-ice-rgb) / 0.05);
+  color: var(--c-text-soft);
+  font-size: var(--fs-small);
+}
+
+.tb-checklist-title {
+  margin: 1.75rem 0 0.8rem;
+  font: 700 var(--fs-micro) / 1.4 var(--font-text);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-ice);
+}
+
+/* ── Invoice generator ── */
+.ds-input.tb-color {
+  width: 4.5rem;
+  min-height: 2.9rem;
+  padding: 0.25rem;
+  cursor: pointer;
+}
+
+.tb-logo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* The invoice itself keeps the client's document look (INVOICE_CSS); this is only its tray. */
+.tb-paper-wrap {
+  max-height: 70vh;
+  overflow: auto;
+  padding: 0.6rem;
+  border-radius: var(--radius-xs);
+  background: rgb(var(--c-ice-rgb) / 0.12);
+}
+
+/* Small buttons still meet the 44 px target size on these pages. */
+.tb-page .btn--sm {
+  min-height: 2.75rem;
+}
+
+/* Invoice line-item controls: a small visible label above each input. */
+.tb-mini {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.tb-mini__label {
+  color: var(--c-text-faint);
+  font: 600 var(--fs-micro) / 1.3 var(--font-text);
+  letter-spacing: 0.04em;
+}
+
+.tb-print-hint {
+  margin-top: 0.9rem;
+}
