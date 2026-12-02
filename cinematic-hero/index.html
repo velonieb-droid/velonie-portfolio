@@ -31,7 +31,9 @@
             // Skip works even before the app has hydrated.
             document.addEventListener('click', function (e) {
               var t = e.target
-              if (t && t.closest && t.closest('[data-intro-skip]')) release()
+              if (!t || !t.closest || !t.closest('[data-intro-skip]') || d.getAttribute('data-intro') !== 'pending') return
+              try { sessionStorage.setItem('vab-intro-seen', '1') } catch (err) {}
+              release()
             })
             // Failsafe: if the app never takes over, the hero entrance still plays.
             setTimeout(release, 4000)
