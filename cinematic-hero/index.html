@@ -12,15 +12,14 @@
         } catch (e) {
           d.setAttribute('data-motion', 'on')
         }
-        // VAB logo intro (src/intro): direct homepage visits, once per session (?intro=1 forces,
-        // ?intro=0 disables), never with reduced or paused motion. The hero renders underneath
+        // VAB logo intro (src/intro): every direct load or refresh of the homepage (?intro=0
+        // disables), never with reduced or paused motion. The hero renders underneath
         // with its entrance held (data-hero-hold) until the intro hands over.
         try {
           var q = location.search
           var home = location.pathname === '/' || location.pathname === '/index.html'
           var calm = matchMedia('(prefers-reduced-motion: reduce)').matches || d.getAttribute('data-motion') === 'paused'
-          var seen = sessionStorage.getItem('vab-intro-seen') === '1'
-          if (home && !calm && !/[?&]intro=0/.test(q) && (/[?&]intro=1/.test(q) || !seen)) {
+          if (home && !calm && !/[?&]intro=0/.test(q)) {
             d.setAttribute('data-intro', 'pending')
             d.setAttribute('data-hero-hold', '')
             var release = function () {
@@ -32,7 +31,6 @@
             document.addEventListener('click', function (e) {
               var t = e.target
               if (!t || !t.closest || !t.closest('[data-intro-skip]') || d.getAttribute('data-intro') !== 'pending') return
-              try { sessionStorage.setItem('vab-intro-seen', '1') } catch (err) {}
               release()
             })
             // Failsafe: if the app never takes over, the hero entrance still plays.
