@@ -1,0 +1,265 @@
+/* FAQ */
+.faq__layout {
+  display: grid;
+  gap: clamp(2rem, 1rem + 3vw, 4rem);
+}
+
+@media (min-width: 1000px) {
+  .faq__layout {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+  }
+
+  .faq__intro {
+    position: sticky;
+    top: calc(var(--nav-h) + 3rem);
+  }
+}
+
+/* Booking */
+.book__layout {
+  display: grid;
+  gap: clamp(2rem, 1rem + 3vw, 4rem);
+}
+
+@media (min-width: 1000px) {
+  .book__layout {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+  }
+}
+
+.book__proof {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 1.75rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid rgb(var(--c-cyan-rgb) / 0.3);
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, rgb(var(--c-electric-rgb) / 0.16), rgb(9 38 74 / 0.3));
+}
+
+.book__proof p {
+  margin: 0;
+  color: var(--c-text-soft);
+  font: 400 0.96rem/1.6 var(--font-text);
+}
+
+.book__figure {
+  color: var(--c-white);
+  font: 700 1.4rem/1 var(--font-display);
+}
+
+.book__email {
+  display: grid;
+  gap: 0.85rem;
+  justify-items: start;
+  margin-bottom: 1.5rem;
+}
+
+.book__email p {
+  margin: 0;
+  color: var(--c-text-soft);
+  font: 400 0.96rem/1.6 var(--font-text);
+}
+
+.book__reassurance {
+  margin: 0;
+  color: var(--c-text-faint);
+  font: 500 0.88rem/1.5 var(--font-text);
+}
+
+.book__calendar {
+  position: relative;
+  min-height: 34rem;
+  border: 1px solid var(--glass-border-strong);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(70% 60% at 50% 0%, rgb(var(--c-electric-rgb) / 0.2), transparent 70%),
+    #061730;
+  box-shadow: var(--shadow-raised);
+  overflow: hidden;
+}
+
+.book__cal-mount {
+  min-height: 34rem;
+}
+
+.book__calendar[data-state='ready'] .book__cal-mount {
+  overflow: auto;
+}
+
+.book__gate {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding: 2rem;
+  text-align: center;
+  background:
+    linear-gradient(rgb(var(--c-ice-rgb) / 0.05) 1px, transparent 1px) 0 0 / 100% 2.5rem,
+    linear-gradient(90deg, rgb(var(--c-ice-rgb) / 0.05) 1px, transparent 1px) 0 0 / 14.28% 100%;
+}
+
+.book__gate-icon {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 20px;
+  border: 1px solid rgb(var(--c-cyan-rgb) / 0.4);
+  background: radial-gradient(circle at 30% 20%, rgb(var(--c-electric-rgb) / 0.6), #061730);
+  color: var(--c-ice);
+  box-shadow: 0 0 40px -6px rgb(var(--c-electric-rgb) / 0.8);
+}
+
+.book__gate-title {
+  margin: 0;
+  color: var(--c-white);
+  font: 640 1.3rem/1.2 var(--font-display);
+}
+
+.book__gate-note {
+  margin: 0;
+  max-width: 26rem;
+  color: var(--c-text-soft);
+  font: 400 0.94rem/1.6 var(--font-text);
+}
+
+.book__gate-note strong {
+  color: var(--c-ice);
+}
+
+/* Contact: closing CTA with atmospheric motion (CSS only) */
+.contact {
+  position: relative;
+  padding: clamp(6rem, 4rem + 8vw, 11rem) var(--gutter);
+  overflow: hidden;
+  isolation: isolate;
+  /* Translucent so the stronger closing illumination of the page environment comes through. */
+  background: linear-gradient(180deg, rgb(var(--c-navy-rgb) / 0.6), rgb(4 13 27 / 0.62) 30% 70%, rgb(4 13 27 / 0.8));
+}
+
+.contact__atmos {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.contact__glow {
+  position: absolute;
+  width: 60vmax;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(10px);
+}
+
+.contact__glow--a {
+  left: -20vmax;
+  top: -30vmax;
+  background: radial-gradient(closest-side, rgb(var(--c-electric-rgb) / 0.35), transparent);
+  animation: glow-drift-a 18s var(--ease-in-out) infinite alternate;
+}
+
+.contact__glow--b {
+  right: -25vmax;
+  bottom: -35vmax;
+  background: radial-gradient(closest-side, rgb(var(--c-cyan-rgb) / 0.22), transparent);
+  animation: glow-drift-b 22s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes glow-drift-a {
+  to { translate: 12vmax 8vmax; }
+}
+
+@keyframes glow-drift-b {
+  to { translate: -10vmax -6vmax; }
+}
+
+.contact__particles {
+  position: absolute;
+  left: 50%;
+  top: 10%;
+  width: min(120%, 1400px);
+  max-width: none;
+  translate: -50% 0;
+  opacity: 0.55;
+  mix-blend-mode: screen;
+  animation: particles-float 20s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes particles-float {
+  to { translate: -48% -4%; opacity: 0.85; }
+}
+
+/* Perspective grid floor: a CSS echo of the hero's wave field (no WebGL here) */
+.contact__grid {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: -10%;
+  height: 60%;
+  background-image:
+    linear-gradient(rgb(var(--c-cyan-rgb) / 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--c-cyan-rgb) / 0.35) 1px, transparent 1px);
+  background-size: 60px 60px;
+  transform: perspective(500px) rotateX(62deg);
+  transform-origin: bottom;
+  mask-image: linear-gradient(0deg, #000 10%, transparent 85%);
+  animation: grid-roll 6s linear infinite;
+}
+
+/* With the live WebGL environment the page's own wave floor runs under this section. */
+html[data-bg-webgl='on'] .contact__grid {
+  visibility: hidden;
+  animation: none;
+}
+
+@keyframes grid-roll {
+  to { background-position: 0 60px; }
+}
+
+.contact__inner {
+  position: relative;
+  max-width: 56rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.contact__inner .sx-head__h {
+  max-width: 20ch;
+  font-size: clamp(2.2rem, 1.3rem + 3.2vw, 4rem);
+}
+
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  .contact__actions .btn {
+    width: 100%;
+  }
+
+  .book__calendar,
+  .book__cal-mount {
+    min-height: 28rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact__glow,
+  .contact__particles,
+  .contact__grid { animation: none; }
+}
+
+html[data-motion='paused'] .contact__glow,
+html[data-motion='paused'] .contact__particles,
+html[data-motion='paused'] .contact__grid {
+  animation: none;
+}

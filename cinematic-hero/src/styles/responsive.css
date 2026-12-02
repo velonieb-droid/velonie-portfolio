@@ -1,0 +1,179 @@
+/* ──────────────────────────────────────────────────────────────
+   Responsive composition
+   ≥1600            wide desktop: roomier copy column
+   1024–1279        compact desktop / tablet landscape
+   ≤1023 or tall    stacked: copy first, stage recomposed below
+   ≤900             mobile navigation (menu button)
+   ≤600             phones: dedicated panel layout, fewer panels
+   ────────────────────────────────────────────────────────────── */
+
+@media (min-width: 1600px) {
+  :root {
+    --copy-w: 38rem;
+  }
+}
+
+@media (max-width: 1279px) {
+  :root {
+    --copy-w: 30rem;
+    --fs-title: clamp(2.65rem, 0.8rem + 3.9vw, 4.4rem);
+  }
+
+  .tech-strip {
+    max-width: 28rem;
+  }
+}
+
+/* Compact desktop / tablet landscape: give the stage more of the width */
+@media (min-width: 1024px) and (max-width: 1179px) {
+  :root {
+    --copy-w: 27rem;
+    --tech-logo-h: 1.05rem;
+  }
+
+  .hero-copy__eyebrow {
+    letter-spacing: 0.16em;
+    gap: 0.35rem 0.65em;
+  }
+
+  .hero-copy__eyebrow::before {
+    display: none;
+  }
+
+  .hero-copy .btn {
+    padding-inline: 1.3rem;
+  }
+
+  .tech-strip__list {
+    gap: 1rem 1.25rem;
+  }
+
+  .hero__stage-slot {
+    margin-right: calc(var(--gutter) * -1);
+  }
+}
+
+/* ── Stacked composition: tablet portrait and phones ── */
+@media (max-width: 1023px), (max-aspect-ratio: 4/5) {
+  .hero__frame {
+    min-height: 0;
+  }
+
+  .hero__body {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .hero-copy {
+    max-width: 40rem;
+    padding-block: clamp(1.25rem, 4vw, 2.5rem) 0;
+  }
+
+  /* The stage becomes an in-flow, full-bleed square-ish block under the copy */
+  .hero__stage-slot {
+    container-type: normal;
+    justify-self: center;
+    width: min(calc(100% + var(--gutter) * 2), 46rem);
+    margin: clamp(0.5rem, 3vw, 2rem) calc(var(--gutter) * -1) 0;
+    aspect-ratio: var(--stage-aspect);
+  }
+
+  .stage {
+    inset: 0;
+    width: 100%;
+  }
+
+  .glass-panel {
+    left: var(--tx, var(--x));
+    top: var(--ty, var(--y));
+    width: var(--tw, var(--w));
+  }
+
+  /* Hidden with visibility, never display:none. An animated element that is
+     display:none at any point (e.g. a resize or rotation across this
+     breakpoint) can stay unpainted in Chrome after its compositor fade-in. */
+  .glass-panel[data-tablet='hidden'] {
+    visibility: hidden;
+  }
+
+  .ambient__copy-shade {
+    background:
+      linear-gradient(180deg, rgb(var(--c-navy-rgb) / 0.88) 0%, rgb(var(--c-navy-rgb) / 0.72) 34%, rgb(var(--c-navy-rgb) / 0.18) 56%, transparent 70%);
+  }
+
+  .ambient__key {
+    background:
+      radial-gradient(60% 34% at 50% 72%, rgb(var(--c-electric-rgb) / 0.34), transparent 72%),
+      radial-gradient(40% 12% at 50% 94%, rgb(var(--c-cyan-rgb) / 0.2), transparent 70%);
+  }
+
+  .wave-grid-fallback {
+    left: -10%;
+    right: -10%;
+    bottom: -1%;
+    mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  }
+
+  .film__vignette {
+    background: radial-gradient(140% 90% at 50% 55%, transparent 60%, rgb(2 8 18 / 0.55) 100%);
+  }
+}
+
+/* ── Phones ── */
+@media (max-width: 600px) {
+  :root {
+    --tech-logo-h: 1.05rem;
+  }
+
+  .hero-copy__eyebrow {
+    letter-spacing: 0.18em;
+    gap: 0.3rem 0.6em;
+  }
+
+  .hero-copy__eyebrow::before {
+    display: none;
+  }
+
+  .hero-copy__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-copy .btn {
+    width: 100%;
+    min-height: 3.4rem;
+  }
+
+  .tech-strip {
+    margin-top: 2.25rem;
+  }
+
+  .tech-strip__list {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 1rem 2rem;
+  }
+
+
+  .glass-panel {
+    left: var(--mx, var(--x));
+    top: var(--my, var(--y));
+    width: var(--mw, var(--w));
+  }
+
+  .glass-panel[data-mobile='hidden'],
+  .connectors {
+    visibility: hidden; /* see note in the stacked block: never display:none */
+  }
+}
+
+/* Short landscape screens (e.g. 1280×650 laptops): trim vertical rhythm */
+@media (min-width: 1024px) and (max-height: 760px) {
+  :root {
+    --fs-title: clamp(2.4rem, 0.6rem + 3.6vw, 4.2rem);
+  }
+
+  .tech-strip {
+    margin-top: 1.75rem;
+  }
+}

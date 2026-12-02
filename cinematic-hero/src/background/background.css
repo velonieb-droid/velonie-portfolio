@@ -1,0 +1,230 @@
+/* ══════════════════════════════════════════════════════════════
+   Global cinematic background (GlobalCinematicBackground.tsx)
+   Everything here sits at z-index -1 in the root stacking context:
+   above the page's base colour, beneath every section, never interactive.
+   ══════════════════════════════════════════════════════════════ */
+
+/* 1. The hero backdrop photo, anchored to the document so it scrolls with the hero.
+      It dissolves at the bottom into the page environment instead of a hard edge. */
+.gcb-hero {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--hero-h, max(100svh, 40rem));
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+  background:
+    radial-gradient(80% 70% at 72% 40%, var(--c-blue-dark), transparent 70%),
+    var(--c-navy);
+  mask-image: linear-gradient(180deg, #000 calc(100% - clamp(5rem, 14vh, 9rem)), transparent);
+}
+
+.gcb-hero .hero-bg {
+  inset: -18px;
+  transform: scale(1.03);
+}
+
+.gcb-hero .hero-bg picture,
+.gcb-hero .hero-bg__img {
+  width: 100%;
+  height: 100%;
+}
+
+.gcb-hero .hero-bg__img {
+  object-fit: cover;
+  object-position: 64% 50%;
+}
+
+.gcb-hero:not([data-ready='true']) .hero-bg {
+  opacity: 0;
+}
+
+.gcb-hero[data-ready='true'] .hero-bg {
+  animation: bg-in 1.2s var(--ease-cinematic) both;
+}
+
+@media (max-width: 1023px), (max-aspect-ratio: 4/5) {
+  .gcb-hero .hero-bg__img {
+    object-position: 60% 40%;
+  }
+}
+
+/* 2–3. Fixed environment: section light, the WebGL canvas, the restraint veil. */
+.gcb {
+  --l-key: 0;
+  --l-floor: 0;
+  --l-cta: 0;
+  --l-deep: 0;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.gcb__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gcb[data-webgl='off'] .gcb__canvas {
+  visibility: hidden;
+}
+
+.gcb__light {
+  position: absolute;
+  inset: 0;
+  transition: opacity 1.6s var(--ease-in-out);
+}
+
+.gcb__light--key {
+  opacity: calc(var(--l-key) * var(--bg-ambient, 1));
+  background:
+    radial-gradient(55% 45% at 10% 6%, rgb(var(--c-electric-rgb) / 0.17), transparent 70%),
+    radial-gradient(38% 40% at 94% 28%, rgb(var(--c-cyan-rgb) / 0.07), transparent 70%);
+}
+
+.gcb__light--floor {
+  opacity: calc(var(--l-floor) * var(--bg-ambient, 1));
+  background: radial-gradient(85% 48% at 50% 108%, rgb(var(--c-electric-rgb) / 0.24), transparent 72%);
+}
+
+.gcb__light--cta {
+  opacity: calc(var(--l-cta) * var(--bg-ambient, 1));
+  background:
+    radial-gradient(72% 58% at 50% 64%, rgb(var(--c-electric-rgb) / 0.3), transparent 72%),
+    radial-gradient(32% 26% at 50% 74%, rgb(var(--c-cyan-rgb) / 0.12), transparent 70%);
+}
+
+.gcb__light--deep {
+  opacity: var(--l-deep);
+  background: linear-gradient(180deg, rgb(2 8 18 / 0.55), rgb(2 8 18 / 0.25) 55%, rgb(2 8 18 / 0.5));
+}
+
+/* Section atmospheres (lighting only; the WebGL scene eases its own values). */
+.gcb[data-atmos='tools'] { --l-key: 0.6; --l-floor: 0.45; }
+.gcb[data-atmos='lab'] { --l-key: 0.8; --l-floor: 0.65; }
+.gcb[data-atmos='cases'] { --l-key: 0.3; --l-floor: 0.2; --l-deep: 0.75; }
+.gcb[data-atmos='projects'] { --l-key: 0.6; --l-floor: 0.8; }
+.gcb[data-atmos='services'] { --l-key: 0.7; --l-floor: 0.6; }
+.gcb[data-atmos='process'] { --l-key: 0.55; --l-floor: 0.9; }
+.gcb[data-atmos='stack'] { --l-key: 0.5; --l-floor: 0.5; --l-deep: 0.15; }
+.gcb[data-atmos='about'] { --l-key: 0.45; --l-floor: 0.35; --l-deep: 0.35; }
+.gcb[data-atmos='faq'] { --l-key: 0.35; --l-floor: 0.3; --l-deep: 0.4; }
+.gcb[data-atmos='closing'] { --l-key: 0.7; --l-floor: 1; --l-cta: 1; }
+.gcb[data-atmos='default'] { --l-key: 0.55; --l-floor: 0.5; }
+.gcb[data-atmos='page'] { --l-key: 0.35; --l-floor: 0.3; --l-deep: 0.45; }
+.gcb[data-atmos='pageHero'] { --l-key: 0.6; --l-floor: 0.45; --l-deep: 0.2; }
+.gcb[data-atmos='utility'] { --l-key: 0.22; --l-floor: 0.18; --l-deep: 0.6; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gcb__light {
+    transition: none;
+  }
+
+  .gcb-hero[data-ready='true'] .hero-bg {
+    animation: none;
+  }
+}
+
+/* ── Dev-only debug panel (?debug=background) ── */
+.bg-debug {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 200;
+  width: min(19rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid rgb(var(--c-cyan-rgb) / 0.35);
+  border-radius: 12px;
+  background: rgb(4 11 22 / 0.92);
+  color: var(--c-text-soft);
+  font: 500 0.74rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+  box-shadow: 0 20px 50px -20px #000;
+}
+
+.bg-debug__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bg-debug__title {
+  margin: 0;
+  color: var(--c-ice);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.bg-debug button {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid rgb(var(--c-ice-rgb) / 0.3);
+  border-radius: 6px;
+  background: rgb(9 38 74 / 0.6);
+  color: var(--c-white);
+  font: inherit;
+  cursor: pointer;
+}
+
+.bg-debug__stats {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.15rem 0.7rem;
+  margin: 0.7rem 0;
+}
+
+.bg-debug__stats dt {
+  color: var(--c-text-faint);
+}
+
+.bg-debug__stats dd {
+  margin: 0;
+  color: var(--c-white);
+}
+
+.bg-debug__toggles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.2rem 0.6rem;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.bg-debug__toggles label,
+.bg-debug__sliders label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.bg-debug__sliders {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 0.7rem;
+}
+
+.bg-debug__sliders label {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.1rem;
+}
+
+.bg-debug__sliders span {
+  display: flex;
+  justify-content: space-between;
+}
+
+.bg-debug__sliders output {
+  color: var(--c-ice);
+}

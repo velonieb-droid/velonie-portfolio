@@ -1,0 +1,164 @@
+/* ──────────────────────────────────────────────────────────────
+   VAB magnetic logo intro: a fixed layer above the approved hero.
+   Hidden unless <html data-intro> is pending | playing | static | leaving
+   (set before first paint by the inline script in index.html).
+   ────────────────────────────────────────────────────────────── */
+
+.vab-intro {
+  display: none;
+}
+
+html[data-intro='pending'] .vab-intro,
+html[data-intro='playing'] .vab-intro,
+html[data-intro='static'] .vab-intro,
+html[data-intro='leaving'] .vab-intro {
+  /* Final on-screen width of the logo artwork (the symbol's bounds, not the SVG canvas). */
+  --vab-logo-w: min(56vw, 820px, 110vh);
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  background: #050b18;
+  contain: strict;
+}
+
+@media (max-width: 767px) {
+  html[data-intro] .vab-intro {
+    --vab-logo-w: min(84vw, 110vh);
+  }
+}
+
+.vab-intro__stage {
+  position: absolute;
+  inset: 0;
+}
+
+.vab-intro__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0; /* shown once the first frame has been drawn */
+}
+
+.vab-intro[data-rendered] .vab-intro__canvas {
+  opacity: 1;
+}
+
+/*
+ * The official SVG, centred on the symbol's bounds: the SVG canvas is 1774 × 887 and the
+ * symbol spans 1467.7 units, centred at (885.52, 423.0). The 3D scene measures this element
+ * to register the letters on it, then cross-fades to it for the hand-off.
+ */
+.vab-intro__logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--vab-logo-w) * 1774 / 1467.7);
+  max-width: none;
+  height: auto;
+  translate: -49.9165% -47.6888%;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Skip control: always visible while the layer is shown. */
+.vab-intro__skip {
+  position: absolute;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 2;
+  min-height: 44px;
+  padding: 0.7rem 1.2rem;
+  border: 1px solid rgb(140 234 255 / 0.32);
+  border-radius: 999px;
+  background: rgb(6 20 38 / 0.62);
+  color: #f4faff;
+  font: 600 0.875rem/1 var(--font-display, system-ui, sans-serif);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.vab-intro__skip:hover {
+  border-color: rgb(140 234 255 / 0.6);
+  background: rgb(0 125 253 / 0.28);
+}
+
+.vab-intro__skip:focus-visible {
+  outline: 2px solid var(--c-ice, #8ceaff);
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .vab-intro__skip {
+    right: 50%;
+    bottom: max(1.5rem, env(safe-area-inset-bottom));
+    translate: 50% 0;
+  }
+}
+
+/* Skipped: short fade (duration set by the script). */
+html[data-intro='leaving'] .vab-intro {
+  opacity: 0 !important;
+  pointer-events: none;
+  transition: opacity var(--vab-leave-ms, 280ms) ease;
+}
+
+/* No WebGL: the official logo fades in, holds and the layer fades out. Opacity only. */
+html[data-intro='static'] .vab-intro__logo {
+  animation: vab-intro-in 0.5s ease 0.1s both;
+}
+
+html[data-intro='static'] .vab-intro {
+  animation: vab-intro-out 0.4s ease 1.55s both;
+}
+
+/* Failsafe: if the script never takes over, the layer still clears itself. */
+html[data-intro='pending'] .vab-intro {
+  animation: vab-intro-out 0.4s ease 3.4s both;
+}
+
+@keyframes vab-intro-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vab-intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-intro] .vab-intro {
+    display: none !important;
+  }
+}
+
+/*
+ * Held hero entrance. While the intro covers the hero, its CSS entrance (and the nav and
+ * backdrop photo that belong to it) waits at its first frame; delays included. When the
+ * intro hands over, data-hero-hold is removed and the entrance plays from the beginning,
+ * together with the Web Animations and WebGL reveals on the shared hero clock.
+ */
+html[data-hero-hold] .hero *,
+html[data-hero-hold] .hero *::before,
+html[data-hero-hold] .hero *::after,
+html[data-hero-hold] .site-nav.enter,
+html[data-hero-hold] .gcb-hero .hero-bg {
+  animation-play-state: paused !important;
+}

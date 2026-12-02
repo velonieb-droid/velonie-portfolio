@@ -1,0 +1,2408 @@
+{
+  "home": {
+    "source": "index.html",
+    "lang": "en",
+    "title": "GoHighLevel CRM & AI Automation Services | Velonie Automation",
+    "meta": [
+      {
+        "name": "google-site-verification",
+        "content": "ZTqEObPsPiNuOfQEJHgIMfbsPP4c3WqbfHVLD-uvZvU"
+      },
+      {
+        "name": "description",
+        "content": "GoHighLevel CRM automation, AI-assisted workflows and n8n integrations for US service businesses and agencies. Remote setup, testing and documented handover."
+      },
+      {
+        "name": "theme-color",
+        "content": "#060e0a"
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "GoHighLevel CRM & AI Automation Services | Velonie Automation"
+      },
+      {
+        "property": "og:description",
+        "content": "GoHighLevel CRM automation, AI-assisted workflows and n8n integrations for US service businesses and agencies. Remote setup, testing and documented handover."
+      },
+      {
+        "property": "og:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      },
+      {
+        "property": "og:url",
+        "content": "https://velonieautomation.com/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Velonie Automation"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:title",
+        "content": "GoHighLevel CRM & AI Automation Services | Velonie Automation"
+      },
+      {
+        "name": "twitter:description",
+        "content": "GoHighLevel CRM automation, AI-assisted workflows and n8n integrations for US service businesses and agencies. Remote setup, testing and documented handover."
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      }
+    ],
+    "links": [
+      {
+        "rel": "icon",
+        "type": "image/png",
+        "href": "assets/vab-logo.png"
+      },
+      {
+        "rel": "canonical",
+        "href": "https://velonieautomation.com/"
+      }
+    ],
+    "jsonLd": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://velonieautomation.com/#website",
+            "url": "https://velonieautomation.com/",
+            "name": "Velonie Automation",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://velonieautomation.com/#person"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://velonieautomation.com/#person",
+            "name": "Velonie Baluarte",
+            "jobTitle": "GoHighLevel CRM & AI Automation Specialist",
+            "description": "Velonie Baluarte builds and tests GoHighLevel CRM workflows, AI integrations and cross-platform automations using n8n, Zapier, Pabbly, APIs and webhooks, backed by an engineering project management background.",
+            "url": "https://velonieautomation.com/",
+            "address": {
+              "@type": "PostalAddress",
+              "addressCountry": "PH"
+            },
+            "brand": {
+              "@type": "Brand",
+              "name": "Velonie Automation"
+            },
+            "email": "mailto:velonieb@gmail.com",
+            "sameAs": [
+              "https://www.linkedin.com/in/velonie-baluarte",
+              "https://github.com/velonieb-droid"
+            ],
+            "knowsAbout": [
+              "GoHighLevel",
+              "CRM architecture",
+              "Lifecycle automation",
+              "n8n",
+              "Zapier",
+              "Pabbly",
+              "AI automation",
+              "Cross-platform integrations",
+              "REST APIs",
+              "Webhooks",
+              "Voice AI",
+              "Email campaign workflows",
+              "Social media automation",
+              "WordPress",
+              "SEO",
+              "AEO",
+              "AI prompt systems",
+              "Workflow QA",
+              "Google Search Console",
+              "Google Analytics 4",
+              "Google Ads Keyword Planner",
+              "Auction Insights",
+              "Conversion tracking QA",
+              "Paid search campaign strategy"
+            ],
+            "makesOffer": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "GoHighLevel CRM Setup",
+                  "serviceType": "GoHighLevel CRM Setup",
+                  "url": "https://velonieautomation.com/ghl-crm-setup/",
+                  "provider": {
+                    "@id": "https://velonieautomation.com/#person"
+                  },
+                  "areaServed": {
+                    "@type": "Country",
+                    "name": "United States"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "GoHighLevel Systems Audit",
+                  "serviceType": "GoHighLevel Systems Audit",
+                  "url": "https://velonieautomation.com/ghl-systems-audit/",
+                  "provider": {
+                    "@id": "https://velonieautomation.com/#person"
+                  },
+                  "areaServed": {
+                    "@type": "Country",
+                    "name": "United States"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "CRM Automation",
+                  "serviceType": "CRM Automation",
+                  "url": "https://velonieautomation.com/go-highlevel-automation-specialist/",
+                  "provider": {
+                    "@id": "https://velonieautomation.com/#person"
+                  },
+                  "areaServed": {
+                    "@type": "Country",
+                    "name": "United States"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Lead Follow-Up Automation",
+                  "serviceType": "Lead Follow-Up Automation",
+                  "url": "https://velonieautomation.com/ghl-workflow-automation/",
+                  "provider": {
+                    "@id": "https://velonieautomation.com/#person"
+                  },
+                  "areaServed": {
+                    "@type": "Country",
+                    "name": "United States"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Booking Workflow Automation",
+                  "serviceType": "Booking Workflow Automation",
+                  "url": "https://velonieautomation.com/ghl-workflow-automation/",
+                  "provider": {
+                    "@id": "https://velonieautomation.com/#person"
+                  },
+                  "areaServed": {
+                    "@type": "Country",
+                    "name": "United States"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "n8n Integration",
+                  "serviceType": "n8n Integration",
+                  "url": "https://velonieautomation.com/n8n-go-highlevel-integration/",
+                  "provider": {
+                    "@id": "https://velonieautomation.com/#person"
+                  },
+                  "areaServed": {
+                    "@type": "Country",
+                    "name": "United States"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Website & Funnel Design",
+                  "serviceType": "Website & Funnel Design",
+                  "provider": {
+                    "@id": "https://velonieautomation.com/#person"
+                  },
+                  "areaServed": {
+                    "@type": "Country",
+                    "name": "United States"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "SEO/AEO Audit",
+                  "serviceType": "SEO/AEO Audit",
+                  "provider": {
+                    "@id": "https://velonieautomation.com/#person"
+                  },
+                  "areaServed": {
+                    "@type": "Country",
+                    "name": "United States"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Google Ads research and conversion QA",
+                  "serviceType": "Google Ads research and conversion QA",
+                  "provider": {
+                    "@id": "https://velonieautomation.com/#person"
+                  },
+                  "areaServed": {
+                    "@type": "Country",
+                    "name": "United States"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "GA4 and Search Console reporting review",
+                  "serviceType": "GA4 and Search Console reporting review",
+                  "provider": {
+                    "@id": "https://velonieautomation.com/#person"
+                  },
+                  "areaServed": {
+                    "@type": "Country",
+                    "name": "United States"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Do I need a GoHighLevel account before we start?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. On the call I'll tell you whether GHL is the right tool for your situation; if it is, I'll walk you through getting the account and take it from there."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "My GHL is half-built and half-working. Do you fix or rebuild?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Usually fix. The Systems Audit maps what's there, finds where leads and follow-ups leak, and ranks fixes by business impact. Rebuilds only happen when the underlying logic can't be trusted."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do you price?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Fixed scope for audits and builds, quoted in writing after the systems call. Ongoing management is a flat monthly rate."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What time zone are you in?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Philippines (GMT+8). Calls are scheduled around the client's calendar; day-to-day progress is shared in written updates."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens after handover?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You receive SOPs, annotated workflows, and a recorded walkthrough. Account access stays with you; nothing depends on me staying in the loop."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What do I get on the free systems call?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A 20-minute review of your current lead flow and a written next-step plan, whether or not we work together."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "hireMe": {
+    "source": "hire-me/index.html",
+    "lang": "en",
+    "title": "Hire Velonie | CRM, AI Automation & Integrations",
+    "meta": [
+      {
+        "name": "description",
+        "content": "Hire Velonie Baluarte for GoHighLevel CRM, AI automation, cross-platform integrations and systems QA. Experienced with n8n, Zapier, Pabbly, APIs and Voice AI."
+      },
+      {
+        "name": "theme-color",
+        "content": "#060e0a"
+      },
+      {
+        "property": "og:type",
+        "content": "profile"
+      },
+      {
+        "property": "og:title",
+        "content": "Hire Velonie Baluarte | CRM & AI Automation"
+      },
+      {
+        "property": "og:description",
+        "content": "Technical experience, case studies, QA approach and resume for CRM automation and integration roles."
+      },
+      {
+        "property": "og:url",
+        "content": "https://velonieautomation.com/hire-me/"
+      },
+      {
+        "property": "og:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      }
+    ],
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://velonieautomation.com/hire-me/"
+      },
+      {
+        "rel": "icon",
+        "type": "image/png",
+        "href": "../assets/vab-logo.png"
+      }
+    ],
+    "jsonLd": [
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "@id": "https://velonieautomation.com/hire-me/#profile",
+        "url": "https://velonieautomation.com/hire-me/",
+        "name": "Velonie Baluarte | Professional Profile",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://velonieautomation.com/#person",
+          "name": "Velonie Baluarte",
+          "jobTitle": "GoHighLevel CRM & AI Automation Specialist",
+          "url": "https://velonieautomation.com/",
+          "sameAs": [
+            "https://www.linkedin.com/in/velonie-baluarte/",
+            "https://github.com/velonieb-droid"
+          ],
+          "knowsAbout": [
+            "GoHighLevel",
+            "CRM workflow automation",
+            "AI integrations",
+            "n8n",
+            "Zapier",
+            "Pabbly",
+            "REST API integrations",
+            "Webhooks",
+            "Voice AI",
+            "Systems quality assurance",
+            "WordPress",
+            "Google Analytics 4"
+          ]
+        }
+      }
+    ]
+  },
+  "ghlSpecialist": {
+    "source": "go-highlevel-automation-specialist/index.html",
+    "lang": "en",
+    "title": "GoHighLevel Automation Specialist | Velonie Automation",
+    "meta": [
+      {
+        "name": "description",
+        "content": "Remote GoHighLevel automation specialist for US service businesses: CRM setup, lead follow-up, booking workflows, n8n integrations, testing and handover."
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "GoHighLevel Automation Specialist | Velonie Automation"
+      },
+      {
+        "property": "og:description",
+        "content": "GoHighLevel CRM systems, automated follow-up, booking workflows, n8n integrations, and documented handover for service businesses."
+      },
+      {
+        "property": "og:url",
+        "content": "https://velonieautomation.com/go-highlevel-automation-specialist/"
+      },
+      {
+        "property": "og:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:title",
+        "content": "GoHighLevel Automation Specialist | Velonie Automation"
+      },
+      {
+        "name": "twitter:description",
+        "content": "GoHighLevel CRM systems, automated follow-up, booking workflows, n8n integrations, and documented handover for service businesses."
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      }
+    ],
+    "links": [
+      {
+        "rel": "icon",
+        "type": "image/png",
+        "href": "../assets/vab-logo.png"
+      },
+      {
+        "rel": "canonical",
+        "href": "https://velonieautomation.com/go-highlevel-automation-specialist/"
+      }
+    ],
+    "jsonLd": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://velonieautomation.com/go-highlevel-automation-specialist/#service",
+            "name": "GoHighLevel Automation Specialist",
+            "serviceType": "GoHighLevel CRM Automation",
+            "provider": {
+              "@type": "Person",
+              "@id": "https://velonieautomation.com/#person",
+              "name": "Velonie Baluarte",
+              "url": "https://velonieautomation.com/"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United States"
+            },
+            "url": "https://velonieautomation.com/go-highlevel-automation-specialist/",
+            "description": "GoHighLevel CRM setup, lead follow-up automation, booking workflows, pipelines, funnels, n8n integrations, and documented handover for service businesses."
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What does a GoHighLevel automation specialist do?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A GoHighLevel automation specialist designs and builds CRM pipelines, lead routing, automated SMS and email follow-up, booking workflows, calendars, forms, funnels, integrations, and reporting so leads move through the sales process with less manual work."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can GoHighLevel automate lead follow-up?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. GoHighLevel can trigger SMS, email, task creation, pipeline updates, reminders, and internal notifications based on form submissions, calls, appointments, tags, and opportunity-stage changes."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Should I fix or rebuild my GoHighLevel account?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Most accounts should be audited first. Existing workflows can often be repaired if the underlying logic is trustworthy. Rebuilding makes sense when duplicated automations, broken triggers, poor naming, or unclear dependencies make the current system risky to maintain."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can GoHighLevel connect with n8n?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. GoHighLevel can connect with n8n through APIs, webhooks, and HTTP requests to extend CRM workflows into external systems, AI tools, databases, spreadsheets, and custom services."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What should be included in a GoHighLevel build?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A production-ready build should include requirements mapping, pipeline structure, contact fields and tags, lead routing, follow-up automation, calendars and forms, testing, error handling, documentation, and a clean handover process."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "VideoObject",
+            "@id": "https://velonieautomation.com/go-highlevel-automation-specialist/#ghl-explainer-video",
+            "name": "GoHighLevel Automation Specialist Explainer",
+            "description": "A short video about setting up GoHighLevel CRM workflows for lead capture, follow-up, booking and client handoffs.",
+            "thumbnailUrl": "https://velonieautomation.com/assets/velonie-ghl-video-poster.webp",
+            "contentUrl": "https://velonieautomation.com/assets/velonie-ghl-explainer-72s-web.mp4",
+            "embedUrl": "https://velonieautomation.com/go-highlevel-automation-specialist/",
+            "duration": "PT1M12S",
+            "uploadDate": "2026-11-04T21:48:33Z",
+            "isAccessibleForFree": true
+          }
+        ]
+      }
+    ]
+  },
+  "ghlCrmSetup": {
+    "source": "ghl-crm-setup/index.html",
+    "lang": "en",
+    "title": "GoHighLevel CRM Setup Specialist | Velonie Automation",
+    "meta": [
+      {
+        "name": "description",
+        "content": "GoHighLevel CRM setup for service businesses: pipelines, custom fields, calendars, forms, lead routing and permissions, tested and documented for your team."
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "GoHighLevel CRM Setup Specialist | Velonie Automation"
+      },
+      {
+        "property": "og:description",
+        "content": "A clean GoHighLevel CRM setup built around your real lead journey, sales process, booking flow, team responsibilities, and reporting needs."
+      },
+      {
+        "property": "og:url",
+        "content": "https://velonieautomation.com/ghl-crm-setup/"
+      },
+      {
+        "property": "og:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:title",
+        "content": "GoHighLevel CRM Setup Specialist | Velonie Automation"
+      },
+      {
+        "name": "twitter:description",
+        "content": "A clean GoHighLevel CRM setup built around your real lead journey, sales process, booking flow, team responsibilities, and reporting needs."
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      }
+    ],
+    "links": [
+      {
+        "rel": "icon",
+        "type": "image/png",
+        "href": "../assets/vab-logo.png"
+      },
+      {
+        "rel": "canonical",
+        "href": "https://velonieautomation.com/ghl-crm-setup/"
+      }
+    ],
+    "jsonLd": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://velonieautomation.com/ghl-crm-setup/#service",
+            "name": "GoHighLevel CRM Setup",
+            "serviceType": "CRM Setup and Configuration",
+            "provider": {
+              "@type": "Person",
+              "@id": "https://velonieautomation.com/#person",
+              "name": "Velonie Baluarte",
+              "url": "https://velonieautomation.com/"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United States"
+            },
+            "url": "https://velonieautomation.com/ghl-crm-setup/",
+            "description": "GoHighLevel CRM setup for service businesses: pipelines, opportunity stages, custom fields, tags, calendars, forms, lead routing, permissions, testing, and documentation."
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://velonieautomation.com/ghl-crm-setup/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What should be set up first in GoHighLevel?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Start with the sales process, pipeline stages, contact data, ownership rules, and lead sources. Workflows should be added after the CRM structure and operating rules are clear."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you organize an existing messy GHL account?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. An existing account can be audited, cleaned, renamed, consolidated, and documented before new automation is added."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you configure calendars and forms?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Calendars, forms, intake fields, booking notifications, assignment rules, and related pipeline actions can be included in the CRM setup."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you set up users and permissions?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. User roles and access can be reviewed and configured around actual responsibilities, with unnecessary administrator access reduced."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Will the setup include automation?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Core routing and operational automation can be included. Larger nurture, booking, and multi-branch workflows are scoped under GHL workflow automation."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "ghlWorkflowAutomation": {
+    "source": "ghl-workflow-automation/index.html",
+    "lang": "en",
+    "title": "GoHighLevel CRM Workflow Automation | Velonie Automation",
+    "meta": [
+      {
+        "name": "description",
+        "content": "GoHighLevel CRM workflow automation for lead routing, SMS and email follow-up, booking reminders and pipeline updates, with clear rules and pre-launch testing."
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "GoHighLevel CRM Workflow Automation | Velonie Automation"
+      },
+      {
+        "property": "og:description",
+        "content": "Reliable GoHighLevel workflows for lead response, booking, follow-up, pipeline movement, onboarding, internal alerts, and long-term nurture."
+      },
+      {
+        "property": "og:url",
+        "content": "https://velonieautomation.com/ghl-workflow-automation/"
+      },
+      {
+        "property": "og:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:title",
+        "content": "GoHighLevel CRM Workflow Automation | Velonie Automation"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Reliable GoHighLevel workflows for lead response, booking, follow-up, pipeline movement, onboarding, internal alerts, and long-term nurture."
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      }
+    ],
+    "links": [
+      {
+        "rel": "icon",
+        "type": "image/png",
+        "href": "../assets/vab-logo.png"
+      },
+      {
+        "rel": "canonical",
+        "href": "https://velonieautomation.com/ghl-workflow-automation/"
+      }
+    ],
+    "jsonLd": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://velonieautomation.com/ghl-workflow-automation/#service",
+            "name": "GoHighLevel Workflow Automation",
+            "serviceType": "CRM Workflow Automation",
+            "provider": {
+              "@type": "Person",
+              "@id": "https://velonieautomation.com/#person",
+              "name": "Velonie Baluarte",
+              "url": "https://velonieautomation.com/"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United States"
+            },
+            "url": "https://velonieautomation.com/ghl-workflow-automation/",
+            "description": "GoHighLevel workflow automation for lead routing, SMS and email follow-up, booking reminders, pipeline updates, onboarding, nurture, testing, and documented handover."
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://velonieautomation.com/ghl-workflow-automation/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Can GHL automatically follow up with new leads?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. It can send SMS and email, assign users, create tasks and opportunities, notify the team, and change follow-up based on replies, bookings, or other events."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do you prevent contacts from receiving the wrong messages?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use precise triggers, eligibility filters, status checks, goals, stop conditions, opt-out handling, and tests for duplicate or conflicting enrollment."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can workflows update opportunity stages?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Workflows can create opportunities, update stages, assign owners, record changes, and start different actions from stage movement."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you automate missed calls and no-shows?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Missed-call text back, appointment confirmations, reminders, rescheduling, no-show follow-up, and internal notifications can be automated."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you document the workflows?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Delivery includes logic and dependency notes, naming conventions, test scenarios, operational guidance, and handover documentation."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "n8nGhlIntegration": {
+    "source": "n8n-go-highlevel-integration/index.html",
+    "lang": "en",
+    "title": "n8n Automation Developer for GoHighLevel | Velonie Automation",
+    "meta": [
+      {
+        "name": "description",
+        "content": "n8n automation developer connecting GoHighLevel to APIs, webhooks and AI tools. Integrations built with validation, error handling and operating notes."
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "n8n Automation Developer for GoHighLevel | Velonie Automation"
+      },
+      {
+        "property": "og:description",
+        "content": "Connect GoHighLevel with n8n, AI tools, APIs, spreadsheets, databases, and custom services through reliable, documented workflows."
+      },
+      {
+        "property": "og:url",
+        "content": "https://velonieautomation.com/n8n-go-highlevel-integration/"
+      },
+      {
+        "property": "og:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:title",
+        "content": "n8n Automation Developer for GoHighLevel | Velonie Automation"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Connect GoHighLevel with n8n, AI tools, APIs, spreadsheets, databases, and custom services through reliable, documented workflows."
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      }
+    ],
+    "links": [
+      {
+        "rel": "icon",
+        "type": "image/png",
+        "href": "../assets/vab-logo.png"
+      },
+      {
+        "rel": "canonical",
+        "href": "https://velonieautomation.com/n8n-go-highlevel-integration/"
+      }
+    ],
+    "jsonLd": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://velonieautomation.com/n8n-go-highlevel-integration/#service",
+            "name": "n8n and GoHighLevel Integration",
+            "serviceType": "CRM and Workflow Integration",
+            "provider": {
+              "@type": "Person",
+              "@id": "https://velonieautomation.com/#person",
+              "name": "Velonie Baluarte",
+              "url": "https://velonieautomation.com/"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United States"
+            },
+            "url": "https://velonieautomation.com/n8n-go-highlevel-integration/",
+            "description": "n8n and GoHighLevel integration using APIs, webhooks, AI processing and other tools, with validation and operating notes."
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://velonieautomation.com/n8n-go-highlevel-integration/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Can n8n connect directly to GoHighLevel?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Depending on the use case, n8n can use GoHighLevel actions, webhooks, and HTTP API requests to read or update CRM data and coordinate outside services."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "When should I use n8n instead of a native GHL workflow?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use n8n when the process requires complex data transformation, multiple external systems, AI processing, custom APIs, approval logic, advanced error handling, or steps that GHL does not support natively."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can the integration prevent duplicate contacts or actions?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Deduplication rules, idempotency checks, unique identifiers, and pre-action lookups can be added before creating contacts, opportunities, posts, or notifications."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can n8n send processed data back into GoHighLevel?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. It can update contacts, custom fields, tags, opportunities, notes, and other supported records so the CRM remains useful as the operational source of truth."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Will the workflow be documented?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Professional delivery includes workflow logic, credentials and dependency notes, error paths, test scenarios, and handover guidance."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "ghlSystemsAudit": {
+    "source": "ghl-systems-audit/index.html",
+    "lang": "en",
+    "title": "GoHighLevel Systems Audit | Velonie Automation",
+    "meta": [
+      {
+        "name": "description",
+        "content": "GoHighLevel systems audit for broken workflows, missed leads, booking failures, pipeline gaps, permissions risks, and a prioritized remediation plan."
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "GoHighLevel Systems Audit | Velonie Automation"
+      },
+      {
+        "property": "og:description",
+        "content": "Find what is breaking lead handling in your GoHighLevel account and receive a prioritized, documented remediation plan."
+      },
+      {
+        "property": "og:url",
+        "content": "https://velonieautomation.com/ghl-systems-audit/"
+      },
+      {
+        "property": "og:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:title",
+        "content": "GoHighLevel Systems Audit | Velonie Automation"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Find what is breaking lead handling in your GoHighLevel account and receive a prioritized, documented remediation plan."
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      }
+    ],
+    "links": [
+      {
+        "rel": "icon",
+        "type": "image/png",
+        "href": "../assets/vab-logo.png"
+      },
+      {
+        "rel": "canonical",
+        "href": "https://velonieautomation.com/ghl-systems-audit/"
+      }
+    ],
+    "jsonLd": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://velonieautomation.com/ghl-systems-audit/#service",
+            "name": "GoHighLevel Systems Audit",
+            "serviceType": "GoHighLevel CRM Audit",
+            "provider": {
+              "@type": "Person",
+              "@id": "https://velonieautomation.com/#person",
+              "name": "Velonie Baluarte",
+              "url": "https://velonieautomation.com/"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United States"
+            },
+            "url": "https://velonieautomation.com/ghl-systems-audit/",
+            "description": "GoHighLevel systems audit for broken workflows, missed leads, booking failures, pipeline gaps, permissions risks, and a prioritized remediation plan."
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://velonieautomation.com/ghl-systems-audit/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Why audit GoHighLevel before rebuilding it?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "An audit shows what can be safely repaired, what should be rebuilt, and which issues are urgent. This avoids replacing working components or carrying hidden problems into a new build."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What problems can a GHL audit find?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It can uncover broken triggers, duplicate automations, missed-call and follow-up gaps, stalled opportunities, booking failures, poor data structure, excessive permissions, unreliable integrations, and missing documentation."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I receive a written report?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Findings are organized by impact and priority, with recommended actions and a phased remediation plan your team can review and implement."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you implement the fixes after the audit?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Audit findings can be converted into a scoped repair or rebuild project, including testing, documentation, and handover."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is the audit only for large accounts?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. It is useful whenever an existing account is difficult to trust, maintain, explain, or scale, even if it has only a few workflows."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "caseSystemsAudit": {
+    "source": "case-study-systems-audit.html",
+    "lang": "en",
+    "title": "GoHighLevel Systems Audit Case Study | Velonie Baluarte",
+    "meta": [
+      {
+        "name": "description",
+        "content": "A GHL and website audit found undocumented administrator access, a booking error and a 46% missed-call rate. Findings were ranked by risk."
+      },
+      {
+        "name": "theme-color",
+        "content": "#060e0a"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "GoHighLevel Systems Audit Case Study | Velonie Baluarte"
+      },
+      {
+        "property": "og:description",
+        "content": "A GHL and website audit found undocumented administrator access, a booking error and a 46% missed-call rate. Findings were ranked by risk."
+      },
+      {
+        "property": "og:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      },
+      {
+        "property": "og:url",
+        "content": "https://velonieautomation.com/case-study-systems-audit.html"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      }
+    ],
+    "links": [
+      {
+        "rel": "icon",
+        "type": "image/png",
+        "href": "assets/vab-logo.png"
+      },
+      {
+        "rel": "canonical",
+        "href": "https://velonieautomation.com/case-study-systems-audit.html"
+      }
+    ],
+    "jsonLd": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "@id": "https://velonieautomation.com/case-study-systems-audit.html#article",
+            "headline": "A CRM cleanup request led to findings in  account access, booking and lead-source tracking.",
+            "description": "A GHL and website audit found undocumented administrator access, a booking error and a 46% missed-call rate. Findings were ranked by risk.",
+            "author": {
+              "@type": "Person",
+              "@id": "https://velonieautomation.com/#person",
+              "name": "Velonie Baluarte",
+              "url": "https://velonieautomation.com/"
+            },
+            "publisher": {
+              "@id": "https://velonieautomation.com/#person"
+            },
+            "datePublished": "2026-07-03",
+            "dateModified": "2026-11-14",
+            "mainEntityOfPage": "https://velonieautomation.com/case-study-systems-audit.html",
+            "image": "https://velonieautomation.com/assets/velonie-systems-audit-poster.webp",
+            "video": {
+              "@id": "https://velonieautomation.com/case-study-systems-audit.html#video"
+            }
+          },
+          {
+            "@type": "VideoObject",
+            "@id": "https://velonieautomation.com/case-study-systems-audit.html#video",
+            "name": "GHL systems audit case study walkthrough",
+            "description": "30-second walkthrough of this audit: five findings ranked by risk, the method and what the audit produced",
+            "thumbnailUrl": "https://velonieautomation.com/assets/velonie-systems-audit-poster.webp",
+            "contentUrl": "https://velonieautomation.com/assets/velonie-systems-audit-30s-web.mp4",
+            "uploadDate": "2026-11-10T20:56:49Z",
+            "duration": "PT30S",
+            "isAccessibleForFree": true
+          }
+        ]
+      }
+    ]
+  },
+  "caseAutomationBuild": {
+    "source": "case-study-automation-build.html",
+    "lang": "en",
+    "title": "n8n + GoHighLevel Automation Case Study | Velonie Baluarte",
+    "meta": [
+      {
+        "name": "description",
+        "content": "Full GHL buildout plus an n8n + FastAPI + OpenAI content pipeline that posts, brands, and publishes to Facebook with zero manual steps."
+      },
+      {
+        "name": "theme-color",
+        "content": "#060e0a"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "n8n + GoHighLevel Automation Case Study | Velonie Baluarte"
+      },
+      {
+        "property": "og:description",
+        "content": "Full GHL buildout plus an n8n + FastAPI + OpenAI content pipeline that posts, brands, and publishes to Facebook with zero manual steps."
+      },
+      {
+        "property": "og:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      },
+      {
+        "property": "og:url",
+        "content": "https://velonieautomation.com/case-study-automation-build.html"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      }
+    ],
+    "links": [
+      {
+        "rel": "icon",
+        "type": "image/png",
+        "href": "assets/vab-logo.png"
+      },
+      {
+        "rel": "canonical",
+        "href": "https://velonieautomation.com/case-study-automation-build.html"
+      }
+    ],
+    "jsonLd": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "@id": "https://velonieautomation.com/case-study-automation-build.html#article",
+            "headline": "Connected a nonprofit's content queue to  image generation, branding and Facebook publishing.",
+            "description": "Full GHL buildout plus an n8n + FastAPI + OpenAI content pipeline that posts, brands, and publishes to Facebook with zero manual steps.",
+            "author": {
+              "@type": "Person",
+              "@id": "https://velonieautomation.com/#person",
+              "name": "Velonie Baluarte",
+              "url": "https://velonieautomation.com/"
+            },
+            "publisher": {
+              "@id": "https://velonieautomation.com/#person"
+            },
+            "datePublished": "2026-07-03",
+            "dateModified": "2026-11-14",
+            "mainEntityOfPage": "https://velonieautomation.com/case-study-automation-build.html",
+            "image": [
+              "https://velonieautomation.com/assets/n8n-canvas-view.webp",
+              "https://velonieautomation.com/assets/velonie-automation-build-poster.webp"
+            ],
+            "video": {
+              "@id": "https://velonieautomation.com/case-study-automation-build.html#video"
+            }
+          },
+          {
+            "@type": "VideoObject",
+            "@id": "https://velonieautomation.com/case-study-automation-build.html#video",
+            "name": "Nonprofit n8n and GoHighLevel automation build walkthrough",
+            "description": "30-second walkthrough of this build: the five-stage donor model, the Facebook auto-poster pipeline, screenshots and what shipped",
+            "thumbnailUrl": "https://velonieautomation.com/assets/velonie-automation-build-poster.webp",
+            "contentUrl": "https://velonieautomation.com/assets/velonie-automation-build-30s-web.mp4",
+            "uploadDate": "2026-11-10T21:19:50Z",
+            "duration": "PT30S",
+            "isAccessibleForFree": true
+          }
+        ]
+      }
+    ]
+  },
+  "caseGoogleAds": {
+    "source": "case-study-google-ads-conversion-qa.html",
+    "lang": "en",
+    "title": "Google Ads Research & Conversion Tracking QA Case Study",
+    "meta": [
+      {
+        "name": "description",
+        "content": "Confidential case study: Google Ads demand research, GA4 and GTM booking event validation, and landing page QA for a US business services firm."
+      },
+      {
+        "name": "theme-color",
+        "content": "#07130e"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "Confidential Engagement: Google Ads Research, Attribution & Booking QA"
+      },
+      {
+        "property": "og:description",
+        "content": "Hands-on Search campaign research, local versus national forecasts, GA4/GTM event checks, GHL direct-booking QA and unresolved attribution risks before launch."
+      },
+      {
+        "property": "og:url",
+        "content": "https://velonieautomation.com/case-study-google-ads-conversion-qa.html"
+      },
+      {
+        "property": "og:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      }
+    ],
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://velonieautomation.com/case-study-google-ads-conversion-qa.html"
+      },
+      {
+        "rel": "icon",
+        "href": "assets/vab-logo.png",
+        "type": "image/png"
+      }
+    ],
+    "jsonLd": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "@id": "https://velonieautomation.com/case-study-google-ads-conversion-qa.html#article",
+            "headline": "Confidential Engagement: Google Ads Research, Conversion Tracking and Booking QA",
+            "description": "A Google Ads case study covering keyword forecasts, native campaign analysis, GTM/GA4 event validation, GHL calendar attribution, landing page QA and a conditional campaign proposal.",
+            "author": {
+              "@type": "Person",
+              "@id": "https://velonieautomation.com/#person",
+              "name": "Velonie Baluarte",
+              "url": "https://velonieautomation.com/"
+            },
+            "publisher": {
+              "@type": "Person",
+              "@id": "https://velonieautomation.com/#person",
+              "name": "Velonie Baluarte"
+            },
+            "datePublished": "2026-11-05",
+            "dateModified": "2026-11-14",
+            "mainEntityOfPage": "https://velonieautomation.com/case-study-google-ads-conversion-qa.html",
+            "about": [
+              "Google Ads",
+              "Google Keyword Planner",
+              "Search terms",
+              "Auction Insights",
+              "Google Tag Manager",
+              "Google Analytics 4",
+              "Conversion tracking",
+              "GoHighLevel",
+              "AI receptionist",
+              "Landing-page QA"
+            ],
+            "image": "https://velonieautomation.com/assets/velonie-google-ads-poster.webp",
+            "video": {
+              "@id": "https://velonieautomation.com/case-study-google-ads-conversion-qa.html#video"
+            }
+          },
+          {
+            "@type": "VideoObject",
+            "@id": "https://velonieautomation.com/case-study-google-ads-conversion-qa.html#video",
+            "name": "Google Ads research and conversion QA walkthrough",
+            "description": "30-second walkthrough of this confidential case study: the search-to-verified-booking QA process, research direction and pre-launch status; GHL attribution issues remain pending",
+            "thumbnailUrl": "https://velonieautomation.com/assets/velonie-google-ads-poster.webp",
+            "contentUrl": "https://velonieautomation.com/assets/velonie-google-ads-confidential-30s-web.mp4",
+            "uploadDate": "2026-11-10T21:48:37Z",
+            "duration": "PT30S",
+            "isAccessibleForFree": true
+          }
+        ]
+      }
+    ]
+  },
+  "tools": {
+    "source": "tools/index.html",
+    "lang": "en",
+    "title": "Free Business, SEO and Automation Tools | Velonie Automation",
+    "meta": [
+      {
+        "name": "description",
+        "content": "Free browser-based tools: invoice generator, automation ROI calculator, SMS segment calculator, SEO meta tags, FAQ schema and AI prompts. No login."
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "Free Business, SEO and Automation Tools | Velonie Baluarte"
+      },
+      {
+        "property": "og:description",
+        "content": "Free browser-based tools for invoices, automation ROI, SMS costs, SEO tags, FAQ schema and AI prompts. No login and nothing you type is uploaded."
+      },
+      {
+        "property": "og:url",
+        "content": "https://velonieautomation.com/tools/"
+      },
+      {
+        "property": "og:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Velonie Automation"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:title",
+        "content": "Free Business, SEO and Automation Tools | Velonie Baluarte"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Free browser-based tools for invoices, automation ROI, SMS costs, SEO tags, FAQ schema and AI prompts. No login and nothing you type is uploaded."
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      }
+    ],
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://velonieautomation.com/tools/"
+      },
+      {
+        "rel": "icon",
+        "type": "image/png",
+        "href": "../assets/vab-logo.png"
+      }
+    ],
+    "jsonLd": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CollectionPage",
+            "@id": "https://velonieautomation.com/tools/#page",
+            "url": "https://velonieautomation.com/tools/",
+            "name": "Free Business, SEO and Automation Tools",
+            "description": "Free browser-based tools: an invoice generator, an automation ROI calculator, an SMS segment calculator, an SEO meta tag generator, a FAQ schema generator and an AI prompt builder.",
+            "author": {
+              "@type": "Person",
+              "@id": "https://velonieautomation.com/#person",
+              "name": "Velonie Baluarte",
+              "url": "https://velonieautomation.com/"
+            },
+            "mainEntity": {
+              "@type": "ItemList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Invoice Generator",
+                  "url": "https://velonieautomation.com/tools/invoice-generator/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Automation ROI Calculator",
+                  "url": "https://velonieautomation.com/tools/automation-roi-calculator/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "SMS Segment and Cost Calculator",
+                  "url": "https://velonieautomation.com/tools/sms-segment-calculator/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 4,
+                  "name": "SEO Meta Tag Generator",
+                  "url": "https://velonieautomation.com/tools/seo-meta-generator/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 5,
+                  "name": "FAQ Schema Generator",
+                  "url": "https://velonieautomation.com/tools/faq-schema-generator/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 6,
+                  "name": "AI Prompt Builder",
+                  "url": "https://velonieautomation.com/tools/ai-prompt-builder/"
+                }
+              ]
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Portfolio",
+                "item": "https://velonieautomation.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Free Tools",
+                "item": "https://velonieautomation.com/tools/"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "toolSeoMeta": {
+    "source": "tools/seo-meta-generator/index.html",
+    "lang": "en",
+    "title": "Free SEO Meta Tag Generator | Velonie Automation",
+    "meta": [
+      {
+        "name": "description",
+        "content": "Generate a title tag, meta description, canonical link, Open Graph and Twitter/X card tags with live character counts. Free, and it runs in your browser."
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "Free SEO Meta Tag Generator"
+      },
+      {
+        "property": "og:description",
+        "content": "Create title, description, canonical, Open Graph and Twitter/X tags with live character counts. Runs in your browser."
+      },
+      {
+        "property": "og:url",
+        "content": "https://velonieautomation.com/tools/seo-meta-generator/"
+      },
+      {
+        "property": "og:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Velonie Automation"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:title",
+        "content": "Free SEO Meta Tag Generator"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Create title, description, canonical, Open Graph and Twitter/X tags with live character counts. Runs in your browser."
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      }
+    ],
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://velonieautomation.com/tools/seo-meta-generator/"
+      },
+      {
+        "rel": "icon",
+        "type": "image/png",
+        "href": "../../assets/vab-logo.png"
+      }
+    ],
+    "jsonLd": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://velonieautomation.com/tools/seo-meta-generator/#app",
+            "name": "SEO Meta Tag Generator",
+            "url": "https://velonieautomation.com/tools/seo-meta-generator/",
+            "description": "Generates a title tag, meta description, canonical link, Open Graph and Twitter/X card tags in the browser.",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@type": "Person",
+              "@id": "https://velonieautomation.com/#person",
+              "name": "Velonie Baluarte",
+              "url": "https://velonieautomation.com/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Portfolio",
+                "item": "https://velonieautomation.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Free Tools",
+                "item": "https://velonieautomation.com/tools/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "SEO Meta Tag Generator",
+                "item": "https://velonieautomation.com/tools/seo-meta-generator/"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "toolFaqSchema": {
+    "source": "tools/faq-schema-generator/index.html",
+    "lang": "en",
+    "title": "Free FAQ Schema Generator (JSON-LD) | Velonie Automation",
+    "meta": [
+      {
+        "name": "description",
+        "content": "Create valid Schema.org FAQPage JSON-LD from your questions and answers. Add, edit and reorder items, then copy or download. Free and browser-based."
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "Free FAQ Schema Generator (JSON-LD)"
+      },
+      {
+        "property": "og:description",
+        "content": "Turn questions and answers into valid Schema.org FAQPage JSON-LD. Runs in your browser."
+      },
+      {
+        "property": "og:url",
+        "content": "https://velonieautomation.com/tools/faq-schema-generator/"
+      },
+      {
+        "property": "og:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Velonie Automation"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:title",
+        "content": "Free FAQ Schema Generator (JSON-LD)"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Turn questions and answers into valid Schema.org FAQPage JSON-LD. Runs in your browser."
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      }
+    ],
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://velonieautomation.com/tools/faq-schema-generator/"
+      },
+      {
+        "rel": "icon",
+        "type": "image/png",
+        "href": "../../assets/vab-logo.png"
+      }
+    ],
+    "jsonLd": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://velonieautomation.com/tools/faq-schema-generator/#app",
+            "name": "FAQ Schema Generator",
+            "url": "https://velonieautomation.com/tools/faq-schema-generator/",
+            "description": "Generates Schema.org FAQPage structured data in JSON-LD from questions and answers, in the browser.",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@type": "Person",
+              "@id": "https://velonieautomation.com/#person",
+              "name": "Velonie Baluarte",
+              "url": "https://velonieautomation.com/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Portfolio",
+                "item": "https://velonieautomation.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Free Tools",
+                "item": "https://velonieautomation.com/tools/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "FAQ Schema Generator",
+                "item": "https://velonieautomation.com/tools/faq-schema-generator/"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "toolPromptBuilder": {
+    "source": "tools/ai-prompt-builder/index.html",
+    "lang": "en",
+    "title": "Free AI Prompt Builder for ChatGPT | Velonie Automation",
+    "meta": [
+      {
+        "name": "description",
+        "content": "Build clear, structured prompts for ChatGPT, Claude and Gemini from guided fields and templates. A prompt builder, not an AI: nothing is sent anywhere."
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "Free AI Prompt Builder for ChatGPT, Claude and Gemini"
+      },
+      {
+        "property": "og:description",
+        "content": "Build structured prompts from guided fields and templates. Runs in your browser and calls no AI service."
+      },
+      {
+        "property": "og:url",
+        "content": "https://velonieautomation.com/tools/ai-prompt-builder/"
+      },
+      {
+        "property": "og:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Velonie Automation"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:title",
+        "content": "Free AI Prompt Builder for ChatGPT, Claude and Gemini"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Build structured prompts from guided fields and templates. Runs in your browser and calls no AI service."
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      }
+    ],
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://velonieautomation.com/tools/ai-prompt-builder/"
+      },
+      {
+        "rel": "icon",
+        "type": "image/png",
+        "href": "../../assets/vab-logo.png"
+      }
+    ],
+    "jsonLd": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://velonieautomation.com/tools/ai-prompt-builder/#app",
+            "name": "AI Prompt Builder",
+            "url": "https://velonieautomation.com/tools/ai-prompt-builder/",
+            "description": "Assembles structured prompts for AI assistants from guided fields and templates. Text is built in the browser with fixed rules and no AI model is called.",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@type": "Person",
+              "@id": "https://velonieautomation.com/#person",
+              "name": "Velonie Baluarte",
+              "url": "https://velonieautomation.com/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Portfolio",
+                "item": "https://velonieautomation.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Free Tools",
+                "item": "https://velonieautomation.com/tools/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "AI Prompt Builder",
+                "item": "https://velonieautomation.com/tools/ai-prompt-builder/"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "toolInvoice": {
+    "source": "tools/invoice-generator/index.html",
+    "lang": "en",
+    "title": "Free Invoice Generator with Logo and PDF | Velonie Automation",
+    "meta": [
+      {
+        "name": "description",
+        "content": "Create a professional invoice with your logo, line items, tax and discount, then save it as a PDF. Free, no sign-up, and nothing leaves your browser."
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "Free Invoice Generator with Logo and PDF"
+      },
+      {
+        "property": "og:description",
+        "content": "Create a branded invoice with line items, tax and discount and save it as a PDF. No sign-up. Runs in your browser."
+      },
+      {
+        "property": "og:url",
+        "content": "https://velonieautomation.com/tools/invoice-generator/"
+      },
+      {
+        "property": "og:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Velonie Automation"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:title",
+        "content": "Free Invoice Generator with Logo and PDF"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Create a branded invoice with line items, tax and discount and save it as a PDF. No sign-up. Runs in your browser."
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      }
+    ],
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://velonieautomation.com/tools/invoice-generator/"
+      },
+      {
+        "rel": "icon",
+        "type": "image/png",
+        "href": "../../assets/vab-logo.png"
+      }
+    ],
+    "jsonLd": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://velonieautomation.com/tools/invoice-generator/#app",
+            "name": "Invoice Generator",
+            "url": "https://velonieautomation.com/tools/invoice-generator/",
+            "description": "Creates an invoice with a logo, line items, discount and tax in the browser, for printing or saving as PDF.",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@type": "Person",
+              "@id": "https://velonieautomation.com/#person",
+              "name": "Velonie Baluarte",
+              "url": "https://velonieautomation.com/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Portfolio",
+                "item": "https://velonieautomation.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Free Tools",
+                "item": "https://velonieautomation.com/tools/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Invoice Generator",
+                "item": "https://velonieautomation.com/tools/invoice-generator/"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "toolRoi": {
+    "source": "tools/automation-roi-calculator/index.html",
+    "lang": "en",
+    "title": "Free Automation ROI Calculator | Velonie Automation",
+    "meta": [
+      {
+        "name": "description",
+        "content": "Estimate the hours and money manual work costs each year, and the return and payback period of automating it. Free, and it shows the formula it uses."
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "Free Automation ROI Calculator"
+      },
+      {
+        "property": "og:description",
+        "content": "Estimate hours saved, yearly benefit, ROI and payback from automating manual work. Shows its formula. Runs in your browser."
+      },
+      {
+        "property": "og:url",
+        "content": "https://velonieautomation.com/tools/automation-roi-calculator/"
+      },
+      {
+        "property": "og:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Velonie Automation"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:title",
+        "content": "Free Automation ROI Calculator"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Estimate hours saved, yearly benefit, ROI and payback from automating manual work. Shows its formula. Runs in your browser."
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      }
+    ],
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://velonieautomation.com/tools/automation-roi-calculator/"
+      },
+      {
+        "rel": "icon",
+        "type": "image/png",
+        "href": "../../assets/vab-logo.png"
+      }
+    ],
+    "jsonLd": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://velonieautomation.com/tools/automation-roi-calculator/#app",
+            "name": "Automation ROI Calculator",
+            "url": "https://velonieautomation.com/tools/automation-roi-calculator/",
+            "description": "Estimates hours saved, yearly benefit, first-year ROI and payback period for automating manual tasks, from numbers the visitor enters.",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@type": "Person",
+              "@id": "https://velonieautomation.com/#person",
+              "name": "Velonie Baluarte",
+              "url": "https://velonieautomation.com/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Portfolio",
+                "item": "https://velonieautomation.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Free Tools",
+                "item": "https://velonieautomation.com/tools/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Automation ROI Calculator",
+                "item": "https://velonieautomation.com/tools/automation-roi-calculator/"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "toolSms": {
+    "source": "tools/sms-segment-calculator/index.html",
+    "lang": "en",
+    "title": "Free SMS Segment and Cost Calculator | Velonie Automation",
+    "meta": [
+      {
+        "name": "description",
+        "content": "Count SMS characters and segments, find the emoji or curly quotes that raise the cost, and estimate the price of a campaign. Free and browser-based."
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "Free SMS Segment and Cost Calculator"
+      },
+      {
+        "property": "og:description",
+        "content": "Count SMS segments, spot characters that raise the cost and estimate campaign price. Runs in your browser."
+      },
+      {
+        "property": "og:url",
+        "content": "https://velonieautomation.com/tools/sms-segment-calculator/"
+      },
+      {
+        "property": "og:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Velonie Automation"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:title",
+        "content": "Free SMS Segment and Cost Calculator"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Count SMS segments, spot characters that raise the cost and estimate campaign price. Runs in your browser."
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      }
+    ],
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://velonieautomation.com/tools/sms-segment-calculator/"
+      },
+      {
+        "rel": "icon",
+        "type": "image/png",
+        "href": "../../assets/vab-logo.png"
+      }
+    ],
+    "jsonLd": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://velonieautomation.com/tools/sms-segment-calculator/#app",
+            "name": "SMS Segment and Cost Calculator",
+            "url": "https://velonieautomation.com/tools/sms-segment-calculator/",
+            "description": "Counts SMS characters and segments using GSM-7 and UCS-2 rules, flags characters that change the encoding and estimates campaign cost.",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@type": "Person",
+              "@id": "https://velonieautomation.com/#person",
+              "name": "Velonie Baluarte",
+              "url": "https://velonieautomation.com/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Portfolio",
+                "item": "https://velonieautomation.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Free Tools",
+                "item": "https://velonieautomation.com/tools/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "SMS Segment and Cost Calculator",
+                "item": "https://velonieautomation.com/tools/sms-segment-calculator/"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "seoReporting": {
+    "source": "seo-reporting.html",
+    "lang": "en",
+    "title": "Velonie Weekly SEO Report | Google Search Console Reporting",
+    "meta": [
+      {
+        "name": "description",
+        "content": "Velonie Weekly SEO Report is a private reporting application that uses read-only Google Search Console data to deliver structured weekly SEO insights by email."
+      },
+      {
+        "name": "theme-color",
+        "content": "#060e0a"
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "Velonie Weekly SEO Report"
+      },
+      {
+        "property": "og:description",
+        "content": "A private SEO reporting application that monitors Google Search performance and delivers structured weekly insights."
+      },
+      {
+        "property": "og:url",
+        "content": "https://velonieautomation.com/seo-reporting.html"
+      },
+      {
+        "property": "og:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Velonie Automation"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:title",
+        "content": "Velonie Weekly SEO Report"
+      },
+      {
+        "name": "twitter:description",
+        "content": "A private SEO reporting application that monitors Google Search performance and delivers structured weekly insights."
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      }
+    ],
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://velonieautomation.com/seo-reporting.html"
+      },
+      {
+        "rel": "icon",
+        "type": "image/png",
+        "href": "assets/vab-logo.png"
+      }
+    ],
+    "jsonLd": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://velonieautomation.com/seo-reporting.html#page",
+            "url": "https://velonieautomation.com/seo-reporting.html",
+            "name": "Velonie Weekly SEO Report",
+            "description": "Information page for Velonie Weekly SEO Report, a private application that uses read-only Google Search Console data to deliver weekly SEO reports by email.",
+            "inLanguage": "en",
+            "publisher": {
+              "@type": "Person",
+              "@id": "https://velonieautomation.com/#person",
+              "name": "Velonie Baluarte",
+              "url": "https://velonieautomation.com/"
+            },
+            "relatedLink": "https://velonieautomation.com/privacy-policy.html"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Portfolio",
+                "item": "https://velonieautomation.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Velonie Weekly SEO Report",
+                "item": "https://velonieautomation.com/seo-reporting.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "privacyPolicy": {
+    "source": "privacy-policy.html",
+    "lang": "en",
+    "title": "Privacy Policy | Velonie Automation",
+    "meta": [
+      {
+        "name": "description",
+        "content": "How velonieautomation.com handles visitor data (analytics, AI chat, Cal.com booking) and how Velonie Weekly SEO Report uses Google Search Console data."
+      },
+      {
+        "name": "theme-color",
+        "content": "#060e0a"
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "Privacy Policy | Velonie Automation"
+      },
+      {
+        "property": "og:description",
+        "content": "How velonieautomation.com handles visitor data and how the Velonie Weekly SEO Report application uses Google Search Console data."
+      },
+      {
+        "property": "og:url",
+        "content": "https://velonieautomation.com/privacy-policy.html"
+      },
+      {
+        "property": "og:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Velonie Automation"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:title",
+        "content": "Privacy Policy | Velonie Automation"
+      },
+      {
+        "name": "twitter:description",
+        "content": "How velonieautomation.com handles visitor data and how the Velonie Weekly SEO Report application uses Google Search Console data."
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      }
+    ],
+    "links": [
+      {
+        "rel": "canonical",
+        "href": "https://velonieautomation.com/privacy-policy.html"
+      },
+      {
+        "rel": "icon",
+        "type": "image/png",
+        "href": "assets/vab-logo.png"
+      }
+    ],
+    "jsonLd": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://velonieautomation.com/privacy-policy.html#page",
+            "url": "https://velonieautomation.com/privacy-policy.html",
+            "name": "Privacy Policy",
+            "description": "Privacy policy for velonieautomation.com and the Velonie Weekly SEO Report application.",
+            "dateModified": "2026-11-15",
+            "inLanguage": "en",
+            "publisher": {
+              "@type": "Person",
+              "@id": "https://velonieautomation.com/#person",
+              "name": "Velonie Baluarte",
+              "url": "https://velonieautomation.com/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Portfolio",
+                "item": "https://velonieautomation.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Privacy Policy",
+                "item": "https://velonieautomation.com/privacy-policy.html"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

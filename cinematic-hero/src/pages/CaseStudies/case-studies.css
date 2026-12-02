@@ -1,0 +1,27 @@
+/* Case-study pages only (prefix cs-). Uses the shared CSS variables. */
+
+/* The case-study overview videos are vertical (9:16): keep them phone-sized in the hero. */
+.cs-page .ds-hero__side .player--9x16 {
+  width: 100%;
+  max-width: 22rem;
+  justify-self: center;
+}
+
+.cs-gallery {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 760px) {
+  .cs-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.cs-gallery__item {
+  min-width: 0;
+}

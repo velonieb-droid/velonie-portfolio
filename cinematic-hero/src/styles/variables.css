@@ -1,0 +1,88 @@
+/* ──────────────────────────────────────────────────────────────
+   Velonie Automation: cinematic hero design tokens
+   ────────────────────────────────────────────────────────────── */
+:root {
+  /* Approved colour system */
+  --c-navy: #061426;
+  --c-blue-dark: #09264a;
+  --c-electric: #086eff;
+  --c-cyan: #00c8ff;
+  --c-ice: #8ceaff;
+  --c-white: #f4faff;
+
+  /* Derived tones */
+  --c-navy-rgb: 6 20 38;
+  --c-electric-rgb: 8 110 255;
+  --c-cyan-rgb: 0 200 255;
+  --c-ice-rgb: 140 234 255;
+  --c-text: var(--c-white);
+  --c-text-soft: rgb(244 250 255 / 0.78);
+  --c-text-faint: rgb(244 250 255 / 0.56);
+  --c-hairline: rgb(140 234 255 / 0.16);
+
+  /* Typography: the portfolio's own families (Outfit display, Inter text) */
+  --font-display: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+  --font-text: 'Inter', 'Segoe UI', system-ui, sans-serif;
+
+  --fs-eyebrow: clamp(0.7rem, 0.62rem + 0.22vw, 0.8rem);
+  --fs-title: clamp(2.65rem, 1.05rem + 3.75vw, 5.4rem);
+  --fs-lede: clamp(1rem, 0.92rem + 0.3vw, 1.2rem);
+  --fs-btn: 0.98rem;
+
+  /* Layout */
+  --gutter: clamp(1.25rem, 4.6vw, 5.5rem);
+  --nav-h: clamp(4.25rem, 3.6rem + 1.5vw, 5.5rem);
+  --copy-w: 35rem;
+  --logo-h: clamp(2.5rem, 2rem + 1.1vw, 3.25rem);
+  --tech-logo-h: 1.2rem;
+
+  /* Stage: fixed aspect so the composition never distorts (width / height) */
+  --stage-aspect: 0.95;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-cinematic: cubic-bezier(0.22, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+
+  /* Radii and glow */
+  --radius-btn: 999px;
+  --glow-electric: 0 0 0 1px rgb(var(--c-electric-rgb) / 0.55), 0 10px 40px -8px rgb(var(--c-electric-rgb) / 0.75);
+  --glow-panel: drop-shadow(0 18px 40px rgb(0 0 0 / 0.45)) drop-shadow(0 0 22px rgb(var(--c-cyan-rgb) / 0.16));
+
+  /* ── Homepage design system (extends the hero tokens) ── */
+  --content-w: 76rem;
+  --section-pad: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+  --space-1: 0.5rem;
+  --space-2: 0.75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --space-7: 4.5rem;
+
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+
+  --fs-h2: clamp(2rem, 1.25rem + 2.6vw, 3.35rem);
+  --fs-h3: clamp(1.2rem, 1.05rem + 0.55vw, 1.55rem);
+  --fs-body: clamp(1rem, 0.96rem + 0.16vw, 1.08rem);
+  --fs-small: 0.875rem;
+  --fs-micro: 0.72rem;
+
+  /* Glass: translucent navy + hairline ice rim. No backdrop blur (performance). */
+  --glass-bg: linear-gradient(180deg, rgb(9 38 74 / 0.62) 0%, rgb(6 20 38 / 0.72) 100%);
+  --glass-bg-raised: linear-gradient(180deg, rgb(12 52 102 / 0.7) 0%, rgb(7 26 52 / 0.82) 100%);
+  --glass-border: rgb(var(--c-ice-rgb) / 0.14);
+  --glass-border-strong: rgb(var(--c-ice-rgb) / 0.3);
+  --shadow-card: 0 30px 60px -36px rgb(0 0 0 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.05);
+  --shadow-raised: 0 40px 80px -40px rgb(var(--c-electric-rgb) / 0.45), 0 30px 60px -36px rgb(0 0 0 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.08);
+  --focus-ring: 0 0 0 2px var(--c-navy), 0 0 0 4px var(--c-ice);
+
+  --dur-fast: 0.25s;
+  --dur-med: 0.55s;
+  --dur-slow: 0.9s;
+
+  color-scheme: dark;
+}

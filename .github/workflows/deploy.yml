@@ -1,0 +1,85 @@
+# Builds the React site in cinematic-hero/ and publishes cinematic-hero/dist to GitHub Pages
+# (custom domain velonieautomation.com, from the CNAME file in the build output).
+#
+# Production deploys run only for main: on every push to main, or manually from main.
+# Pages → Source must be set to "GitHub Actions" for the deploy job to publish.
+name: Deploy site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Nothing by default; each job asks only for what it needs.
+permissions: {}
+
+# One production deploy at a time. A running deploy is never cancelled halfway.
+concurrency:
+  group: pages-production
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Validate and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: cinematic-hero
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: cinematic-hero/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check
+        run: npx tsc -b
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test
+
+      # Production build: original robots.txt, no noindex, GA4 and the chat widget.
+      # (`npm run build` is the preview build: noindex everywhere. Never deploy it.)
+      - name: Build (production)
+        run: npm run build:production
+
+      - name: Validate the built site (routes, SEO, links, analytics markers)
+        run: node scripts/check-site.mjs --production
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: cinematic-hero/dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    # Production only from main, including manual runs.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
