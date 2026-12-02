@@ -14,9 +14,9 @@ import './VABLogoIntro.css'
  * is held at its first frame (<html data-hero-hold>, see engine/clock.ts) and starts from
  * the beginning when the intro hands over: as the intro fades out, or when it is skipped. Whether the intro
  * runs is decided before first paint by the inline script in index.html, which sets
- * <html data-intro="pending"> on a direct homepage visit (once per browser session;
- * `?intro=1` forces it, `?intro=0` disables it) unless the visitor prefers reduced motion
- * or has paused motion. Without that attribute this component renders nothing visible.
+ * <html data-intro="pending"> on every direct load or refresh of the homepage (`?intro=0`
+ * disables it) unless the visitor prefers reduced motion or has paused motion. Navigating
+ * to the homepage inside the site does not replay it. Without that attribute this component renders nothing visible.
  *
  * States on <html data-intro>:
  *   pending  → navy layer while the 3D scene chunk loads
@@ -28,18 +28,11 @@ import './VABLogoIntro.css'
  * The intro never holds the page: the Skip control, Escape, Tab or any other key, wheel,
  * touch-scroll or a tap ends it; if the 3D scene is not ready LATE_MS after navigation it
  * is skipped; a CSS failsafe hides the layer if JavaScript never takes over.
- *
- * "Seen for this session" means the visitor saw it: it played, or they skipped it. When it
- * is skipped automatically (too slow to start, lost WebGL context) it is tried again on the
- * next homepage visit, at most MAX_MISSED times per session, so a slow device does not wait
- * on every visit.
+
  */
 
 type IntroState = 'pending' | 'playing' | 'static' | 'leaving' | 'done'
 
-const SEEN_KEY = 'vab-intro-seen'
-const MISSED_KEY = 'vab-intro-missed'
-const MAX_MISSED = 2
 /** If the 3D scene is not ready by this time (ms since navigation start), the intro is skipped instead of delaying the homepage. */
 const LATE_MS = 3000
 const STATIC_MS = 2000
@@ -84,23 +77,6 @@ function runIntro(root: HTMLElement, canvas: HTMLCanvasElement, img: HTMLImageEl
   let watchdog = 0
   const reduceMq = window.matchMedia('(prefers-reduced-motion: reduce)')
 
-  const markSeen = () => {
-    try {
-      sessionStorage.setItem(SEEN_KEY, '1')
-    } catch {
-      /* storage unavailable: the intro may play again on the next visit */
-    }
-  }
-  /** Skipped without the visitor seeing it: retry next visit, up to MAX_MISSED times per session. */
-  const markMissed = () => {
-    try {
-      const missed = Number(sessionStorage.getItem(MISSED_KEY) ?? 0) + 1
-      sessionStorage.setItem(MISSED_KEY, String(missed))
-      if (missed >= MAX_MISSED) markSeen()
-    } catch {
-      /* storage unavailable */
-    }
-  }
   const releaseScene = () => {
     scene?.dispose()
     scene = null
@@ -117,15 +93,10 @@ function runIntro(root: HTMLElement, canvas: HTMLCanvasElement, img: HTMLImageEl
     if (root.contains(document.activeElement)) document.getElementById('main')?.focus({ preventScroll: true })
   }
 
-  /**
-   * Ends the intro early with a short fade. `byVisitor`: they skipped it (counts as seen);
-   * false for automatic exits (late start, lost context, setup failure), which retry.
-   */
-  const leave = (ms = SKIP_FADE_MS, byVisitor = true) => {
+  /** Ends the intro early with a short fade (skip, late start, lost context, reduced motion). */
+  const leave = (ms = SKIP_FADE_MS) => {
     if (finished) return
     finished = true
-    if (byVisitor) markSeen()
-    else markMissed()
     releaseScene()
     heroClock.release() // the hero entrance plays as the layer fades
     root.style.setProperty('--vab-leave-ms', `${ms}ms`)
@@ -180,7 +151,6 @@ function runIntro(root: HTMLElement, canvas: HTMLCanvasElement, img: HTMLImageEl
   const runStatic = () => {
     if (finished) return
     finished = true
-    markSeen()
     writeState('static') // CSS: the official SVG fades in, holds, the layer fades out
     window.clearTimeout(watchdog)
     watchdog = window.setTimeout(() => heroClock.release(), STATIC_RELEASE_MS)
@@ -201,7 +171,7 @@ function runIntro(root: HTMLElement, canvas: HTMLCanvasElement, img: HTMLImageEl
   // Never keep the homepage waiting on a scene that does not arrive.
   if (freezeAt === null) {
     watchdog = window.setTimeout(() => {
-      if (readState() === 'pending') leave(SKIP_FADE_MS, false)
+      if (readState() === 'pending') leave()
     }, Math.max(0, LATE_MS + 300 - performance.now()))
   }
   loadScene()
@@ -213,7 +183,7 @@ function runIntro(root: HTMLElement, canvas: HTMLCanvasElement, img: HTMLImageEl
         done()
         return null
       }
-      return createVABLogoScene(canvas, root, img, () => leave(SKIP_FADE_MS, false), () => finished || destroyed)
+      return createVABLogoScene(canvas, root, img, () => leave(), () => finished || destroyed)
     })
     .then((created) => {
       if (!created) return
@@ -221,7 +191,7 @@ function runIntro(root: HTMLElement, canvas: HTMLCanvasElement, img: HTMLImageEl
       // Ready too late: go straight to the homepage rather than delay it.
       if (freezeAt === null && performance.now() > LATE_MS) {
         created.dispose()
-        return leave(SKIP_FADE_MS, false)
+        return leave()
       }
       scene = created
       root.dataset.rendered = ''
@@ -243,7 +213,6 @@ function runIntro(root: HTMLElement, canvas: HTMLCanvasElement, img: HTMLImageEl
       }
       created.play(onFrame, () => {
         finished = true
-        markSeen()
         done()
       })
     })
@@ -251,7 +220,7 @@ function runIntro(root: HTMLElement, canvas: HTMLCanvasElement, img: HTMLImageEl
       if (import.meta.env.DEV) console.warn('[vab-intro] 3D scene unavailable', err)
       // The scene could not be built (for example a WebGL failure): show the static logo instead.
       if (!finished && readState() === 'pending') runStatic()
-      else leave(SKIP_FADE_MS, false)
+      else leave()
     })
 
   return controller
