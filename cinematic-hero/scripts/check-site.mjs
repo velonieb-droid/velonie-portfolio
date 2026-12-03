@@ -18,7 +18,11 @@ const here = dirname(fileURLToPath(import.meta.url))
 const app = resolve(here, '..')
 const dist = resolve(app, 'dist')
 const production = process.argv.includes('--production')
-const legacy = JSON.parse(readFileSync(resolve(app, 'src/seo/legacyHead.json'), 'utf8'))
+// Expected head per route: the originals, plus pages created in this app (src/seo/pageHead.json).
+const legacy = {
+  ...JSON.parse(readFileSync(resolve(app, 'src/seo/legacyHead.json'), 'utf8')),
+  ...JSON.parse(readFileSync(resolve(app, 'src/seo/pageHead.json'), 'utf8')),
+}
 const manifestSrc = readFileSync(resolve(app, 'src/app/routeManifest.ts'), 'utf8')
 const routes = [...manifestSrc.matchAll(/\{ id: '(\w+)', path: '([^']+)', file: '([^']+)'/g)].map((m) => ({ id: m[1], path: m[2], file: m[3] }))
 

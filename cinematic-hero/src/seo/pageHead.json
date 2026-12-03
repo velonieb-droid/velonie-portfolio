@@ -1,0 +1,190 @@
+{
+  "websiteDevelopment": {
+    "source": null,
+    "lang": "en",
+    "title": "Website Development | SEO, AEO & Analytics | Velonie Automation",
+    "meta": [
+      {
+        "name": "description",
+        "content": "Modern website development with responsive design, technical SEO, AEO, Schema Markup, Google Search Console, GA4 and conversion tracking."
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "Website Development | SEO, AEO & Analytics | Velonie Automation"
+      },
+      {
+        "property": "og:description",
+        "content": "Responsive websites, landing pages and booking flows with technical SEO, AEO, schema markup, Search Console, GA4 and conversion tracking."
+      },
+      {
+        "property": "og:url",
+        "content": "https://velonieautomation.com/website-development/"
+      },
+      {
+        "property": "og:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:title",
+        "content": "Website Development | SEO, AEO & Analytics | Velonie Automation"
+      },
+      {
+        "name": "twitter:description",
+        "content": "Responsive websites, landing pages and booking flows with technical SEO, AEO, schema markup, Search Console, GA4 and conversion tracking."
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg"
+      }
+    ],
+    "links": [
+      {
+        "rel": "icon",
+        "type": "image/png",
+        "href": "../assets/vab-logo.png"
+      },
+      {
+        "rel": "canonical",
+        "href": "https://velonieautomation.com/website-development/"
+      }
+    ],
+    "jsonLd": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://velonieautomation.com/website-development/#webpage",
+            "url": "https://velonieautomation.com/website-development/",
+            "name": "Website Development | SEO, AEO & Analytics | Velonie Automation",
+            "description": "Modern website development with responsive design, technical SEO, AEO, Schema Markup, Google Search Console, GA4 and conversion tracking.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://velonieautomation.com/#website"
+            },
+            "about": {
+              "@id": "https://velonieautomation.com/website-development/#service"
+            },
+            "breadcrumb": {
+              "@id": "https://velonieautomation.com/website-development/#breadcrumb"
+            }
+          },
+          {
+            "@type": "Service",
+            "@id": "https://velonieautomation.com/website-development/#service",
+            "name": "Website Development",
+            "serviceType": "Website Development",
+            "provider": {
+              "@type": "Person",
+              "@id": "https://velonieautomation.com/#person",
+              "name": "Velonie Baluarte",
+              "url": "https://velonieautomation.com/"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United States"
+            },
+            "url": "https://velonieautomation.com/website-development/",
+            "description": "Responsive website development for service businesses: landing pages, booking and inquiry pages, conversion-focused layouts, forms and CRM integrations, with technical SEO, AEO-ready content structure, schema markup, Google Search Console, GA4 and conversion tracking."
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://velonieautomation.com/website-development/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://velonieautomation.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Website Development",
+                "item": "https://velonieautomation.com/website-development/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://velonieautomation.com/website-development/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is included in your website development service?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It depends on the project. A build can include page planning, responsive design and development, lead and booking forms, on-page and technical SEO, an AEO-friendly content structure, schema markup where it applies, Google Search Console and GA4 setup, conversion tracking and a connection to your CRM. The exact scope is agreed after reviewing your goals and current setup."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Will my website work on desktop and mobile?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Every page is built to be responsive and is checked at common phone, tablet and desktop widths before handover, including navigation, forms and booking steps."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you provide SEO and AEO implementation?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, as part of the build: unique page titles and meta descriptions, a clear heading structure, internal links, crawlable and indexable pages, optimized images, a sitemap and robots.txt, and content organized into clear questions and direct answers. These foundations help search engines and AI systems understand the site, but no one can guarantee rankings, rich results or citations in AI answers."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is Schema Markup?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Schema markup is structured data, usually added as JSON-LD, that describes a page in the shared Schema.org vocabulary: the business behind the site, the service a page offers and where the page sits in the site. Types such as Organization, WebSite, Service, BreadcrumbList and LocalBusiness are chosen page by page, and only where the visible content supports them."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you configure Google Search Console and GA4?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Setup can include verifying the site in Google Search Console, submitting the sitemap and reviewing indexing, and creating a GA4 property and data stream installed with the Google tag or Google Tag Manager. The accounts stay in your name."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you track form submissions and booking conversions?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Form submissions, important button clicks and completed bookings can be sent to GA4 as events and marked as key events, through the Google tag or Google Tag Manager. Each event is tested before handover. How a booking is tracked depends on the booking tool, since some embedded calendars need their own event setup."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you integrate my website with a CRM?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Forms and booking flows can send each inquiry to a CRM such as GoHighLevel, directly or through Zapier, n8n or webhooks, so new leads arrive in the pipeline with their source. CRM setup and workflow automation are also available as separate services."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you provide ongoing website maintenance?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ongoing support can be discussed after the build, based on what the site needs, such as content updates, form and tracking checks, or changes as your services evolve. Every build ends with documentation, so your team or another developer can maintain the site."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

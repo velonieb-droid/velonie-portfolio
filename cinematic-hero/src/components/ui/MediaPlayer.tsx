@@ -21,6 +21,8 @@ interface MediaPlayerProps {
    * actually starts (title/context), plus an optional event on every play.
    */
   analytics?: { title: string; context: string; playEvent?: { name: string; params?: Record<string, unknown> } }
+  /** Called when playback reaches the end (e.g. a completion event). */
+  onEnded?: (video: HTMLVideoElement) => void
   className?: string
 }
 
@@ -33,7 +35,7 @@ type State = 'idle' | 'loading' | 'playing' | 'paused' | 'error'
  * `key`, so switching remounts the player: the old video stops and unloads.
  * Has loading and error states (with a download fallback, as on the live site).
  */
-export function MediaPlayer({ video, label, title, meta, downloadName, aspect = '16/9', muted = false, analytics, className }: MediaPlayerProps) {
+export function MediaPlayer({ video, label, title, meta, downloadName, aspect = '16/9', muted = false, analytics, onEnded, className }: MediaPlayerProps) {
   const rootRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
   const [state, setState] = useState<State>('idle')
@@ -81,6 +83,7 @@ export function MediaPlayer({ video, label, title, meta, downloadName, aspect = 
             if (analytics) trackVideoStart(e.currentTarget, analytics.title, analytics.context)
           }}
           onPause={() => setState((s) => (s === 'error' ? s : 'paused'))}
+          onEnded={onEnded ? (e) => onEnded(e.currentTarget) : undefined}
           onWaiting={() => setState('loading')}
           onError={() => setState('error')}
         >

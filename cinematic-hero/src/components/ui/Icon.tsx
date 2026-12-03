@@ -35,6 +35,14 @@ const PATHS = {
   video: 'M4 6.5h11v11H4zM15 10l5-3v10l-5-3',
   spark: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z',
   menu: 'M4 7h16M4 12h16M4 17h16',
+  devices: 'M3 6h12.5v9H3zM1.5 18h15M18.5 9h4v10.5h-4zM20.5 17.5h.01',
+  target: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM12 12.25a.25.25 0 1 0 0-.5.25.25 0 0 0 0 .5z',
+  plug: 'M9 3.5v4M15 3.5v4M6.5 7.5h11v3a5.5 5.5 0 0 1-11 0zM12 16v4.5',
+  landing: 'M5 3.5h14v17H5zM8 7h8M8 10h5M8 15h8v2.5H8z',
+  chart: 'M4 19.5h16M7 16v-4M11 16V8M15 16v-6M19 16V5',
+  code: 'M8.5 8 4.5 12l4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13',
+  tag: 'M3.5 12.5 11 5h8v8l-7.5 7.5zM15.5 8.5h.01',
+  restart: 'M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4',
 } as const
 
 export type IconName = keyof typeof PATHS
