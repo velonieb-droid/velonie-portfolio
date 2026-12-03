@@ -49,6 +49,7 @@ If the calendar embed is blocked or unavailable, the user can still contact via 
 
 ## Maintenance & privacy
 
+- Never store personal resume/CV PDFs, home addresses, or credentials in this public repository. Keep resume delivery behind the request-by-email flow.
 - Update portfolio project claims only when supported by real work and evidence.
 - Verify client approval before publishing logos, screenshots, testimonials or sensitive workflow details.
 - Remove credentials, contact data, health information and other client-sensitive material from screenshots.
