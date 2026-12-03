@@ -41,19 +41,23 @@ const rootRelative = (href: string) => (/^(https?:)?\/\//.test(href) || href.sta
 const PREVIEW_ROBOTS = 'noindex, nofollow'
 
 /**
- * Link previews (Messenger, Facebook, WhatsApp, LinkedIn …): the share image's size, type and
- * description, added right after its og:image. Without a declared size, Facebook and Messenger
- * can show a link shared for the first time without its image. Values match the file in assets/
- * (scripts/check-site.mjs reads the JPEG and compares).
+ * Link previews (Messenger, Facebook, WhatsApp, LinkedIn …). The original pages share
+ * automation-portfolio-hero-og.jpg; the site now shares the branded version of that artwork
+ * (VAB logo and name, centred so a square crop keeps them) in og:image and twitter:image,
+ * followed by its size, type and description. Without a declared size, Facebook and Messenger
+ * can show a link shared for the first time without its image. Values match the file in
+ * assets/ (scripts/check-site.mjs reads the JPEG and compares).
  */
-const SHARE_IMAGES: Record<string, { width: number; height: number; type: string; alt: string }> = {
+const SHARE_IMAGES: Record<string, { url: string; width: number; height: number; type: string; alt: string }> = {
   'https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg': {
+    url: 'https://velonieautomation.com/assets/velonie-automation-share.jpg',
     width: 1200,
-    height: 658,
+    height: 630,
     type: 'image/jpeg',
-    alt: 'Velonie Automation: a glass dashboard of connected CRM workflows, pipeline stages and analytics above a desk.',
+    alt: 'VAB logo, Velonie Automation: CRM systems, AI, automation and websites.',
   },
 }
+const IMAGE_TAGS = new Set(['og:image', 'twitter:image'])
 
 export function headFor(routeId: string): HeadData {
   const page = PAGES[routeId]
@@ -66,9 +70,10 @@ export function headFor(routeId: string): HeadData {
       tags.push({ tag: 'meta', attrs: { name: 'robots', content: SITE_MODE === 'production' ? m.content : PREVIEW_ROBOTS } })
       continue
     }
-    tags.push({ tag: 'meta', attrs: { ...m } as Record<string, string> })
-    const image = 'property' in m && m.property === 'og:image' ? SHARE_IMAGES[m.content] : undefined
-    if (image) {
+    const key = 'property' in m ? m.property : m.name
+    const image = IMAGE_TAGS.has(key) ? SHARE_IMAGES[m.content] : undefined
+    tags.push({ tag: 'meta', attrs: { ...m, ...(image ? { content: image.url } : {}) } as Record<string, string> })
+    if (image && key === 'og:image') {
       tags.push({ tag: 'meta', attrs: { property: 'og:image:width', content: String(image.width) } })
       tags.push({ tag: 'meta', attrs: { property: 'og:image:height', content: String(image.height) } })
       tags.push({ tag: 'meta', attrs: { property: 'og:image:type', content: image.type } })
