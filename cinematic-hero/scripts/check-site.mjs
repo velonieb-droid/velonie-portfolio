@@ -4,6 +4,7 @@
 // For every prerendered route (and the pass-through pages it links to):
 //   - the file exists at the exact live path
 //   - <title>, meta description, canonical, one <h1>, robots as expected
+//   - original Open Graph / Twitter tags kept; the share image's declared size matches the file
 //   - JSON-LD blocks parse and match the originals (count, no duplicates)
 //   - unique ids, no empty hrefs
 //   - every internal link / image / video / script / stylesheet resolves to a file in dist/
@@ -34,6 +35,20 @@ const idsOf = (file) => {
   return idsCache.get(file)
 }
 
+const SITE_ORIGIN = 'https://velonieautomation.com'
+/** Pixel size from a JPEG's start-of-frame marker. */
+const jpegSize = (file) => {
+  const b = readFileSync(file)
+  if (b[0] !== 0xff || b[1] !== 0xd8) return null
+  for (let i = 2; i + 9 < b.length; ) {
+    if (b[i] !== 0xff) return null
+    const marker = b[i + 1]
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) return { height: b.readUInt16BE(i + 5), width: b.readUInt16BE(i + 7) }
+    i += 2 + b.readUInt16BE(i + 2)
+  }
+  return null
+}
+
 const descriptions = new Map()
 let linksChecked = 0
 for (const r of routes) {
@@ -62,9 +77,22 @@ for (const r of routes) {
   const robots = [...head.matchAll(/<meta name="robots" content="([^"]*)"/g)].map((m) => m[1])
   if (robots.length > 1) fail(r.path, 'more than one robots meta')
   if (!production && robots[0] !== 'noindex, nofollow') fail(r.path, `preview robots is "${robots[0]}"`)
-  const og = (head.match(/property="og:/g) ?? []).length
+  // The original Open Graph tags, plus (for link previews) the share image's og:image:* details.
+  const og = (head.match(/property="og:(?!image:)/g) ?? []).length
   const origOg = orig.meta.filter((m) => m.property?.startsWith('og:')).length
   if (og !== origOg) fail(r.path, `og tags ${og} ≠ original ${origOg}`)
+  const ogImage = head.match(/<meta property="og:image" content="([^"]*)"/)?.[1]
+  if (ogImage) {
+    const declared = ['width', 'height'].map((k) => Number(head.match(new RegExp(`<meta property="og:image:${k}" content="(\\d+)"`))?.[1]))
+    if (!/<meta property="og:image:alt" content="[^"]+"/.test(head)) fail(r.path, 'og:image without og:image:alt')
+    const local = ogImage.startsWith(SITE_ORIGIN + '/') ? fileFor(ogImage.slice(SITE_ORIGIN.length)) : null
+    if (!local || !existsSync(local)) fail(r.path, `og:image is not a file in dist/: ${ogImage}`)
+    else {
+      const actual = jpegSize(local)
+      if (!actual) fail(r.path, `og:image is not a readable JPEG: ${ogImage}`)
+      else if (actual.width !== declared[0] || actual.height !== declared[1]) fail(r.path, `og:image is ${actual.width}×${actual.height}, declared ${declared[0]}×${declared[1]}`)
+    }
+  }
   const tw = (head.match(/name="twitter:/g) ?? []).length
   const origTw = orig.meta.filter((m) => m.name?.startsWith('twitter:')).length
   if (tw !== origTw) fail(r.path, `twitter tags ${tw} ≠ original ${origTw}`)
