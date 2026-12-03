@@ -40,6 +40,21 @@ const rootRelative = (href: string) => (/^(https?:)?\/\//.test(href) || href.sta
 
 const PREVIEW_ROBOTS = 'noindex, nofollow'
 
+/**
+ * Link previews (Messenger, Facebook, WhatsApp, LinkedIn …): the share image's size, type and
+ * description, added right after its og:image. Without a declared size, Facebook and Messenger
+ * can show a link shared for the first time without its image. Values match the file in assets/
+ * (scripts/check-site.mjs reads the JPEG and compares).
+ */
+const SHARE_IMAGES: Record<string, { width: number; height: number; type: string; alt: string }> = {
+  'https://velonieautomation.com/assets/automation-portfolio-hero-og.jpg': {
+    width: 1200,
+    height: 658,
+    type: 'image/jpeg',
+    alt: 'Velonie Automation: a glass dashboard of connected CRM workflows, pipeline stages and analytics above a desk.',
+  },
+}
+
 export function headFor(routeId: string): HeadData {
   const page = PAGES[routeId]
   if (!page) throw new Error(`No head metadata for route "${routeId}"`)
@@ -52,6 +67,13 @@ export function headFor(routeId: string): HeadData {
       continue
     }
     tags.push({ tag: 'meta', attrs: { ...m } as Record<string, string> })
+    const image = 'property' in m && m.property === 'og:image' ? SHARE_IMAGES[m.content] : undefined
+    if (image) {
+      tags.push({ tag: 'meta', attrs: { property: 'og:image:width', content: String(image.width) } })
+      tags.push({ tag: 'meta', attrs: { property: 'og:image:height', content: String(image.height) } })
+      tags.push({ tag: 'meta', attrs: { property: 'og:image:type', content: image.type } })
+      tags.push({ tag: 'meta', attrs: { property: 'og:image:alt', content: image.alt } })
+    }
   }
   if (!robotsSeen && SITE_MODE !== 'production') tags.push({ tag: 'meta', attrs: { name: 'robots', content: PREVIEW_ROBOTS } })
   for (const l of page.links) tags.push({ tag: 'link', attrs: { ...l, href: rootRelative(l.href) } })
