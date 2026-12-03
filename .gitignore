@@ -1,10 +1,27 @@
 # Keep source/private resume drafts out of the public portfolio repo.
+/Velonie-Baluarte-Digital-Automation-Resume-2026.pdf
+*Resume*.pdf
+*resume*.pdf
 Curriculum Vitae*.docx
 Curriculum Vitae*.pdf
 *.docx
 
 # Keep alternate generated resume formats local unless intentionally published.
 Velonie-Baluarte-Digital-Automation-Resume-2026.html
+
+# Local secrets and credential material must never be committed.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+*-service-account*.json
+secrets/
+credentials/
 
 # Local/system noise
 Thumbs.db
