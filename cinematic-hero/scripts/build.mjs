@@ -98,6 +98,10 @@ log(`prerendered ${written.length} routes`)
 /* ── The live site's own files (copied unchanged) ── */
 const generated = new Set(written)
 const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: repo, encoding: 'utf8' }).split('\0').filter(Boolean)
+// Never publish private personal documents, even if one is accidentally tracked by Git.
+const isPrivateDocument = (file) =>
+  /\.(?:pdf|docx?)$/i.test(file) &&
+  /(?:resume|curriculum[ _-]?vitae|(?:^|[\\/_-])cv(?:[._-]|$))/i.test(file)
 // Not part of the live site: the app sources, the hero asset pack (bundled into /static by Vite)
 // and the deployment workflow.
 const SKIP = (f) =>
@@ -105,6 +109,7 @@ const SKIP = (f) =>
   f.startsWith('assets/vab-cinematic-hero/') ||
   f.startsWith('.github/') ||
   f.startsWith('tests/') ||
+  isPrivateDocument(f) ||
   f === 'README.md' ||
   f === '.gitignore' ||
   generated.has(f)

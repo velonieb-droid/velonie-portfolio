@@ -10,7 +10,7 @@
 //   - every internal link / image / video / script / stylesheet resolves to a file in dist/
 //   - every #anchor exists in the target page
 // Exit code 1 on any failure.
-import { existsSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -24,6 +24,19 @@ const routes = [...manifestSrc.matchAll(/\{ id: '(\w+)', path: '([^']+)', file: 
 
 const failures = []
 const fail = (route, msg) => failures.push(`${route}: ${msg}`)
+
+// Guard the final public artifact against private resume/CV documents.
+const isPrivateDocument = (file) =>
+  /\.(?:pdf|docx?)$/i.test(file) &&
+  /(?:resume|curriculum[ _-]?vitae|(?:^|[\\/_-])cv(?:[._-]|$))/i.test(file)
+const listFiles = (dir, prefix = '') =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = prefix ? `${prefix}/${entry.name}` : entry.name
+    return entry.isDirectory() ? listFiles(resolve(dir, entry.name), path) : [path]
+  })
+for (const file of listFiles(dist)) {
+  if (isPrivateDocument(file)) fail('dist', `private personal document must not be published: ${file}`)
+}
 const fileFor = (pathname) => {
   let p = decodeURIComponent(pathname)
   if (p.endsWith('/')) p += 'index.html'
