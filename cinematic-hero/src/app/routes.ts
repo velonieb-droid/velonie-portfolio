@@ -21,6 +21,7 @@ const LOADERS: Record<string, () => Promise<PageModule>> = {
   ghlWorkflowAutomation: () => import('../pages/Services/pages/GhlWorkflowAutomationPage'),
   n8nGhlIntegration: () => import('../pages/Services/pages/N8nGhlIntegrationPage'),
   ghlSystemsAudit: () => import('../pages/Services/pages/GhlSystemsAuditPage'),
+  websiteDevelopment: () => import('../pages/WebsiteDevelopment/WebsiteDevelopmentPage'),
   caseSystemsAudit: () => import('../pages/CaseStudies/pages/SystemsAuditCasePage'),
   caseAutomationBuild: () => import('../pages/CaseStudies/pages/AutomationBuildCasePage'),
   caseGoogleAds: () => import('../pages/CaseStudies/pages/GoogleAdsCasePage'),

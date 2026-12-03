@@ -13,7 +13,7 @@ export type RouteKind = 'home' | 'service' | 'case-study' | 'hire-me' | 'tools' 
 export type BackgroundProfile = 'home' | 'content' | 'utility'
 
 export interface RouteInfo {
-  /** Key into src/seo/legacyHead.json (the original page's head metadata). */
+  /** Key into src/seo/legacyHead.json (the original page's head metadata) or, for new pages, src/seo/pageHead.json. */
   id: string
   path: string
   file: string
@@ -33,6 +33,8 @@ export const ROUTE_MANIFEST: RouteInfo[] = [
   { id: 'ghlWorkflowAutomation', path: '/ghl-workflow-automation/', file: 'ghl-workflow-automation/index.html', kind: 'service', background: 'content', label: 'GHL Workflow Automation', module: 'src/pages/Services/pages/GhlWorkflowAutomationPage.tsx' },
   { id: 'n8nGhlIntegration', path: '/n8n-go-highlevel-integration/', file: 'n8n-go-highlevel-integration/index.html', kind: 'service', background: 'content', label: 'n8n + GoHighLevel Integration', module: 'src/pages/Services/pages/N8nGhlIntegrationPage.tsx' },
   { id: 'ghlSystemsAudit', path: '/ghl-systems-audit/', file: 'ghl-systems-audit/index.html', kind: 'service', background: 'content', label: 'GHL Systems Audit', module: 'src/pages/Services/pages/GhlSystemsAuditPage.tsx' },
+  // New page (no original HTML): its head metadata lives in src/seo/pageHead.json.
+  { id: 'websiteDevelopment', path: '/website-development/', file: 'website-development/index.html', kind: 'service', background: 'content', label: 'Website Development', module: 'src/pages/WebsiteDevelopment/WebsiteDevelopmentPage.tsx' },
   { id: 'caseSystemsAudit', path: '/case-study-systems-audit.html', file: 'case-study-systems-audit.html', kind: 'case-study', background: 'content', label: 'Systems Audit Case Study', module: 'src/pages/CaseStudies/pages/SystemsAuditCasePage.tsx' },
   { id: 'caseAutomationBuild', path: '/case-study-automation-build.html', file: 'case-study-automation-build.html', kind: 'case-study', background: 'content', label: 'Automation Build Case Study', module: 'src/pages/CaseStudies/pages/AutomationBuildCasePage.tsx' },
   { id: 'caseGoogleAds', path: '/case-study-google-ads-conversion-qa.html', file: 'case-study-google-ads-conversion-qa.html', kind: 'case-study', background: 'content', label: 'Google Ads & Conversion QA Case Study', module: 'src/pages/CaseStudies/pages/GoogleAdsCasePage.tsx' },

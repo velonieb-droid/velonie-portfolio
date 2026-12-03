@@ -1,9 +1,13 @@
 import legacyHead from './legacyHead.json'
+import pageHead from './pageHead.json'
 import { SITE_MODE } from '../app/siteMode'
 
 /**
  * Per-route <head> metadata, taken verbatim from the original live pages
- * (src/seo/legacyHead.json, produced by scripts/extract-seo.mjs).
+ * (src/seo/legacyHead.json, produced by scripts/extract-seo.mjs). Pages that
+ * have no original HTML (e.g. /website-development/) keep the same shape in
+ * src/seo/pageHead.json, written by hand, so re-running extract-seo never
+ * removes them.
  *
  * - The static build writes these tags into every prerendered HTML file.
  * - On client-side navigation, applyHead() swaps them, so a page never keeps the
@@ -12,7 +16,8 @@ import { SITE_MODE } from '../app/siteMode'
  *   build keeps the original robots directives.
  */
 interface LegacyPage {
-  source: string
+  /** The original HTML file, or null for a page created in this app. */
+  source: string | null
   lang: string
   title: string
   meta: ({ name: string; content: string } | { property: string; content: string })[]
@@ -20,7 +25,7 @@ interface LegacyPage {
   jsonLd: unknown[]
 }
 
-const PAGES = legacyHead as Record<string, LegacyPage>
+const PAGES = { ...(legacyHead as Record<string, LegacyPage>), ...(pageHead as Record<string, LegacyPage>) }
 
 export interface HeadTag {
   tag: 'meta' | 'link' | 'script'

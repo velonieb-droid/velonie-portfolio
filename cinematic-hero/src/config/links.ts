@@ -56,6 +56,7 @@ export const links = {
   ghlWorkflowAutomation: page('ghl-workflow-automation/'),
   n8nGhlIntegration: page('n8n-go-highlevel-integration/'),
   ghlSystemsAudit: page('ghl-systems-audit/'),
+  websiteDevelopment: page('website-development/'),
   caseSystemsAudit: page('case-study-systems-audit.html'),
   caseAutomationBuild: page('case-study-automation-build.html'),
   caseGoogleAds: page('case-study-google-ads-conversion-qa.html'),
@@ -84,6 +85,7 @@ export const links = {
 
 /** Existing service pages (live site nav "Services" menu). */
 export const servicePages = [
+  { label: 'Website Development', desc: 'Responsive sites with SEO, AEO and tracking', href: links.websiteDevelopment },
   { label: 'GHL Automation Specialist', desc: 'Complete CRM and automation systems', href: links.ghlSpecialist },
   { label: 'GHL CRM Setup', desc: 'Pipelines, fields, calendars, and routing', href: links.ghlCrmSetup },
   { label: 'GHL Workflow Automation', desc: 'Follow-up, booking, nurture, and handoffs', href: links.ghlWorkflowAutomation },
