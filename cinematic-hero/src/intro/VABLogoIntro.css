@@ -25,7 +25,7 @@ html[data-intro='leaving'] .vab-intro {
 
 @media (max-width: 767px) {
   html[data-intro] .vab-intro {
-    --vab-logo-w: min(84vw, 110vh);
+    --vab-logo-w: min(64vw, 110vh); /* room for the 3D arrival and tilt on narrow screens */
   }
 }
 

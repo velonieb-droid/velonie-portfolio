@@ -209,6 +209,8 @@ export async function createVABLogoScene(
   const viewBoxW = logo.viewBox.width
   const centre = logo.centre
   let starts: Record<LetterId, Pose> = startPoses(1000, 500, 4000, finals)
+  /** Portrait screens get a gentler 3D turn, so the near letters do not push the logo off-centre. */
+  let tilt = 1
   const layout = () => {
     const W = Math.max(1, layer.clientWidth)
     const H = Math.max(1, layer.clientHeight)
@@ -229,6 +231,7 @@ export async function createVABLogoScene(
     camera.updateProjectionMatrix()
     root.position.set((cx - W / 2) / ppu, -(cy - H / 2) / ppu, 0)
     starts = startPoses(W / 2 / ppu, H / 2 / ppu, dist, finals)
+    tilt = W < H ? 0.5 : 1
     screen.uDpr.value = dpr
     screen.uCentre.value.set(cx, H - cy)
     screen.uPpu.value = ppu
@@ -240,7 +243,7 @@ export async function createVABLogoScene(
   /* ── Apply the timeline ── */
   const apply = (t: number) => {
     const f = logoFrame(t)
-    root.rotation.set(f.rx, f.ry, 0)
+    root.rotation.set(f.rx * tilt, f.ry * tilt, 0) // exactly 0 at the hand-off either way
     root.scale.setScalar(f.scale)
     for (const id of LETTERS) {
       const p = letterPose(t, id, starts[id])
