@@ -35,6 +35,16 @@
       document.head.appendChild(st);
     }
 
+    // Mobile: no welcome message popping up above the launcher (Easy-Peasy shows the bot's
+    // first message in #dialoq-message-bubbles). The launcher and the chat itself, greeting
+    // included, are unchanged; desktop still shows the bubble.
+    if (!document.getElementById('velonie-chat-mobile-quiet')) {
+      var mq = document.createElement('style');
+      mq.id = 'velonie-chat-mobile-quiet';
+      mq.textContent = '@media (max-width:767px){#dialoq-message-bubbles{display:none!important}}';
+      document.head.appendChild(mq);
+    }
+
     // Guard against a hard-coded copy of the official snippet or an existing widget.
     if (document.querySelector('script[src="' + EMBED_SRC + '"]') || document.getElementById('dialoq')) return;
     var s = document.createElement('script');
