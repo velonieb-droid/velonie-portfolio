@@ -18,7 +18,7 @@ import { VisitorPathwaysSection } from '../../sections/VisitorPathwaysSection'
 
 /**
  * The homepage: the approved cinematic hero and every existing homepage section.
- * The "What I do, in under a minute." introduction video follows the hero directly.
+ * The "What I do, in under a minute." introduction video follows the Free Tools band.
  * Section ids are preserved so existing inbound anchors (/#book, /#projects,
  * /#how-i-solve-it …) keep working.
  */
@@ -27,8 +27,8 @@ export default function HomePage() {
     <>
       <VABLogoIntro />
       <HeroSection />
-      <IntroductionSection />
       <FreeToolsSection />
+      <IntroductionSection />
       <SystemsLabSection />
       <FeaturedCaseStudiesSection />
       <VisitorPathwaysSection />
