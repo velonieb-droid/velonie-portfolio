@@ -17,9 +17,10 @@ import { TechnologyStackSection } from '../../sections/TechnologyStackSection'
 import { VisitorPathwaysSection } from '../../sections/VisitorPathwaysSection'
 
 /**
- * The homepage: the approved cinematic hero and every existing homepage section,
- * in the live homepage's order. Section ids are preserved so existing inbound
- * anchors (/#book, /#projects, /#how-i-solve-it …) keep working.
+ * The homepage: the approved cinematic hero and every existing homepage section.
+ * The "What I do, in under a minute." introduction video follows the Free Tools band.
+ * Section ids are preserved so existing inbound anchors (/#book, /#projects,
+ * /#how-i-solve-it …) keep working.
  */
 export default function HomePage() {
   return (
@@ -27,9 +28,9 @@ export default function HomePage() {
       <VABLogoIntro />
       <HeroSection />
       <FreeToolsSection />
+      <IntroductionSection />
       <SystemsLabSection />
       <FeaturedCaseStudiesSection />
-      <IntroductionSection />
       <VisitorPathwaysSection />
       <ProjectsSection />
       <SampleWorksSection />
