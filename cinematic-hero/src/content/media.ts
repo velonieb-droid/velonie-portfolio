@@ -7,9 +7,13 @@
  */
 export const site = (path: string) => `/assets/${path}`
 
-// Introduction video (on-page) + the 30-second hero reel from the old hero card
-const introVideo = site('velonie-intro.mp4')
-const introPoster = site('velonie-intro-poster.jpg')
+// Introduction video (on-page): the 56-second "What I Do" introduction, 1280×720 web
+// encode, with captions. The previous intro (velonie-intro.mp4 + poster) stays in
+// ../assets unchanged, so switching back is a two-line change.
+// Also: the 30-second hero reel from the old hero card.
+const introVideo = site('velonie-what-i-do-56s-web.mp4')
+const introPoster = site('velonie-what-i-do-poster.jpg')
+const introVtt = site('velonie-what-i-do.vtt')
 const heroReel = site('velonie-hero-vertical-30s-web.mp4')
 const heroReelPoster = site('velonie-hero-vertical-poster.jpg')
 
@@ -65,7 +69,7 @@ const img = (src: string, width: number, height: number): Img => ({ src, width, 
 const video = (src: string, poster: Img, captions?: string): VideoAsset => ({ src, type: 'video/mp4', poster, captions })
 
 export const media = {
-  intro: video(introVideo, img(introPoster, 1280, 720)),
+  intro: video(introVideo, img(introPoster, 1280, 720), introVtt),
   heroReel: video(heroReel, img(heroReelPoster, 720, 1280)),
   cases: {
     audit: video(auditVideo, img(auditPoster, 720, 1280)),
