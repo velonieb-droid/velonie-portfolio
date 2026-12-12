@@ -21,7 +21,7 @@ Content was not rewritten for SEO. Visible headings, FAQ text and copy come from
 
 ## Per-route metadata
 
-All 19 canonicals are absolute `https://velonieautomation.com/...` URLs and match the sitemap one-for-one. None of the originals has a robots meta (they are indexable by default).
+All 19 canonicals are absolute `https://velonieautomation.com/...` URLs and match the sitemap one-for-one. (`/website-development/` was added later, as the 20th route and sitemap entry; `check-site.mjs` now verifies that every indexable route is in the sitemap.) None of the originals has a robots meta (they are indexable by default).
 
 | Route | Title (unchanged) | og / twitter tags | JSON-LD (unchanged) |
 |---|---|---|---|
@@ -70,6 +70,7 @@ The live site defines the click classifier inline on each page. The React app in
 |---|---|---|---|
 | `page_view` | GA4 config on first load. Client navigations send exactly one `page_view` after the new page commits. | `page_location`, `page_path`, `page_title` | yes (automatic on each full load) |
 | `booking_intent` | Click on a Cal.com link or a `#book` link | `interaction_channel: booking`, `source_page`, `link_label` | yes |
+| `generate_lead` | Cal.com reports a new booking (`bookingSuccessfulV2`) in the embedded calendar. Once per booking; one listener per page load (`src/analytics/bookingConversion.ts`). | `lead_source: portfolio_cal_embed`, `interaction_channel: booking`, `booking_status`, `source_page`. No personal data or booking id. | yes |
 | `contact_click` | `mailto:` and WhatsApp links | `interaction_channel: email \| whatsapp`, `source_page`, `link_label` | yes |
 | `resume_request_click` | `mailto:` with subject "Resume Request" (1 s double-click guard) | `interaction_channel: resume`, `source_page`, `link_label` | yes |
 | `service_interest_click` | Links to the 5 service pages | `interaction_channel: service_page`, `source_page`, `link_label` | yes |
@@ -87,3 +88,9 @@ No new event names were invented. The one behavioural difference: the Google Ads
 1. The FAQPage schema and visible FAQ mismatch on `/go-highlevel-automation-specialist/` (pre-existing).
 2. `sitemap.xml` `<lastmod>` dates should be updated when the redesign is released (see `GITHUB-PAGES-DEPLOYMENT-PLAN.md`).
 3. The `og:image` / `twitter:image` URLs point at the existing images. A new social image for the cinematic design is optional and was not created.
+
+### Pending after the booking tracking fix (12 December 2026)
+
+4. **GA4 verification.** `generate_lead` was tested with mocked Cal.com events only. After the next deployment, confirm in GA4 DebugView or Realtime that it arrives, and that it is marked as a key event. This needs one real booking approved by the owner. Embedded-calendar bookings made between the React release (3 December 2026) and that deployment were not recorded as leads.
+5. **Privacy policy wording.** Section 2.3 says the scheduling interface loads when the visitor reaches the booking section or selects a booking link. It now loads only when the visitor presses the button in that section. The policy text needs the owner's approval to change. Whether GA4 should wait for visitor consent is also still to be decided.
+6. **Local production previews send analytics.** A production build served locally (`npm run build:production`, then `npm run preview`) loads the real GA4 tag, so opening it in a normal browser adds page views and events to the live property. Use `npm run build` for manual review, or block `googletagmanager.com`. A booking made in any local preview is real.

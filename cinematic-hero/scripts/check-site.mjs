@@ -9,6 +9,9 @@
 //   - unique ids, no empty hrefs
 //   - every internal link / image / video / script / stylesheet resolves to a file in dist/
 //   - every #anchor exists in the target page
+//   - a production page shows no preview-only wording
+// And for the sitemap: every indexable route's canonical URL is listed exactly once, and nothing is listed
+// that is not a page in dist/.
 // Exit code 1 on any failure.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -127,6 +130,8 @@ for (const r of routes) {
   if (production && !head.includes('googletagmanager.com/gtag/js?id=G-WBC8SXEGR3')) fail(r.path, 'production build without GA4 snippet')
   if (!production && /googletagmanager|gtag\(/.test(html)) fail(r.path, 'preview build contains GA4')
 
+  if (production && /\b(?:this|local) preview\b/i.test(body)) fail(r.path, 'preview-only wording on a production page')
+
   const h1 = (body.match(/<h1[\s>]/g) ?? []).length
   if (h1 !== 1) fail(r.path, `${h1} <h1> elements`)
   const ids = [...body.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])
@@ -155,6 +160,25 @@ for (const r of routes) {
       if (!idsOf(target).has(id)) fail(r.path, `missing anchor ${ref}`)
     }
   }
+}
+
+// The sitemap is maintained by hand in the repository root (the build copies it), so a new route can be forgotten.
+const sitemapFile = resolve(dist, 'sitemap.xml')
+const sitemap = existsSync(sitemapFile) ? readFileSync(sitemapFile, 'utf8') : ''
+if (!sitemap) fail('sitemap.xml', 'missing')
+const listed = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1].trim())
+for (const url of new Set(listed.filter((u, i) => listed.indexOf(u) !== i))) fail('sitemap.xml', `duplicate entry ${url}`)
+for (const r of routes) {
+  const orig = legacy[r.id]
+  if (orig.meta.some((m) => m.name === 'robots' && /noindex/i.test(m.content))) continue
+  const canonical = orig.links.find((l) => l.rel === 'canonical')?.href
+  if (!listed.includes(canonical)) fail('sitemap.xml', `no entry for ${canonical}`)
+}
+for (const url of listed) {
+  if (!url.startsWith(SITE_ORIGIN + '/') || !existsSync(fileFor(url.slice(SITE_ORIGIN.length)))) fail('sitemap.xml', `entry is not a page in dist/: ${url}`)
+}
+for (const [, date] of sitemap.matchAll(/<lastmod>([^<]*)<\/lastmod>/g)) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) fail('sitemap.xml', `invalid lastmod "${date}"`)
 }
 
 console.log(`Checked ${routes.length} routes, ${linksChecked} internal references.`)

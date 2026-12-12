@@ -1,13 +1,15 @@
+import { BOOKING_SUCCESS_EVENT, createBookingSuccessHandler, type SendEvent } from '../analytics/bookingConversion.ts'
+
 /**
  * Cal.com inline embed, loaded only on explicit request (never on page load).
- * Same official loader and event as the live site; the brand colour follows the
- * new palette. No analytics hook is attached in the preview.
+ * A successful booking is reported to analytics as generate_lead (src/analytics/bookingConversion.ts).
  */
 type CalFn = ((...args: unknown[]) => void) & { loaded?: boolean; ns?: Record<string, unknown>; q?: unknown[] }
 
 declare global {
   interface Window {
     Cal?: CalFn
+    __vabBookingTracking?: boolean
   }
 }
 
@@ -32,10 +34,15 @@ function installLoader() {
   window.Cal = cal
 }
 
-export function mountCalInline(selector: string, calLink: string) {
+export function mountCalInline(selector: string, calLink: string, send: SendEvent) {
   installLoader()
   const Cal = window.Cal!
   Cal('init', { origin: 'https://cal.com' })
   Cal('inline', { elementOrSelector: selector, calLink, layout: 'month_view' })
   Cal('ui', { theme: 'dark', styles: { branding: { brandColor: '#086EFF' } }, hideEventTypeDetails: false })
+
+  // window.Cal outlives this component (client navigation, remounts): listen once per page load.
+  if (window.__vabBookingTracking) return
+  window.__vabBookingTracking = true
+  Cal('on', { action: BOOKING_SUCCESS_EVENT, callback: createBookingSuccessHandler(send) })
 }

@@ -34,9 +34,9 @@ export function FAQSection() {
 /* ───────── Booking (#book) ───────── */
 
 /**
- * The live Cal.com calendar loads only when the visitor asks for it, and the
- * panel says plainly that bookings made there are real. Email stays as the
- * no-JavaScript, no-third-party fallback.
+ * The live Cal.com calendar loads only when the visitor asks for it. Opening it
+ * sends booking_intent; only a completed booking sends generate_lead (calEmbed).
+ * Email stays as the no-JavaScript, no-third-party fallback.
  */
 export function BookingSection() {
   const [calState, setCalState] = useState<'idle' | 'loading' | 'ready'>('idle')
@@ -45,7 +45,7 @@ export function BookingSection() {
     if (calState !== 'idle') return
     setCalState('loading')
     track('booking_intent', { location: 'book_section', action: 'load_calendar' })
-    mountCalInline('#book-cal', links.calLink)
+    mountCalInline('#book-cal', links.calLink, track)
     window.setTimeout(() => setCalState('ready'), 1500)
   }
 
@@ -93,8 +93,7 @@ export function BookingSection() {
               </span>
               <p className="book__gate-title">Systems call · 20 minutes</p>
               <p className="book__gate-note">
-                This preview doesn&apos;t load the booking calendar automatically. Loading it opens the <strong>live Cal.com calendar</strong>: any booking you make there is
-                real.
+                Load the calendar to see available times and book your call. Scheduling is provided by <strong>Cal.com</strong>.
               </p>
               <button type="button" className="btn btn--primary" onClick={loadCalendar} disabled={calState === 'loading'}>
                 <span>{calState === 'loading' ? 'Loading calendar…' : 'Load the live booking calendar'}</span>

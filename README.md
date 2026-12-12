@@ -13,7 +13,16 @@ Personal portfolio for GoHighLevel CRM, cross-platform workflow automation and A
 
 ## Architecture
 
-Static GitHub Pages site, no build system required.
+The live site is the React app in `cinematic-hero/`. GitHub Actions builds it and deploys the build output to GitHub Pages.
+
+| Part | Where | Role |
+|---|---|---|
+| Active application | `cinematic-hero/` (React 19, Vite, TypeScript) | Source of every public page. Edit pages here. |
+| Production build output | `cinematic-hero/dist/` (git-ignored) | What visitors get: one prerendered HTML file per route, plus the files copied from this repository. Never edit it. |
+| Legacy static HTML | `index.html`, `hire-me/`, `go-highlevel-automation-specialist/`, `ghl-*/`, `n8n-go-highlevel-integration/`, `case-study-*.html`, `tools/`, `seo-reporting.html`, `privacy-policy.html` | The site before the React migration (3 December 2026). The build writes its own file at each of these paths, so **editing them does not change the live site**. Kept for reference; do not delete. |
+| Files still served from here | `assets/`, `sitemap.xml`, `robots.txt`, `CNAME`, and the other tracked files the build does not generate | Copied into `dist/` unchanged on every build. Edit them here. |
+
+The legacy files:
 
 - `index.html`: homepage HTML, inline styles, scripts and structured data
 - `hire-me/index.html`: dedicated recruiter/hiring profile with verified project scope, resume and role contact links
@@ -24,7 +33,7 @@ Static GitHub Pages site, no build system required.
 - `tools/`: Free Tools directory and three browser-based tools (see "Free Tools" below)
 - `assets/tools/`: shared stylesheet and JavaScript modules for the tools
 - `tests/tools-logic.test.mjs`: logic tests for the tools
-- `sitemap.xml`, `robots.txt`: indexation support
+- `sitemap.xml`, `robots.txt`: indexation support (both live; see "Sitemap" below)
 - Legacy `indexnew.html`, `profile-card-v2.html`, and `assets/index.html` have `noindex,follow` and canonical-to-home metadata. Keep them out of the sitemap until archived.
 
 ## Homepage journey
@@ -39,7 +48,7 @@ Static GitHub Pages site, no build system required.
 
 ## External integrations
 
-- **Cal.com** inline booking (check `CAL_LINK` in `index.html`)
+- **Cal.com** inline booking: calendar link in `cinematic-hero/src/config/links.ts`, embed in `cinematic-hero/src/lib/calEmbed.ts`. It loads when the visitor presses the button in the booking section.
 - **Google Drive** introduction video loaded on demand
 - **Self-hosted GoHighLevel explainer video** on `/go-highlevel-automation-specialist/`; MP4 and poster stored under `assets/` with a responsive portrait player
 - **Google Fonts** (Outfit and Inter)
@@ -62,6 +71,18 @@ If the calendar embed is blocked or unavailable, the user can still contact via 
 - SEO naming: titles on the homepage and service pages use the brand "Velonie Automation"; the person entity, author and profile pages use "Velonie Baluarte". Every page refers to the same JSON-LD Person, `https://velonieautomation.com/#person`, with country PH and services offered to the United States.
 - Update homepage title, description and structured data when professional positioning changes.
 - Adjust sitemap last-modified entries **only for pages actually changed**.
+
+### Booking conversion tracking
+
+GA4 `generate_lead` is sent once for each booking Cal.com reports as created (`bookingSuccessfulV2`), from the calendar embedded in the booking section. Opening the calendar or clicking a booking button sends `booking_intent`, never `generate_lead`.
+
+- Parameters: `lead_source: portfolio_cal_embed`, `interaction_channel: booking`, `booking_status` (as reported by Cal.com; a booking awaiting approval also counts), `source_page`. Never send the name, email, phone number, notes, booking title or booking id. Any other lead form must use its own `lead_source`.
+- Bookings made on Cal.com itself ("Or open it on Cal.com") happen on another site and are not counted.
+- Code: `cinematic-hero/src/analytics/bookingConversion.ts`. Tests with mocked events: `cinematic-hero/tests/booking-tracking.test.mjs`.
+
+### Sitemap
+
+`sitemap.xml` in the repository root is maintained by hand; nothing generates it. The build copies it to the live site. When a public page is added, add its canonical URL here with the date of the change. `check-site.mjs` stops the deployment if an indexable route is missing, an entry is listed twice, or an entry is not a page in the build.
 
 ## QA before merging a substantial redesign
 
@@ -103,4 +124,6 @@ Live at `/tools/`. Six tools that run entirely in the visitor's browser: no API,
 
 ## Deployment
 
-GitHub Pages is configured to publish from `main` and the repository root. Make changes on a feature branch, validate, and merge to `main` once ready. No compilation step is needed.
+Every push to `main` deploys the site. `.github/workflows/deploy.yml` installs `cinematic-hero/`, then runs the type-check, lint, tests, `npm run build:production` and `node scripts/check-site.mjs --production`, and publishes `cinematic-hero/dist` to GitHub Pages. Any failing step stops the deployment. Pull requests to `main` run the same checks without deploying.
+
+Make changes on a feature branch, run the same commands in `cinematic-hero/`, and merge to `main` once ready. To roll back, revert the merge commit on `main`.

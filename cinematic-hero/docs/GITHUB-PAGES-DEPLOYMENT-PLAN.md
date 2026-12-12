@@ -1,6 +1,8 @@
-# GitHub Pages Deployment Plan (not executed)
+# GitHub Pages Deployment Plan
 
-> **Status: plan only.** Nothing in this phase was committed, pushed, merged or deployed. GitHub Pages settings, DNS and the live site were not touched. Run these steps only after the owner has approved the preview visually and functionally.
+> **Update, December 2026: released with option A.** `.github/workflows/deploy.yml` builds `cinematic-hero/` and deploys `cinematic-hero/dist` on every push to `main`. The current process is in the [repository README](../../README.md#deployment). Everything below is the plan as written before the release.
+
+> **Status when written: plan only.** Nothing in this phase was committed, pushed, merged or deployed. GitHub Pages settings, DNS and the live site were not touched. Run these steps only after the owner has approved the preview visually and functionally.
 
 ## How the live site is served today
 
