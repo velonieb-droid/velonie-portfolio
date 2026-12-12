@@ -1,11 +1,13 @@
-# Velonie Automation: Full-site React preview (isolated)
+# Velonie Automation: the React site
 
-A standalone React 19 + Vite + TypeScript + Three.js build of **the whole of
-velonieautomation.com**. It contains all 19 public pages at their exact live
+The React 19 + Vite + TypeScript + Three.js source of **the whole of
+velonieautomation.com**. It contains all 20 public pages at their exact live
 URLs, built on the approved cinematic hero, one shared design system and one
 persistent Three.js background. Every page is prerendered to static HTML for
-GitHub Pages. It is **not** part of the live portfolio: nothing outside
-`cinematic-hero/` was changed, and nothing has been committed or deployed.
+GitHub Pages. **This is the live site** since 3 December 2026: every push to
+`main` builds and deploys it (`.github/workflows/deploy.yml`, see the
+[repository README](../README.md#deployment)). The phase documents below were
+written before that release and describe the state at the time.
 
 **Phase 7 (whole-site migration):**
 
@@ -14,7 +16,7 @@ GitHub Pages. It is **not** part of the live portfolio: nothing outside
 - [`docs/SEO-MIGRATION-MAP.md`](docs/SEO-MIGRATION-MAP.md): metadata and JSON-LD per route, robots, GA4 events
 - [`docs/URL-PRESERVATION-MAP.md`](docs/URL-PRESERVATION-MAP.md): live URL → output file
 - [`docs/WEBSITE-QA-REPORT.md`](docs/WEBSITE-QA-REPORT.md): route-by-route QA, accessibility, performance
-- [`docs/GITHUB-PAGES-DEPLOYMENT-PLAN.md`](docs/GITHUB-PAGES-DEPLOYMENT-PLAN.md): release plan (**not executed**)
+- [`docs/GITHUB-PAGES-DEPLOYMENT-PLAN.md`](docs/GITHUB-PAGES-DEPLOYMENT-PLAN.md): the release plan (option A, GitHub Actions, is in use)
 
 **Earlier phases:**
 
@@ -35,11 +37,11 @@ npm run dev        # http://localhost:5173/ (next free port if taken)
 | Script | What it does |
 |---|---|
 | `npm run dev` | Dev server with hot reload. Every route works (`/tools/`, `/privacy-policy.html` …), and the live `/assets/*` are served read-only. |
-| `npm run build` | **Preview** static build to `dist/`: type-check, client and SSR bundles, prerender 19 routes, copy the original files. noindex everywhere, no analytics, `robots.txt` disallows all. |
-| `npm run build:production` | Production static build: original robots, GA4, chat widget. **Only after approval.** |
-| `node scripts/check-site.mjs [--production]` | Static QA of `dist/` (metadata vs the originals, links, anchors, ids, analytics by mode) |
+| `npm run build` | **Preview** static build to `dist/`: type-check, client and SSR bundles, prerender 20 routes, copy the original files. noindex everywhere, no analytics, `robots.txt` disallows all. |
+| `npm run build:production` | Production static build: original robots, GA4, chat widget. The deployment workflow runs this. |
+| `node scripts/check-site.mjs [--production]` | Static QA of `dist/` (metadata vs the originals, links, anchors, ids, analytics by mode, sitemap coverage, no preview wording in production) |
 | `npm run preview` | Serve `dist/` on `http://127.0.0.1:4173/` |
-| `npm test` | The live tools' logic tests, run against the ported logic |
+| `npm test` | Unit tests: tool logic, logo intro, website-development metadata, booking conversion tracking |
 | `npm run lint` | Oxlint |
 | `npm run extract-seo` | Re-extract `<head>` metadata from the original pages into `src/seo/legacyHead.json` |
 
@@ -111,7 +113,7 @@ src/
   `window.__previewEvents` (same event names as the live site).
 - The free tools run entirely in the browser, as on the live site. Nothing the visitor types is sent anywhere.
 - The Cal.com calendar never loads by itself. The visitor must press
-  "Load the live booking calendar", and the panel states that bookings there are real.
+  "Load the live booking calendar". A booking made there is real, in a preview build too.
 - No forms are submitted; email/WhatsApp links only open the visitor's own apps.
 - Motion: OS reduced-motion and the on-page **Pause motion** control (remembered)
   both stop the global WebGL background, ribbons, marquee and all decorative loops.

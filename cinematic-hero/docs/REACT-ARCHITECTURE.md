@@ -102,6 +102,7 @@ Colours, type scale, spacing, radii and glass surfaces come from the tokens in `
 
 - **Head:** only through `src/seo/head.ts` (`data-head` tags). No component writes `<title>` or meta itself.
 - **Analytics:** only through `src/analytics`. In preview mode nothing leaves the browser; events go to `window.__previewEvents` for QA.
+- **Booking conversion:** `BookingSection` → `mountCalInline(…, track)` (`src/lib/calEmbed.ts`) → Cal.com `bookingSuccessfulV2` → `src/analytics/bookingConversion.ts` → `generate_lead`. `window.Cal` outlives the component, so the listener is added once per page load and bookings are de-duplicated by uid in memory.
 - **Tools:** run entirely in the browser, as on the live site. Only `tool_id` is sent to analytics, never visitor input. The page analyzer's "fetch URL" path uses the same approach as the live tool; no new endpoint was added.
 - **SSR safety:**
   - Browser-only values (WebGL support, IntersectionObserver, `matchMedia`, `localStorage`) are read in effects or through `useSyncExternalStore` with a server snapshot, so the prerendered HTML matches the first client render (no hydration mismatches).
@@ -113,8 +114,8 @@ Colours, type scale, spacing, radii and glass surfaces come from the tokens in `
 |---|---|
 | `npm run dev` | Dev server on `http://localhost:5173/` (preview mode) |
 | `npm run build` | Preview build in `dist/` (noindex, no analytics, `Disallow: /` robots.txt) |
-| `npm run build:production` | Production build (original robots, GA4, chat widget). **Do not deploy before approval.** |
+| `npm run build:production` | Production build (original robots, GA4, chat widget). Run by the deployment workflow on every push to `main`. |
 | `node scripts/check-site.mjs [--production]` | Static QA of `dist/` |
-| `npm test` | Tool logic unit tests |
+| `npm test` | Unit tests (tools, logo intro, website-development metadata, booking conversion) |
 | `npm run lint` | oxlint |
 | `npx vite preview` | Serves `dist/` on `http://127.0.0.1:4173/` |
