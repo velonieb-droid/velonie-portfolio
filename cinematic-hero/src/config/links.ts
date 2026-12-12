@@ -70,6 +70,10 @@ export const links = {
   toolRoi: page('tools/automation-roi-calculator/'),
   toolSms: page('tools/sms-segment-calculator/'),
 
+  // Velonie Web Studio: the website design division's own site (external, plain URL: no utm_ values,
+  // which would overwrite the visitor's original acquisition source)
+  webStudio: 'https://studio.velonieautomation.com/',
+
   // Contact methods (unchanged from the live site)
   emailInquiry: mail('Portfolio Inquiry - Velonie Baluarte'),
   emailCallRequest: mail('Systems Call Request'),

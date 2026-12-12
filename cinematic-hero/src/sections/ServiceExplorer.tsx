@@ -1,9 +1,10 @@
 import { useRef, useState, type CSSProperties } from 'react'
-import { isExternal } from '../config/links'
+import { isExternal, links } from '../config/links'
 import type { Service } from '../content/services'
 import { FlowDiagram } from '../components/motion/FlowDiagram'
 import { Icon, type IconName } from '../components/ui/Icon'
 import { Tabs } from '../components/ui/Tabs'
+import { WebStudioLink } from '../components/ui/WebStudioLink'
 import { panelId, tabId } from '../components/ui/tabIds'
 import { useInView } from '../hooks/useInView'
 import './styles/services.css'
@@ -90,19 +91,27 @@ export function ServiceExplorer({ idBase, services, icons, diagram, label }: Ser
                 <FunnelDiagram key={s.id} steps={s.flow} label={`Checkpoints reviewed: ${s.flow.join(', ')}`} />
               )}
               <ul className="explorer__links">
-                {s.links.map((l) => (
-                  <li key={l.href}>
-                    <a
-                      className="text-link"
-                      href={l.href}
-                      {...(isExternal(l.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    >
-                      <span>{l.label}</span>
-                      <Icon name={isExternal(l.href) ? 'external' : 'arrowRight'} size={16} className="btn__icon" />
-                      {isExternal(l.href) && <span className="visually-hidden"> (opens in a new tab)</span>}
-                    </a>
-                  </li>
-                ))}
+                {s.links.map((l) =>
+                  l.href === links.webStudio ? (
+                    <li key={l.href}>
+                      <WebStudioLink location="service_card" className="btn btn--ghost btn--sm" icon="arrowRight">
+                        <span>{l.label}</span>
+                      </WebStudioLink>
+                    </li>
+                  ) : (
+                    <li key={l.href}>
+                      <a
+                        className="text-link"
+                        href={l.href}
+                        {...(isExternal(l.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      >
+                        <span>{l.label}</span>
+                        <Icon name={isExternal(l.href) ? 'external' : 'arrowRight'} size={16} className="btn__icon" />
+                        {isExternal(l.href) && <span className="visually-hidden"> (opens in a new tab)</span>}
+                      </a>
+                    </li>
+                  ),
+                )}
               </ul>
             </>
           )}

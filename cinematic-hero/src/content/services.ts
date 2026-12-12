@@ -45,7 +45,10 @@ export const roles: Service[] = [
     title: 'Websites & Conversion',
     description: 'Landing pages, funnels, lead forms, booking experiences, SEO/AEO structure, and conversion-focused websites connected directly to your CRM.',
     flow: ['SEO/AEO structure', 'Landing page', 'Lead form', 'Booking', 'CRM'],
-    links: [{ label: 'See conversion-focused work', href: '#projects' }],
+    links: [
+      { label: 'Explore Velonie Web Studio', href: links.webStudio },
+      { label: 'See conversion-focused work', href: '#projects' },
+    ],
   },
 ]
 

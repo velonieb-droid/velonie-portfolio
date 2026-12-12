@@ -2755,6 +2755,38 @@
   }
 }
 
+/* ══════════════ Velonie Web Studio ══════════════ */
+
+.wd-studio__panel {
+  display: grid;
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(2rem, 4vw, 3.5rem);
+  border-block: 1px solid rgb(var(--c-cyan-rgb) / 0.24);
+}
+
+.wd-studio__title {
+  margin: 0;
+  color: var(--c-white);
+  font: 640 var(--fs-h2) / 1.04 var(--font-display);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.wd-studio__body {
+  max-width: 36rem;
+  margin: 0 0 1.75rem;
+  color: var(--c-text-soft);
+  font: 400 var(--fs-lede) / 1.6 var(--font-text);
+  text-wrap: pretty;
+}
+
+@media (min-width: 900px) {
+  .wd-studio__panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+}
+
 /* ══════════════ Closing CTA ══════════════ */
 
 .wd-cta__card {

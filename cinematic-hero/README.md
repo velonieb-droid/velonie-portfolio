@@ -16,6 +16,7 @@ written before that release and describe the state at the time.
 - [`docs/SEO-MIGRATION-MAP.md`](docs/SEO-MIGRATION-MAP.md): metadata and JSON-LD per route, robots, GA4 events
 - [`docs/URL-PRESERVATION-MAP.md`](docs/URL-PRESERVATION-MAP.md): live URL → output file
 - [`docs/WEBSITE-QA-REPORT.md`](docs/WEBSITE-QA-REPORT.md): route-by-route QA, accessibility, performance
+- [`docs/WEB-STUDIO-SECTION-PLAN.md`](docs/WEB-STUDIO-SECTION-PLAN.md): the planned Velonie Web Studio homepage section (not built yet)
 - [`docs/GITHUB-PAGES-DEPLOYMENT-PLAN.md`](docs/GITHUB-PAGES-DEPLOYMENT-PLAN.md): the release plan (option A, GitHub Actions, is in use)
 
 **Earlier phases:**

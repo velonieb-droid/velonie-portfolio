@@ -921,6 +921,7 @@ button.btn {
   color: var(--c-text-soft);
   font: 500 0.92rem/1 var(--font-text);
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
   transition: color var(--dur-fast) ease;
 }
@@ -955,6 +956,18 @@ button.btn {
 
 .nav__link[aria-expanded='true'] .nav__chevron {
   rotate: 180deg;
+}
+
+/* Marks a link that leaves the site (Web Studio). */
+.nav__ext {
+  flex: none;
+  color: var(--c-text-faint);
+  transition: color var(--dur-fast) ease, translate 0.3s var(--ease-out);
+}
+
+a:hover > .nav__ext {
+  color: var(--c-cyan);
+  translate: 1px -1px;
 }
 
 .nav__panel {
@@ -1054,7 +1067,7 @@ button.btn {
   display: none;
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
   .site-nav__desktop,
   .site-nav__actions .motion-control {
     display: none;
@@ -1139,11 +1152,32 @@ button.btn {
     border-bottom: 1px solid rgb(var(--c-ice-rgb) / 0.08);
   }
 
-  .mnav__link--ext::after {
-    content: '↗';
-    margin-left: 0.4rem;
-    color: var(--c-text-faint);
-    font-size: 0.85em;
+  .mnav__studio {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.75rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgb(var(--c-cyan-rgb) / 0.35);
+    border-radius: var(--radius-sm);
+    background: rgb(var(--c-electric-rgb) / 0.14);
+    text-decoration: none;
+  }
+
+  .mnav__studio-text {
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .mnav__studio-name {
+    color: var(--c-white);
+    font: 600 1.02rem/1.2 var(--font-display);
+  }
+
+  .mnav__studio-desc {
+    color: var(--c-text-soft);
+    font: 400 0.86rem/1.3 var(--font-text);
   }
 
   .mnav__footer {
@@ -1155,12 +1189,13 @@ button.btn {
   }
 }
 
-@media (min-width: 701px) and (max-width: 1100px) {
+@media (min-width: 701px) and (max-width: 1200px) {
   .site-nav__mobile:not([hidden]) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 2rem;
   }
 
+  .mnav__studio,
   .mnav__footer {
     grid-column: 1 / -1;
   }
@@ -1207,6 +1242,34 @@ button.btn {
 }
 
 .site-footer__location {
+  margin: 0;
+  color: var(--c-text-faint);
+  font: 400 0.88rem/1.5 var(--font-text);
+}
+
+.site-footer__studio {
+  max-width: 22rem;
+  margin-top: 1.4rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgb(var(--c-ice-rgb) / 0.12);
+}
+
+.site-footer__studio a {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--c-white);
+  font: 600 0.95rem/1.3 var(--font-display);
+  text-decoration: none;
+  transition: color var(--dur-fast) ease;
+}
+
+.site-footer__studio a:hover {
+  color: var(--c-ice);
+}
+
+.site-footer__studio p {
   margin: 0;
   color: var(--c-text-faint);
   font: 400 0.88rem/1.5 var(--font-text);

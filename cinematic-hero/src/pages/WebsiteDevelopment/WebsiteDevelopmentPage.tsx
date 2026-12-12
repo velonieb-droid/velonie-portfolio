@@ -5,6 +5,7 @@ import { FaqSection } from './components/FaqSection'
 import { InteractivePortfolio } from './components/InteractivePortfolio'
 import { ProjectCta } from './components/ProjectCta'
 import { SeoAeoSection } from './components/SeoAeoSection'
+import { StudioBand } from './components/StudioBand'
 import { VideoShowcase } from './components/VideoShowcase'
 import { WebsiteCapabilities } from './components/WebsiteCapabilities'
 import './website-development.css'
@@ -23,6 +24,7 @@ export default function WebsiteDevelopmentPage() {
       <CinematicIntro />
       <VideoShowcase />
       <InteractivePortfolio />
+      <StudioBand />
       <WebsiteCapabilities />
       <SeoAeoSection />
       <AnalyticsSection />

@@ -112,6 +112,7 @@ export const ids = {
   intro: 'website-development',
   showcase: 'see-what-we-build',
   work: 'portfolio',
+  studio: 'web-studio',
   capabilities: 'what-we-build',
   found: 'built-to-be-found',
   tracking: 'track-what-matters',
@@ -119,6 +120,14 @@ export const ids = {
   faq: 'faq',
   cta: 'start-your-project',
 } as const
+
+/* ── Velonie Web Studio (links.webStudio) ── */
+
+export const studio = {
+  eyebrow: 'Our dedicated website division',
+  body: 'Discover Velonie Web Studio, our dedicated website design and development division, featuring premium websites, interactive experiences and responsive business solutions.',
+  cta: 'Explore Web Studio',
+}
 
 /* ── Intro ── */
 

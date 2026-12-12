@@ -80,8 +80,11 @@ The live site defines the click classifier inline on each page. The React app in
 | `how_i_solve_it_tab` | Tab change in "How I solve it" | `tab` | yes |
 | `how_i_solve_it_video_play` | Play in "How I solve it" | `video` | yes |
 | `tool_open`, `tool_generate`, `tool_copy`, `tool_download`, `tool_print`, `tool_analyze` | Free tools (`createToolTracker(toolId)`). `tool_open` fires once per page view, guarded against StrictMode double effects. `tool_generate` fires once per page view. | `tool_id` (plus `analyze_source` for the analyzer). Nothing the visitor typed is ever sent. | yes |
+| `web_studio_click` | Click on a link to Velonie Web Studio (`data-web-studio`, rendered by `components/ui/WebStudioLink.tsx`). Trusted clicks only, 1 s double-click guard. | `location`: `navigation \| service_card \| website_development \| footer`. Nothing else. | no (added 12 December 2026) |
 
-No new event names were invented. The one behavioural difference: the Google Ads case study had no click tracking on the live site. It now gets the same delegated classifier as every other page, so its booking and contact links send the same events.
+Links to the studio carry no `utm_` values: they would replace the visitor's original acquisition source. They use `rel="noopener"` without `noreferrer`, so the studio sees this site as the referrer.
+
+The migration itself invented no event names. The one behavioural difference: the Google Ads case study had no click tracking on the live site. It now gets the same delegated classifier as every other page, so its booking and contact links send the same events.
 
 ## Things that need the owner's attention
 
