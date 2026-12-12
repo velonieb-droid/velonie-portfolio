@@ -23,6 +23,7 @@ export const sectionIds = {
   projects: 'projects',
   sampleWorks: 'sample-works',
   works: 'works',
+  webStudio: 'web-studio',
   roles: 'roles',
   marketingAnalytics: 'marketing-analytics',
   why: 'why',
@@ -69,6 +70,11 @@ export const links = {
   toolInvoice: page('tools/invoice-generator/'),
   toolRoi: page('tools/automation-roi-calculator/'),
   toolSms: page('tools/sms-segment-calculator/'),
+
+  // Velonie Web Studio: the website design division's own site (external, plain URL: no utm_ values,
+  // which would overwrite the visitor's original acquisition source)
+  webStudio: 'https://studio.velonieautomation.com/',
+  webStudioWork: 'https://studio.velonieautomation.com/#work',
 
   // Contact methods (unchanged from the live site)
   emailInquiry: mail('Portfolio Inquiry - Velonie Baluarte'),

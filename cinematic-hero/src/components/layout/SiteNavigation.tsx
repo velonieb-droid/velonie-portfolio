@@ -3,10 +3,12 @@ import { heroAssets } from '../../assets/heroAssets'
 import { useRoute } from '../../app/router'
 import type { RouteKind } from '../../app/routes'
 import { caseStudyPages, links, sectionIds, servicePages } from '../../config/links'
+import { webStudio } from '../../content/webStudio'
 import { useActiveSection } from '../../hooks/useActiveSection'
 import { TrimmedImage } from '../TrimmedImage'
 import { Icon } from '../ui/Icon'
 import { MotionControl } from '../ui/MotionControl'
+import { WebStudioLink } from '../ui/WebStudioLink'
 
 /** Which nav item a section belongs to (for the active indicator). */
 type NavGroup = 'work' | 'services' | 'cases' | 'about' | 'contact' | 'tools' | 'employers'
@@ -15,6 +17,7 @@ const SECTION_GROUP: Record<string, NavGroup | undefined> = {
   [sectionIds.projects]: 'work',
   [sectionIds.sampleWorks]: 'work',
   [sectionIds.works]: 'work',
+  [sectionIds.webStudio]: 'work',
   [sectionIds.howISolveIt]: 'services',
   [sectionIds.roles]: 'services',
   [sectionIds.marketingAnalytics]: 'services',
@@ -40,7 +43,7 @@ type MenuId = 'services' | 'cases' | null
  * Site navigation for every page: transparent at the top, glass once scrolled.
  * Desktop: Services and Case Studies disclosure menus, active indicator (the
  * homepage section in view, or the current page's group elsewhere).
- * Below 1100 px: an accessible full-screen menu.
+ * Up to 1200 px: an accessible full-screen menu (site.css, same breakpoint).
  */
 export function SiteNavigation() {
   const { route } = useRoute()
@@ -172,6 +175,11 @@ export function SiteNavigation() {
             {plainLink('Work', links.work, 'work')}
             {dropdown('services', 'Services', servicePages, 'services')}
             {dropdown('cases', 'Case Studies', caseStudyPages, 'cases')}
+            <li className="nav__item">
+              <WebStudioLink location="navigation" className="nav__link" iconSize={13} iconClassName="nav__ext" onClick={closeAll}>
+                {webStudio.navLabel}
+              </WebStudioLink>
+            </li>
             {plainLink('Free Tools', links.freeTools, 'tools')}
             {plainLink('For Employers', links.hireMe, 'employers')}
             {plainLink('Contact', links.contact, 'contact')}
@@ -229,6 +237,11 @@ export function SiteNavigation() {
             ))}
           </ul>
         </div>
+        <WebStudioLink location="navigation" className="mnav__studio" iconSize={18} iconClassName="nav__ext" onClick={closeAll}>
+          <span className="mnav__studio-text">
+            <span className="mnav__studio-name">{webStudio.navLabel}</span> <span className="mnav__studio-desc">{webStudio.navDesc}</span>
+          </span>
+        </WebStudioLink>
         <div className="mnav__group">
           <p className="mnav__label">Case studies</p>
           <ul>

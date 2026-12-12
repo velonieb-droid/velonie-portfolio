@@ -3,8 +3,10 @@ import { heroAssets } from '../../assets/heroAssets'
 import { SITE_MODE } from '../../app/siteMode'
 import { caseStudyPages, isExternal, links, sectionIds, servicePages } from '../../config/links'
 import { footer } from '../../content/profile'
+import { webStudio } from '../../content/webStudio'
 import { TrimmedImage } from '../TrimmedImage'
 import { MotionControl } from '../ui/MotionControl'
+import { WebStudioLink } from '../ui/WebStudioLink'
 
 const ext = (href: string) => (isExternal(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})
 
@@ -16,6 +18,12 @@ export function SiteFooter() {
           <TrimmedImage image={heroAssets.brand.vabLogo} alt="Velonie Automation" height="2.6rem" />
           <p className="site-footer__tagline">{footer.tagline}</p>
           <p className="site-footer__location">{footer.location}</p>
+          <div className="site-footer__studio">
+            <WebStudioLink location="footer" iconSize={14}>
+              {webStudio.name}
+            </WebStudioLink>
+            <p>{webStudio.division}</p>
+          </div>
         </div>
 
         <nav className="site-footer__cols" aria-label="Footer">

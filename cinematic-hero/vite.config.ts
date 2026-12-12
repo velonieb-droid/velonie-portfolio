@@ -3,6 +3,7 @@ import { createReadStream, existsSync, statSync } from 'node:fs'
 import { extname, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
+import { localPreviewGuard } from './scripts/localPreviewGuard.ts'
 import { normalizePath, PASSTHROUGH_FILES, ROUTE_MANIFEST } from './src/app/routeManifest.ts'
 
 /**
@@ -101,7 +102,7 @@ function sitePages(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), sitePages()],
+  plugins: [react(), sitePages(), localPreviewGuard()],
   resolve: {
     alias: {
       '@hero-assets': heroAssetsDir,

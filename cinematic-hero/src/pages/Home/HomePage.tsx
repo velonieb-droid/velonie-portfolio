@@ -15,6 +15,7 @@ import { MarketingAnalyticsSection, ServicesSection } from '../../sections/Servi
 import { SystemsLabSection } from '../../sections/SystemsLabSection'
 import { TechnologyStackSection } from '../../sections/TechnologyStackSection'
 import { VisitorPathwaysSection } from '../../sections/VisitorPathwaysSection'
+import { WebStudioSection } from '../../sections/WebStudioSection'
 
 /**
  * The homepage: the approved cinematic hero and every existing homepage section.
@@ -35,6 +36,7 @@ export default function HomePage() {
       <ProjectsSection />
       <SampleWorksSection />
       <LiveWebsitesSection />
+      <WebStudioSection />
       <ServicesSection />
       <MarketingAnalyticsSection />
       <ReliabilitySection />

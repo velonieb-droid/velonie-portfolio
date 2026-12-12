@@ -102,6 +102,7 @@ Colours, type scale, spacing, radii and glass surfaces come from the tokens in `
 
 - **Head:** only through `src/seo/head.ts` (`data-head` tags). No component writes `<title>` or meta itself.
 - **Analytics:** only through `src/analytics`. In preview mode nothing leaves the browser; events go to `window.__previewEvents` for QA.
+- **Velonie Web Studio:** every link to the studio is a `WebStudioLink` (`src/components/ui/`) with a `location`; the name and description are in `src/content/webStudio.ts`. The homepage section (`#web-studio`) is described in [`WEB-STUDIO-SECTION-PLAN.md`](WEB-STUDIO-SECTION-PLAN.md).
 - **Booking conversion:** `BookingSection` → `mountCalInline(…, track)` (`src/lib/calEmbed.ts`) → Cal.com `bookingSuccessfulV2` → `src/analytics/bookingConversion.ts` → `generate_lead`. `window.Cal` outlives the component, so the listener is added once per page load and bookings are de-duplicated by uid in memory.
 - **Tools:** run entirely in the browser, as on the live site. Only `tool_id` is sent to analytics, never visitor input. The page analyzer's "fetch URL" path uses the same approach as the live tool; no new endpoint was added.
 - **SSR safety:**

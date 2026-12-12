@@ -15,6 +15,7 @@ import { SITE_MODE } from '../app/siteMode'
  *   free_tools_click · hero_cta_click · how_i_solve_it_tab · how_i_solve_it_video_play
  *   portfolio_video_start · generate_lead · tool_open · tool_generate · tool_analyze
  *   tool_print · tool_copy · tool_download · page_view (client navigation only)
+ * Added in this app: web_studio_click (links to Velonie Web Studio).
  */
 export const GA4_ID = 'G-WBC8SXEGR3'
 
@@ -67,6 +68,10 @@ export const BOOKING_CTA_ATTR = 'data-booking-cta'
 /** Extra event parameters for a link (JSON), merged into its link event by the click listener. */
 export const TRACK_PARAMS_ATTR = 'data-track-params'
 
+/** Marks a link to Velonie Web Studio; its value is the placement, sent as `location`. */
+export const WEB_STUDIO_ATTR = 'data-web-studio'
+export type WebStudioLocation = 'navigation' | 'service_card' | 'website_development' | 'footer' | 'homepage_section'
+
 /** True for links to the homepage booking section (/#book, #book, ../#book). */
 export const isBookingHref = (href: string) => BOOK_HREF.test(href)
 
@@ -101,12 +106,14 @@ const linkParams = (link: Element): Record<string, unknown> => {
  * click), with the live site's rules (classifyLink): only trusted clicks count,
  * booking_intent only for links marked as booking CTAs, and a 1 s double-click
  * guard on resume requests. Also the live homepage's data-attribute signals:
- * [data-ft-loc] → free_tools_click, [data-hero-cta] → hero_cta_click.
+ * [data-ft-loc] → free_tools_click, [data-hero-cta] → hero_cta_click; and
+ * [data-web-studio] → web_studio_click (same 1 s guard, only `location` is sent).
  */
 export function installLinkTracking() {
   if (typeof document === 'undefined' || window.__vabLinkTracking) return
   window.__vabLinkTracking = true
   let lastResumeRequest = 0
+  let lastStudioClick = 0
   document.addEventListener('click', (event) => {
     const target = event.target as Element | null
     if (!target?.closest) return
@@ -124,6 +131,14 @@ export function installLinkTracking() {
     if (!event.isTrusted) return
     const link = target.closest('a[href]')
     if (!link) return
+    const studio = link.getAttribute(WEB_STUDIO_ATTR)
+    if (studio) {
+      const now = Date.now()
+      if (now - lastStudioClick < 1000) return
+      lastStudioClick = now
+      track('web_studio_click', { location: studio })
+      return
+    }
     const href = link.getAttribute('href') || ''
     const kind = classifyLink(href, link.hasAttribute(BOOKING_CTA_ATTR))
     if (!kind) return

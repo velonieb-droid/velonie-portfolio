@@ -5,7 +5,7 @@ import { panelId, tabId } from '../../../components/ui/tabIds'
 import { useInView } from '../../../hooks/useInView'
 import { useReducedMotion } from '../../../hooks/useReducedMotion'
 import { deviceModes, ids, portfolio, work, type DeviceMode, type Industry } from '../data/content'
-import { BrowserScreen, LaptopFrame, PhoneFrame, PhoneScreen, RecordingVideo } from './DeviceFrames'
+import { BrowserScreen, LaptopFrame, PhoneFrame, PhoneScreen, RecordingVideo } from '../../../components/devices/DeviceFrames'
 import { Segmented, WdHeading, WdSection } from './parts'
 import { wdTrack } from '../analytics'
 
