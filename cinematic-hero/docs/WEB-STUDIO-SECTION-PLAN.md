@@ -1,59 +1,39 @@
-# Velonie Web Studio homepage section: plan
+# Velonie Web Studio homepage section
 
-**Status: planned, not built.** Prepared on 12 December 2026. The links to the studio in the navigation, the Websites & Conversion service, `/website-development/` and the footer already exist; this section is the next step.
+Built on 12 December 2026. One cinematic stage (angled laptop, phone in front) that plays real recordings of three websites, between `#works` and `#roles` on the homepage.
 
-## Where it goes
-
-In `src/pages/Home/HomePage.tsx`, between `<LiveWebsitesSection />` (`#works`) and `<ServicesSection />` (`#roles`). The visitor has just seen public websites and is about to read the services, where the Websites & Conversion service links to the studio too.
-
-| File | Change |
+| Part | File |
 |---|---|
-| `src/pages/Home/HomePage.tsx` | `<WebStudioSection />` between the two sections |
-| `src/config/links.ts` | `sectionIds.webStudio = 'web-studio'` |
-| `src/components/layout/SiteNavigation.tsx` | `[sectionIds.webStudio]: 'work'` in `SECTION_GROUP`, so the active indicator does not drop out |
-| `src/background/atmosphere.ts` | `'web-studio': 'cases'` in `SECTION_ATMOSPHERE` (deep navy, restrained: the footage is the light source) |
-| `src/analytics/index.ts` | New `WebStudioLocation` value, for example `homepage_section` (needs the owner's approval: the approved list has four values) |
-| `src/content/webStudio.ts` | Headline, text and the list of showcased websites |
+| Section | `src/sections/WebStudioSection.tsx`, `src/sections/styles/web-studio.css` |
+| Copy and websites | `src/content/webStudio.ts` (`studioSection`, `studioProjects`; the first project is the primary one) |
+| Laptop, phone, recording player | `src/components/devices/` (shared with `/website-development/`) |
+| Recordings | `public/videos/web-studio/<id>/{desktop,mobile}.{av1,h264}.mp4` |
+| Posters | `public/images/web-studio/<id>-{desktop,mobile}.webp` |
+| Tests | `tests/web-studio.test.mjs` |
 
-## Structure
+## Calls to action
 
-```
-WebStudioSection            section id, heading, CTA, in-view and load state
-├─ editorial heading        "Velonie Web Studio", one sentence, WebStudioLink (primary)
-├─ StudioStage              laptop + phone, CSS perspective, one website at a time
-│   ├─ LaptopFrame > BrowserScreen > RecordingVideo
-│   └─ PhoneFrame  > PhoneScreen   > RecordingVideo
-└─ Tabs                     industry selector (arrow keys, Home/End)
-```
+- **Explore Web Studio**: the studio's homepage in a new tab; sends `web_studio_click` with `location: homepage_section`.
+- **View Website Showcase**: the studio's work section (`https://studio.velonieautomation.com/#work`) in a new tab; the same single event. The two buttons are not told apart in the data.
+- **Open the … demo**: the chosen website's public demonstration (`demo` in `studioProjects`), in a new tab. Not a studio link, so it sends no event.
 
-## What is reused
+The selector only changes the stage; it never leaves the page. On phones it is one row of names directly under the stage, with the chosen website's description below.
 
-| Need | Existing piece |
-|---|---|
-| Laptop and phone | `pages/WebsiteDevelopment/components/DeviceFrames.tsx` and the two device images |
-| Industry selector | `components/ui/Tabs.tsx` |
-| Entrances, in-view state | `RevealOnScroll`, `useInView`, `usePauseOffscreen` |
-| Pointer depth | `useParallax` (desktop only, off with reduced or paused motion) |
-| Studio link and its event | `components/ui/WebStudioLink.tsx` |
+## Media rules
 
-`DeviceFrames` belongs to the website page today: its CSS is inside `website-development.css` (loaded only with that page) and its measurements are in that page's `data/content.ts`. First step of the build: move the component, the `.wd-device`, `.wd-browser`, `.wd-phone-ui` and `.wd-rec` rules and the `devices` constant to `src/components/devices/`, with no visual change on `/website-development/`.
+- The page ships lazy poster images only. A `<video>` is created when the stage is within 500 px of the viewport, for the chosen website alone.
+- AV1 first (about half the size), H.264 where AV1 is not supported or fails.
+- Recordings are muted, play only while the stage is on screen, and have a Pause button.
+- Reduced motion, the Pause motion control and Data Saver: posters only, nothing is downloaded until the visitor presses Play.
+
+First homepage load, measured on production builds (gzip, cold cache, five runs each, no scrolling): about 7 KB more than before the section (9,054.5 → 9,061.6 KB on desktop, 9,004.7 → 9,011.8 KB on a phone), with no studio poster or recording among the requests.
 
 ## Motion
 
-- One scroll-linked move: the stage rises and the laptop settles from a slight tilt to flat as the section enters. CSS `animation-timeline: view()` where supported; elsewhere the existing reveal. No pinned section and no scroll interception: the homepage is already long.
-- Changing industry cross-fades the screens. No automatic rotation.
-- Reduced or paused motion: final state at once, posters instead of video, nothing moves.
-- No new library and no extra WebGL canvas.
+- One scroll-linked move: the devices settle from a steeper angle (`view-timeline`). Browsers without it show the final position.
+- Changing website: the new screens wipe in over the old ones, which stay paused underneath and are then removed. The stage light (`--studio-light`) changes to the website's colour.
+- No automatic rotation, no pinned scrolling, no extra library.
 
-## Media
+## Adding or changing a website
 
-- Planned footage: Café Delight first, then Velora Coffee and Aveline Dental. HVAC, restaurant and plumbing are not used in this section for now.
-- **None of those three recordings is in this repository.** Desktop and phone encodes plus WebP posters have to be supplied or copied here with the owner's approval. This repository only holds the HVAC and plumbing recordings used on `/website-development/`.
-- Same shape as the existing encodes: H.264 MP4, muted, about 1440 px wide for desktop and 380 px for phone, ideally under 2.5 MB each.
-- Sources attach when the section is near the viewport; only the visible website has `<video>` elements; with Data Saver only posters load.
-- The sites are demonstrations for fictional businesses: each one is labelled "Sample build", as on `/website-development/`.
-
-## Before it goes live
-
-- The studio should be able to receive inquiries and be ready for visitors; this section sends it far more traffic than the links do.
-- Checks: 360 to 1920 px, keyboard, reduced motion, no video request before the section is near, homepage load unchanged, one `web_studio_click` per click.
+Add an entry to `studioProjects` and its files under the paths above: desktop about 1280 px wide, phone about 370 px wide, no audio, `faststart`. All three current websites are sample builds for fictional businesses, and the section says so; keep that note accurate if a client website is ever added.

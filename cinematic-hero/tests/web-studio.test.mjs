@@ -4,12 +4,13 @@
 // Run from cinematic-hero/:  node --test tests/web-studio.test.mjs
 import { after, before, beforeEach, test } from 'node:test'
 import assert from 'node:assert/strict'
+import { statSync } from 'node:fs'
 import { createElement } from 'react'
 import { renderToString } from 'react-dom/server'
 import { createServer } from 'vite'
 
 const STUDIO = 'https://studio.velonieautomation.com/'
-const LOCATIONS = ['navigation', 'service_card', 'website_development', 'footer']
+const LOCATIONS = ['navigation', 'service_card', 'website_development', 'footer', 'homepage_section']
 
 let vite
 let home
@@ -72,16 +73,70 @@ test('footer: one compact brand reference on every page', () => {
   }
 })
 
-test('every studio link goes to the plain homepage, in a new tab, announced, with a known location', () => {
+test('every studio link goes to the plain homepage or its work section, in a new tab, announced, with a known location', () => {
   const all = [home, websitePage, serviceCard].flatMap(studioLinks)
   assert.ok(all.length >= 8, `found ${all.length}`)
   for (const l of all) {
-    assert.equal(l.attr('href'), STUDIO) // no utm_ or other query
+    assert.ok([STUDIO, `${STUDIO}#work`].includes(l.attr('href')), l.attr('href')) // no utm_ or other query
     assert.equal(l.attr('target'), '_blank')
     assert.match(l.attr('rel'), /\bnoopener\b/)
     assert.match(l.text, /\(opens in a new tab\)$/)
     assert.ok(LOCATIONS.includes(l.attr('data-web-studio')), l.attr('data-web-studio'))
   }
+})
+
+/* ── Homepage section (#web-studio) ── */
+
+/** The section's HTML. */
+const section = () => /<section id="web-studio"[\s\S]*?<\/section>/.exec(home)?.[0] ?? ''
+
+test('homepage section: between the live websites and the services, on the homepage only', () => {
+  const ids = [...home.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1])
+  assert.deepEqual(ids.slice(ids.indexOf('works'), ids.indexOf('roles') + 1), ['works', 'web-studio', 'roles'])
+})
+
+test('homepage section: approved headline and both calls to action', () => {
+  const h2 = /<h2[^>]*>([\s\S]*?)<\/h2>/.exec(section())[1].replace(/<[^>]+>/g, '')
+  assert.equal(h2, 'More Than a Website. A Better Digital Experience.')
+  const [primary, secondary, ...rest] = at(section(), 'homepage_section')
+  assert.equal(rest.length, 0)
+  assert.match(primary.text, /^Explore Web Studio/)
+  assert.match(primary.attr('class'), /btn--primary/)
+  assert.equal(primary.attr('href'), STUDIO)
+  assert.match(secondary.text, /^View Website Showcase/)
+  assert.equal(secondary.attr('href'), `${STUDIO}#work`)
+})
+
+test('homepage section: the chosen website has its own link to the real demonstration, apart from the selector', async () => {
+  const { studioProjects } = await vite.ssrLoadModule('/src/content/webStudio.ts')
+  for (const p of studioProjects) assert.match(p.demo, /^https:\/\/[a-z-]+\.netlify\.app\/$/)
+  const [link] = /<a[^>]*class="[^"]*studio__demo[^"]*"[\s\S]*?<\/a>/.exec(section()) ?? ['']
+  assert.ok(link.includes(`href="${studioProjects[0].demo}"`) && link.includes('target="_blank"') && link.includes('Café Delight'), link)
+  assert.doesNotMatch(link, /data-web-studio/)
+  assert.doesNotMatch(/role="tablist"[\s\S]*?<\/div>/.exec(section())[0], /<a /)
+})
+
+test('homepage section: three websites to choose from, Café Delight first and selected', () => {
+  const tabs = [...section().matchAll(/<button[^>]*role="tab"[^>]*aria-selected="(true|false)"[^>]*>([\s\S]*?)<\/button>/g)]
+  assert.deepEqual(tabs.map((t) => t[1]), ['true', 'false', 'false'])
+  ;['Café Delight', 'Velora Coffee', 'Aveline Dental'].forEach((name, i) => assert.ok(tabs[i][2].includes(name), name))
+})
+
+test('homepage section: the page ships no video, and its images load lazily', () => {
+  assert.doesNotMatch(section(), /<video|<source|rel="preload"/)
+  const images = section().match(/<img[^>]*>/g)
+  assert.ok(images.length >= 4)
+  for (const img of images) assert.match(img, /loading="lazy"/)
+})
+
+test('homepage section: every recording and poster exists and is web-sized', async () => {
+  const { studioProjects } = await vite.ssrLoadModule('/src/content/webStudio.ts')
+  for (const p of studioProjects)
+    for (const rec of [p.desktop, p.mobile])
+      for (const [file, max] of [[rec.src, 3.6e6], [rec.av1, 2e6], [rec.poster, 1e5]]) {
+        const { size } = statSync(new URL(`../public${file}`, import.meta.url))
+        assert.ok(size > 0 && size <= max, `${file} ${size}`)
+      }
 })
 
 /* ── web_studio_click ── */

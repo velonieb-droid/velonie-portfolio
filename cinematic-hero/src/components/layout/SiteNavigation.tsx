@@ -17,6 +17,7 @@ const SECTION_GROUP: Record<string, NavGroup | undefined> = {
   [sectionIds.projects]: 'work',
   [sectionIds.sampleWorks]: 'work',
   [sectionIds.works]: 'work',
+  [sectionIds.webStudio]: 'work',
   [sectionIds.howISolveIt]: 'services',
   [sectionIds.roles]: 'services',
   [sectionIds.marketingAnalytics]: 'services',

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { Icon } from '../../../components/ui/Icon'
-import { devices, type Img, type Recording } from '../data/content'
+import { Icon } from '../ui/Icon'
+import { devices, type Img, type Recording } from './devices'
+import './devices.css'
 
 /*
  * Device mockups built from the supplied PNGs. Each PNG has a fully transparent
@@ -120,6 +121,10 @@ interface RecordingVideoProps {
   onPlayingChange?: (playing: boolean) => void
 }
 
+let av1Support: boolean | undefined
+/** Whether to try AV1 encodes (about half the size). Set to false if one ever fails. Browser only. */
+const canPlayAv1 = () => (av1Support ??= document.createElement('video').canPlayType('video/mp4; codecs="av01.0.05M.08"') !== '')
+
 /**
  * A muted, looping screen recording. Mounted only while its device is shown
  * (callers unmount it otherwise), so hidden videos never play or download.
@@ -128,6 +133,16 @@ interface RecordingVideoProps {
 export function RecordingVideo({ rec, label, load, play, restartToken, onPlayingChange }: RecordingVideoProps) {
   const ref = useRef<HTMLVideoElement>(null)
   const [failed, setFailed] = useState(false)
+  // Some browsers say they play AV1 and then cannot: the first error switches to H.264.
+  const [h264Only, setH264Only] = useState(false)
+  const src = !load ? undefined : rec.av1 && !h264Only && canPlayAv1() ? rec.av1 : rec.src
+
+  const onError = () => {
+    if (src && src === rec.av1) {
+      av1Support = false
+      setH264Only(true)
+    } else setFailed(true)
+  }
 
   useEffect(() => {
     const v = ref.current
@@ -136,7 +151,7 @@ export function RecordingVideo({ rec, label, load, play, restartToken, onPlaying
       v.muted = true // property, not just the attribute: required for muted autoplay
       v.play().catch(() => onPlayingChange?.(false))
     } else if (!v.paused) v.pause()
-  }, [play, load, failed, onPlayingChange])
+  }, [play, load, failed, src, onPlayingChange])
 
   useEffect(() => {
     if (restartToken && ref.current) ref.current.currentTime = 0
@@ -154,7 +169,7 @@ export function RecordingVideo({ rec, label, load, play, restartToken, onPlaying
     <video
       ref={ref}
       className="wd-rec"
-      src={load ? rec.src : undefined}
+      src={src}
       poster={rec.poster}
       width={rec.width}
       height={rec.height}
@@ -165,7 +180,7 @@ export function RecordingVideo({ rec, label, load, play, restartToken, onPlaying
       aria-label={label}
       onPlaying={() => onPlayingChange?.(true)}
       onPause={() => onPlayingChange?.(false)}
-      onError={() => setFailed(true)}
+      onError={onError}
     />
   )
 }

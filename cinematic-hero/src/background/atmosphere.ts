@@ -109,6 +109,7 @@ export const SECTION_ATMOSPHERE: Record<string, AtmosphereKey> = {
   projects: 'projects',
   'sample-works': 'projects',
   works: 'projects',
+  'web-studio': 'cases',
   roles: 'services',
   'marketing-analytics': 'services',
   why: 'default',

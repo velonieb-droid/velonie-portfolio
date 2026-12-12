@@ -6,7 +6,7 @@ import { useParallax } from '../../../hooks/useParallax'
 import { useReducedMotion } from '../../../hooks/useReducedMotion'
 import { useInView } from '../../../hooks/useInView'
 import { backdrop, ids, intro, portfolio } from '../data/content'
-import { BrowserScreen, LaptopFrame, PhoneFrame, PhoneScreen, RecordingVideo } from './DeviceFrames'
+import { BrowserScreen, LaptopFrame, PhoneFrame, PhoneScreen, RecordingVideo } from '../../../components/devices/DeviceFrames'
 import { projectCta } from '../analytics'
 
 /*

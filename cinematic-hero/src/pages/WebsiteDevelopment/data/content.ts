@@ -1,3 +1,4 @@
+import type { Img, Recording } from '../../../components/devices/devices'
 import type { VideoAsset } from '../../../content/media'
 import type { IconName } from '../../../components/ui/Icon'
 import { links } from '../../../config/links'
@@ -16,38 +17,12 @@ import { links } from '../../../config/links'
 const IMG = '/images/website-development'
 const VID = '/videos/website-development'
 
-export interface Img {
-  src: string
-  width: number
-  height: number
-  /** Smaller variant for srcset (same aspect). */
-  small?: { src: string; width: number }
-}
-
 export const backdrop: Img = {
   src: `${IMG}/backgrounds/cinematic-background.webp`,
   width: 1672,
   height: 941,
   small: { src: `${IMG}/backgrounds/cinematic-background-960.webp`, width: 960 },
 }
-
-/**
- * Device frames. Both PNG originals have a fully transparent screen opening
- * (alpha 0), measured in source pixels; the website recordings sit behind the
- * frame, inside these rectangles.
- */
-export const devices = {
-  laptop: {
-    img: { src: `${IMG}/devices/laptop-mockup.webp`, width: 1536, height: 1024, small: { src: `${IMG}/devices/laptop-mockup-half.webp`, width: 768 } } as Img,
-    // Screen opening: x 183–1352, y 88–765 (1170 × 678 px), ~12 px corner radius.
-    screen: { x: 183, y: 88, w: 1170, h: 678 },
-  },
-  phone: {
-    img: { src: `${IMG}/devices/smartphone-mockup.webp`, width: 1024, height: 1536, small: { src: `${IMG}/devices/smartphone-mockup-half.webp`, width: 512 } } as Img,
-    // Screen opening: x 159–864, y 50–1481 (706 × 1432 px), ~100 px corner radius. Dynamic Island stays opaque.
-    screen: { x: 159, y: 50, w: 706, h: 1432 },
-  },
-} as const
 
 export const promoVideo: VideoAsset = {
   src: `${VID}/website-development-promo-web-720p.mp4`,
@@ -57,13 +32,6 @@ export const promoVideo: VideoAsset = {
 
 export type Industry = 'hvac' | 'plumbing'
 export type DeviceMode = 'desktop' | 'mobile' | 'both'
-
-export interface Recording {
-  src: string
-  poster: string
-  width: number
-  height: number
-}
 
 export interface PortfolioProject {
   id: Industry

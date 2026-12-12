@@ -16,7 +16,8 @@ written before that release and describe the state at the time.
 - [`docs/SEO-MIGRATION-MAP.md`](docs/SEO-MIGRATION-MAP.md): metadata and JSON-LD per route, robots, GA4 events
 - [`docs/URL-PRESERVATION-MAP.md`](docs/URL-PRESERVATION-MAP.md): live URL → output file
 - [`docs/WEBSITE-QA-REPORT.md`](docs/WEBSITE-QA-REPORT.md): route-by-route QA, accessibility, performance
-- [`docs/WEB-STUDIO-SECTION-PLAN.md`](docs/WEB-STUDIO-SECTION-PLAN.md): the planned Velonie Web Studio homepage section (not built yet)
+- [`docs/WEB-STUDIO-SECTION-PLAN.md`](docs/WEB-STUDIO-SECTION-PLAN.md): the Velonie Web Studio homepage section: structure, media and motion rules
+- [`docs/BACKLOG.md`](docs/BACKLOG.md): known, accepted concerns and their next steps
 - [`docs/GITHUB-PAGES-DEPLOYMENT-PLAN.md`](docs/GITHUB-PAGES-DEPLOYMENT-PLAN.md): the release plan (option A, GitHub Actions, is in use)
 
 **Earlier phases:**
@@ -88,7 +89,7 @@ preview only.
 Section order and ids match the live homepage (`#how-i-solve-it`, `#featured-work`,
 `#intro-video`, `#projects`, `#sample-works`, `#works`, `#roles`,
 `#marketing-analytics`, `#why`, `#process`, `#packages`, `#stack`, `#about`,
-`#background`, `#faq`, `#book`, `#contact`; new: `#free-tools`, `#pathways`).
+`#background`, `#faq`, `#book`, `#contact`; new: `#free-tools`, `#pathways`, `#web-studio`).
 
 ```
 src/
@@ -101,6 +102,7 @@ src/
                  RevealOnScroll · Tabs · Accordion · Modal · MediaPlayer ·
                  TechnologyLogo · MotionControl
     motion/      FlowDiagram · CountUp
+    devices/     LaptopFrame · PhoneFrame · screens · RecordingVideo
     (hero files) unchanged locations from the approved hero
   sections/      one component per homepage section + sections/styles/*.css
   lib/           analytics (preview-safe, in-memory only) · calEmbed (on request)
@@ -110,6 +112,7 @@ src/
 ## Preview safety
 
 - `noindex, nofollow` on every page of a preview build and in dev; `robots.txt` disallows all; dev server on `127.0.0.1` only.
+- `npm run preview` refuses the GA4 tag and the chat widget even for a production build (`scripts/localPreviewGuard.ts`).
 - No GA4 and no chat widget outside `npm run build:production`: `src/analytics` only records events in
   `window.__previewEvents` (same event names as the live site).
 - The free tools run entirely in the browser, as on the live site. Nothing the visitor types is sent anywhere.
