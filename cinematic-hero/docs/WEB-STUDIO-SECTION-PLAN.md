@@ -1,6 +1,6 @@
 # Velonie Web Studio homepage section
 
-Built on 12 December 2026. One cinematic stage (angled laptop, phone in front) that plays real recordings of three websites, between `#works` and `#roles` on the homepage.
+Built on 12 December 2026. One cinematic stage (angled laptop, phone in front) that plays real recordings of three websites, between `#works` and `#roles` on the homepage. Moved on 13 December 2026 to directly after Meet Velonie (`#intro-video`).
 
 | Part | File |
 |---|---|

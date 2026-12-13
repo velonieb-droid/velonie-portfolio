@@ -17,7 +17,6 @@ Known, accepted concerns after the Velonie Web Studio integration (12 December 2
   | `#projects` | 165 px | 192 px |
   | `#works` | 162 px | 272 px |
   | `#web-studio` | 162 px | 293 px |
-  | `#roles` | 161 px | 292 px |
   | `#book` | 230 px | 490 px |
 
 - **Cause:** not investigated. It affects older sections too, so it did not come with the Web Studio section.

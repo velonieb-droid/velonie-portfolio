@@ -280,7 +280,7 @@ const GUIDE: Block[] = [
   {
     type: 'prose',
     title: 'Need this automated?',
-    body: ['Need schema, indexing and AEO checked across a whole site? See [SEO, AEO and analytics support](/#marketing-analytics).'],
+    body: ['Need schema, indexing and AEO checked across a whole site? See [SEO, AEO and analytics support](/website-development/#built-to-be-found).'],
   },
   {
     type: 'prose',

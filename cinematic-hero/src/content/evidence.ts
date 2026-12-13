@@ -1,75 +1,4 @@
 import { links } from '../config/links'
-import { media, type VideoAsset } from './media'
-
-/* ───────── Featured evidence (#featured-work) ───────── */
-
-export interface FeaturedCase {
-  index: string
-  kind: string
-  title: string
-  summary: string
-  /** Figures exactly as published, each with its qualifying note. */
-  figures: string[]
-  status: string
-  note: string
-  cta: string
-  href: string
-  technologies: string[]
-  video: VideoAsset
-  videoLabel: string
-}
-
-export const featuredIntro = {
-  eyebrow: 'Featured evidence',
-  title: 'Real work. Specific scope. Clear status.',
-  intro: 'Start with three projects showing how I diagnose systems, implement integrations and evaluate the full lead journey.',
-  disclaimer: 'Project figures describe documented work or findings. They are not guaranteed results or claims of client revenue improvement.',
-}
-
-export const featuredCases: FeaturedCase[] = [
-  {
-    index: '01',
-    kind: 'CRM systems audit',
-    title: 'Find what is putting leads and access at risk.',
-    summary: "Reviewed a credit-repair client's GHL account and website, including permissions, missed calls, booking errors and attribution.",
-    figures: ['46% missed calls', '5 ranked findings'],
-    status: 'Audit findings & proposed remediation',
-    note: 'Audit findings and proposed remediation, not a claim that fixes were completed.',
-    cta: 'Review systems audit and findings',
-    href: links.caseSystemsAudit,
-    technologies: ['GoHighLevel', 'Website audit', 'Permissions', 'Attribution'],
-    video: media.cases.audit,
-    videoLabel: 'Systems audit case study overview (30 seconds)',
-  },
-  {
-    index: '02',
-    kind: 'GHL + n8n build',
-    title: 'Connect the CRM to workflows that teams can maintain.',
-    summary: 'Built donor-lifecycle CRM structures and an n8n-based branded content publishing pipeline with a FastAPI service.',
-    figures: ['23 custom fields', '11 workflows', '6 templates'],
-    status: 'Built · redacted screenshots in case study',
-    note: 'Detailed case study includes redacted screenshots and implementation scope.',
-    cta: 'See automation architecture and proof',
-    href: links.caseAutomationBuild,
-    technologies: ['GoHighLevel', 'n8n', 'FastAPI', 'OpenAI'],
-    video: media.cases.build,
-    videoLabel: 'Automation build case study overview (30 seconds)',
-  },
-  {
-    index: '03',
-    kind: 'Conversion and ads QA',
-    title: 'Follow the lead from search to a qualified booking.',
-    summary: 'Researched paid-search options and checked Google Ads, GA4, landing pages, booking events and CRM reporting for a confidential U.S. business services firm.',
-    figures: ['Research delivered', 'Tracking issues open'],
-    status: 'Proposed pilot pending approval',
-    note: 'Proposed pilot pending approval; no new ad campaign or ROAS is claimed.',
-    cta: 'Read Google Ads research and QA',
-    href: links.caseGoogleAds,
-    technologies: ['Google Ads', 'GA4', 'Landing pages', 'CRM reporting'],
-    video: media.cases.ads,
-    videoLabel: 'Google Ads research and conversion QA case study overview (30 seconds)',
-  },
-]
 
 /* ───────── Introduction (#intro-video) ───────── */
 
@@ -120,9 +49,9 @@ export const pathways = {
     cta: { label: 'View employer profile', href: links.hireMe },
     resume: { label: 'Request Resume', href: links.emailResume },
     routes: [
-      { label: 'Professional expertise', detail: 'CRM expertise, automation and practical AI', href: '#roles' },
-      { label: 'Technical experience', detail: 'From engineering project delivery to digital systems', href: '#background' },
-      { label: 'Portfolio evidence', detail: 'Case studies with specific scope and status', href: '#featured-work' },
+      { label: 'Professional expertise', detail: 'CRM expertise, automation and practical AI', href: '#stack' },
+      { label: 'Technical experience', detail: 'From engineering project delivery to digital systems', href: '#about' },
+      { label: 'Portfolio evidence', detail: 'Case studies with specific scope and status', href: '#projects' },
     ],
   },
 }
@@ -150,7 +79,7 @@ export interface Project {
 export const projectsIntro = {
   eyebrow: 'Project work',
   title: 'CRM, automation and website projects I have worked on.',
-  intro: 'Examples of the systems I configured, tested or audited, with delivery status noted. Start with the three evidence-led case studies above.',
+  intro: 'Examples of the systems I configured, tested or audited, with delivery status noted.',
 }
 
 /** Filters derived from the projects' own subject matter. */

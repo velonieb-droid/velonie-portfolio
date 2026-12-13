@@ -70,7 +70,7 @@ export const TRACK_PARAMS_ATTR = 'data-track-params'
 
 /** Marks a link to Velonie Web Studio; its value is the placement, sent as `location`. */
 export const WEB_STUDIO_ATTR = 'data-web-studio'
-export type WebStudioLocation = 'navigation' | 'service_card' | 'website_development' | 'footer' | 'homepage_section'
+export type WebStudioLocation = 'navigation' | 'website_development' | 'footer' | 'homepage_section'
 
 /** True for links to the homepage booking section (/#book, #book, ../#book). */
 export const isBookingHref = (href: string) => BOOK_HREF.test(href)

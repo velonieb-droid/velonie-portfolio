@@ -349,7 +349,7 @@ const GUIDE: Block[] = [
   {
     type: 'prose',
     title: 'Need this automated?',
-    body: ['Need a review of titles, indexing, structured data and analytics across a whole site? See [SEO, AEO and analytics support](/#marketing-analytics).'],
+    body: ['Need a review of titles, indexing, structured data and analytics across a whole site? See [SEO, AEO and analytics support](/website-development/#built-to-be-found).'],
   },
   {
     type: 'prose',
