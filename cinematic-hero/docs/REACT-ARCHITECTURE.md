@@ -117,6 +117,6 @@ Colours, type scale, spacing, radii and glass surfaces come from the tokens in `
 | `npm run build` | Preview build in `dist/` (noindex, no analytics, `Disallow: /` robots.txt) |
 | `npm run build:production` | Production build (original robots, GA4, chat widget). Run by the deployment workflow on every push to `main`. |
 | `node scripts/check-site.mjs [--production]` | Static QA of `dist/` |
-| `npm test` | Unit tests (tools, logo intro, website-development metadata, booking conversion) |
+| `npm test` | Unit tests (tools, logo intro, website-development metadata, booking conversion, homepage image sizes) |
 | `npm run lint` | oxlint |
 | `npx vite preview` | Serves `dist/` on `http://127.0.0.1:4173/` |

@@ -2,10 +2,10 @@
 
 Known, accepted concerns after the Velonie Web Studio integration (12 December 2026). None of them blocks the release. Older open points about GA4, the privacy policy and structured data are in [`SEO-MIGRATION-MAP.md`](SEO-MIGRATION-MAP.md), under "Things that need the owner's attention".
 
-## 1. Performance: the homepage first load is about 9 MB
+## 1. Performance: largest paint on slow phones
 
-- **Measured:** 9,061.6 KB on desktop and 9,011.8 KB on a phone (production build, gzip, cold cache, no scrolling, Google Fonts and third parties excluded). The Web Studio section accounts for about 7 KB of it; almost all the rest is images that were already there.
-- **Next step:** list the largest images loaded before the first scroll, then resize them, convert them to WebP or AVIF, or load them lazily.
+- **Done:** the first load went from 9,168 KB to 1,593 KB on desktop (1440x900) and from 9,074 KB to 1,425 KB on a phone (390x844, 3x), by serving web-sized copies of the hero images. See [`IMAGE-OPTIMIZATION.md`](IMAGE-OPTIMIZATION.md). Local test: production build, gzip, cold cache, no scrolling, Google Fonts and third parties excluded.
+- **Still open:** Largest Contentful Paint is about 4.3 s on desktop and 5.9 s on a slow phone (both throttled in the lab; the common target is 2.5 s). On desktop it is the logo intro's final frame. On the phone it is a hero image that appears after the intro. Going lower means shortening the intro or showing the hero sooner, which is a design decision.
 - **Also:** the Web Studio recordings add about 24 MB to the repository. They load only near the section. Replacing them often would keep growing the git history.
 
 ## 2. Anchor positioning: direct section links stop above the section

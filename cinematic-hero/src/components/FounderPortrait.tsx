@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { useImageReady } from '../hooks/useImageReady'
-import { heroAssets } from '../assets/heroAssets'
+import { heroAssets, stageSizes } from '../assets/heroAssets'
 import { useWebAnimations } from '../hooks/useWebAnimations'
 import type { CSSVars } from '../types'
 
@@ -19,9 +19,9 @@ interface FounderPortraitProps {
  */
 export function FounderPortrait({ onLoad, reducedMotion }: FounderPortraitProps) {
   const img = useImageReady(onLoad)
-  const { founder } = heroAssets
+  const { founder, founderMask } = heroAssets
   const floatRef = useRef<HTMLDivElement>(null)
-  const tint: CSSVars = { '--founder-mask': `url("${founder.src}")` }
+  const tint: CSSVars = { '--founder-mask': `url("${founderMask.src}")` }
 
   useWebAnimations(
     floatRef,
@@ -43,8 +43,9 @@ export function FounderPortrait({ onLoad, reducedMotion }: FounderPortraitProps)
           <img
             ref={img.ref}
             className="founder__img"
+            sizes={stageSizes(0.72)}
+            srcSet={founder.srcSet}
             src={founder.src}
-            crossOrigin="anonymous" /* same request mode as the CSS mask below → one download */
             width={founder.width}
             height={founder.height}
             alt=""

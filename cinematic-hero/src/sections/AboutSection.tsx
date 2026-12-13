@@ -18,8 +18,9 @@ export function AboutSection() {
             <div className="portrait__glow" aria-hidden="true" />
             <img
               className="portrait__img"
+              sizes="min(90vw, 27rem)"
+              srcSet={founder.srcSet}
               src={founder.src}
-              crossOrigin="anonymous" /* shares the hero's cached CORS response */
               width={founder.width}
               height={founder.height}
               alt="Velonie Baluarte, arms crossed, wearing glasses and a dark shirt"

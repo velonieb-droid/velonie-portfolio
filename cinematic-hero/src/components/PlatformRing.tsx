@@ -1,5 +1,5 @@
 import { useImageReady } from '../hooks/useImageReady'
-import { heroAssets } from '../assets/heroAssets'
+import { heroAssets, stageSizes } from '../assets/heroAssets'
 import type { CSSVars } from '../types'
 import { PlatformLighting } from './CinematicLighting'
 
@@ -16,6 +16,7 @@ interface PlatformRingProps {
 export function PlatformRing({ half, onLoad }: PlatformRingProps) {
   const img = useImageReady(onLoad)
   const { platformRing } = heroAssets
+  const sizes = stageSizes(0.94, 0.92) // the same for all three copies, so they share one download
   const depth: CSSVars = { '--depth': 9 }
 
   return (
@@ -25,12 +26,14 @@ export function PlatformRing({ half, onLoad }: PlatformRingProps) {
           <>
             <div className="platform__floor-light" />
             {/* Mirror image on the glossy floor */}
-            <img className="platform__reflection" src={platformRing.src} width={platformRing.width} height={platformRing.height} alt="" decoding="async" draggable={false} />
+            <img className="platform__reflection" sizes={sizes} srcSet={platformRing.srcSet} src={platformRing.src} width={platformRing.width} height={platformRing.height} alt="" decoding="async" draggable={false} />
           </>
         )}
         <img
           ref={img.ref}
           className="platform__img"
+          sizes={sizes}
+          srcSet={platformRing.srcSet}
           src={platformRing.src}
           width={platformRing.width}
           height={platformRing.height}

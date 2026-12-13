@@ -12,14 +12,18 @@ export const smoothstep = (a: number, b: number, v: number) => {
 
 /**
  * Texture from an image the hero already displays (energy trails, lens flare),
- * so the background reuses the decoded image instead of downloading it again
- * in a different request mode. Falls back to loading the URL.
+ * so the background reuses that download instead of fetching another size.
+ * Falls back to loading the URL. The texture gets a plain Image of the chosen file:
+ * a srcset image reports its natural size divided by its density, and a texture
+ * allocated at that size would not fit the real pixels.
  */
 export function textureFromPage(selector: string, fallbackSrc: string, onReady: (t: Texture) => void): () => void {
   let cancelled = false
-  const img = document.querySelector<HTMLImageElement>(selector) ?? Object.assign(new Image(), { src: fallbackSrc, decoding: 'async' })
+  const shown = document.querySelector<HTMLImageElement>(selector)
+  const img = new Image()
+  img.decoding = 'async'
   const finish = () => {
-    if (cancelled || !img.naturalWidth) return
+    if (cancelled) return
     const t = new Texture(img)
     t.colorSpace = NoColorSpace
     t.minFilter = LinearMipmapLinearFilter
@@ -28,10 +32,15 @@ export function textureFromPage(selector: string, fallbackSrc: string, onReady: 
     t.needsUpdate = true
     onReady(t)
   }
-  if (img.complete && img.naturalWidth) queueMicrotask(finish)
-  else img.addEventListener('load', finish, { once: true })
+  const load = () => {
+    if (!cancelled) img.src = shown?.currentSrc || fallbackSrc
+  }
+  img.addEventListener('load', finish, { once: true })
+  if (!shown || (shown.complete && shown.naturalWidth)) load()
+  else shown.addEventListener('load', load, { once: true })
   return () => {
     cancelled = true
+    shown?.removeEventListener('load', load)
     img.removeEventListener('load', finish)
   }
 }
