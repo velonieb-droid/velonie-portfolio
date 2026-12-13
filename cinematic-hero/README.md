@@ -43,7 +43,7 @@ npm run dev        # http://localhost:5173/ (next free port if taken)
 | `npm run build:production` | Production static build: original robots, GA4, chat widget. The deployment workflow runs this. |
 | `node scripts/check-site.mjs [--production]` | Static QA of `dist/` (metadata vs the originals, links, anchors, ids, analytics by mode, sitemap coverage, no preview wording in production) |
 | `npm run preview` | Serve `dist/` on `http://127.0.0.1:4173/` |
-| `npm test` | Unit tests: tool logic, logo intro, website-development metadata, booking conversion tracking |
+| `npm test` | Unit tests: tool logic, logo intro, website-development metadata, booking conversion tracking, homepage image sizes |
 | `npm run lint` | Oxlint |
 | `npm run extract-seo` | Re-extract `<head>` metadata from the original pages into `src/seo/legacyHead.json` |
 
@@ -67,7 +67,7 @@ diagnostics.
 All media are the **original files**, imported in place (nothing is copied
 into this app):
 
-- `@hero-assets` → `../assets/vab-cinematic-hero/` via `src/assets/heroAssets.ts`
+- `@hero-assets` → `../assets/vab-cinematic-hero/` via `src/assets/heroAssets.ts` (web-sized copies: [`docs/IMAGE-OPTIMIZATION.md`](docs/IMAGE-OPTIMIZATION.md))
 - `@site` → `../assets/` (existing videos, posters, captions, screenshots) via
   `src/content/media.ts`
 - The dev server binds to `127.0.0.1` and may read only this app and

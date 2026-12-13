@@ -43,6 +43,12 @@ export interface HeadData {
 /** Relative icon paths in the originals (assets/…, ../assets/…) → root-relative. */
 const rootRelative = (href: string) => (/^(https?:)?\/\//.test(href) || href.startsWith('/') ? href : '/' + href.replace(/^(\.\.\/)+|^\.\//g, ''))
 
+/**
+ * The original pages use the full-size logo (144 KB) as the tab icon. The site shows the same artwork
+ * at icon size; /assets/vab-logo.png stays online for structured data and older pages.
+ */
+const TAB_ICONS: Record<string, string> = { '/assets/vab-logo.png': '/tab-icon.png' }
+
 const PREVIEW_ROBOTS = 'noindex, nofollow'
 
 /**
@@ -86,7 +92,10 @@ export function headFor(routeId: string): HeadData {
     }
   }
   if (!robotsSeen && SITE_MODE !== 'production') tags.push({ tag: 'meta', attrs: { name: 'robots', content: PREVIEW_ROBOTS } })
-  for (const l of page.links) tags.push({ tag: 'link', attrs: { ...l, href: rootRelative(l.href) } })
+  for (const l of page.links) {
+    const href = rootRelative(l.href)
+    tags.push({ tag: 'link', attrs: { ...l, href: (l.rel === 'icon' && TAB_ICONS[href]) || href } })
+  }
   for (const ld of page.jsonLd) tags.push({ tag: 'script', attrs: { type: 'application/ld+json' }, text: JSON.stringify(ld) })
   return { lang: page.lang, title: page.title, tags }
 }

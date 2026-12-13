@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { heroAssets } from '../assets/heroAssets'
+import { heroAssets, stageSizes } from '../assets/heroAssets'
 import { TIMELINE } from '../engine/clock'
 import { delayUntil, useWebAnimations } from '../hooks/useWebAnimations'
 import type { CSSVars } from '../types'
@@ -81,7 +81,7 @@ export function LensFlareSweep({ reducedMotion }: { reducedMotion: boolean }) {
     motion,
   )
 
-  const img = <img src={lensFlare.src} width={lensFlare.width} height={lensFlare.height} alt="" decoding="async" draggable={false} />
+  const img = <img sizes={stageSizes(1.2, 0.9)} srcSet={lensFlare.srcSet} src={lensFlare.src} width={lensFlare.width} height={lensFlare.height} alt="" decoding="async" draggable={false} />
 
   return (
     <>

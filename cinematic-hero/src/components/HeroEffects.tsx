@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { useImageReady } from '../hooks/useImageReady'
-import { heroAssets } from '../assets/heroAssets'
+import { heroAssets, stageSizes } from '../assets/heroAssets'
 import { useWebAnimations } from '../hooks/useWebAnimations'
 import type { CSSVars } from '../types'
 
@@ -126,7 +126,7 @@ export function ParticleTexture({ plane, reducedMotion }: { plane: 'back' | 'fro
     <div className={`layer particle-texture particle-texture--${plane}`} style={depth(back ? 5 : 30)} aria-hidden="true">
       <div className="enter enter--fx">
         <div ref={ref} className="particle-texture__drift">
-          <img src={particles.src} width={particles.width} height={particles.height} alt="" decoding="async" draggable={false} />
+          <img sizes={stageSizes(1.2, 0.9)} srcSet={particles.srcSet} src={particles.src} width={particles.width} height={particles.height} alt="" decoding="async" draggable={false} />
         </div>
       </div>
     </div>

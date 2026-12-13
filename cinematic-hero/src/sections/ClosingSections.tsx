@@ -124,7 +124,7 @@ export function ContactSection() {
       <div className="contact__atmos" aria-hidden="true">
         <span className="contact__glow contact__glow--a" />
         <span className="contact__glow contact__glow--b" />
-        <img className="contact__particles" src={heroAssets.effects.particles.src} alt="" loading="lazy" decoding="async" />
+        <img className="contact__particles" sizes="min(120vw, 1400px)" srcSet={heroAssets.effects.particles.srcSet} src={heroAssets.effects.particles.src} alt="" loading="lazy" decoding="async" />
         <span className="contact__grid" />
       </div>
       <div className="contact__inner">

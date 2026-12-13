@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { heroAssets, type HeroImage } from '../assets/heroAssets'
+import { heroAssets, stageSizes, type HeroImage } from '../assets/heroAssets'
 import { TIMELINE } from '../engine/clock'
 import { delayUntil, useWebAnimations } from '../hooks/useWebAnimations'
 import type { CSSVars } from '../types'
@@ -17,6 +17,9 @@ import type { CSSVars } from '../types'
  */
 
 const EASE = 'cubic-bezier(0.45, 0, 0.55, 1)'
+
+/** Ribbon width on the stage (.trail). The ribbon and its glint use it alike, so they share one download. */
+const SIZES = stageSizes(1.12, 0.9)
 
 interface RibbonProps {
   className: string
@@ -78,9 +81,9 @@ function Ribbon({ className, image, depth, reducedMotion, entrance, drift, glint
     <div className={`layer trail ${className}`} style={{ '--depth': depth } as CSSVars} aria-hidden="true">
       <div ref={enterRef} className="trail__enter">
         <div ref={driftRef} className="trail__drift">
-          <img className="trail__img" src={image.src} width={image.width} height={image.height} alt="" decoding="async" draggable={false} />
+          <img className="trail__img" sizes={SIZES} srcSet={image.srcSet} src={image.src} width={image.width} height={image.height} alt="" decoding="async" draggable={false} />
           <div ref={windowRef} className="trail__glint">
-            <img ref={innerRef} src={image.src} width={image.width} height={image.height} alt="" decoding="async" draggable={false} />
+            <img ref={innerRef} sizes={SIZES} srcSet={image.srcSet} src={image.src} width={image.width} height={image.height} alt="" decoding="async" draggable={false} />
           </div>
         </div>
       </div>

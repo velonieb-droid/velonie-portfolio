@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import type { HeroImage } from '../assets/heroAssets'
+import { stageSizes, type HeroImage } from '../assets/heroAssets'
 import { TIMELINE } from '../engine/clock'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import { useWebAnimations } from '../hooks/useWebAnimations'
@@ -13,6 +13,8 @@ interface GlassPanelProps {
 }
 
 const pct = (n: number) => `${n}%`
+/** A transparent pixel: phones never show some panels, so they should not download them. */
+const EMPTY = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
 const PERSPECTIVE = 'perspective(1000px)'
 
 /**
@@ -75,16 +77,21 @@ export function GlassPanel({ id, image, layout }: GlassPanelProps) {
     >
       <div className="enter enter--panel">
         <div ref={bodyRef} className="glass-panel__body">
-          <img
-            src={image.src}
-            width={image.width}
-            height={image.height}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            fetchPriority="low"
-            draggable={false}
-          />
+          <picture>
+            {!mobile && <source media="(max-width: 600px)" srcSet={EMPTY} width={image.width} height={image.height} />}
+            <img
+              sizes={stageSizes(desktop.w / 100, (mobile ?? desktop).w / 100)}
+              srcSet={image.srcSet}
+              src={image.src}
+              width={image.width}
+              height={image.height}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              fetchPriority="low"
+              draggable={false}
+            />
+          </picture>
           {/* Light travelling along the panel's own border (inset/radius measured from the artwork) */}
           <div className="glass-panel__edge" aria-hidden="true">
             <div className="glass-panel__edge-spin" />
