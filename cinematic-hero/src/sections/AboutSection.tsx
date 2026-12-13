@@ -1,7 +1,6 @@
-import { useState, type CSSProperties } from 'react'
 import { heroAssets } from '../assets/heroAssets'
 import { sectionIds } from '../config/links'
-import { about, background } from '../content/profile'
+import { about } from '../content/profile'
 import { TrimmedImage } from '../components/TrimmedImage'
 import { GlassCard, SectionContainer, SectionHeading } from '../components/ui/primitives'
 import { RevealOnScroll } from '../components/ui/RevealOnScroll'
@@ -51,62 +50,6 @@ export function AboutSection() {
           </div>
           <p className="about__location">{about.location}</p>
         </div>
-      </div>
-    </SectionContainer>
-  )
-}
-
-/**
- * Career story: a progression from engineering project delivery to digital
- * systems. Chronological left → right; the track shifts from engineering steel
- * to electric blue as the work moves into CRM and automation.
- */
-export function CareerTimelineSection() {
-  const entries = [...background.timeline].reverse() // oldest → newest
-  const [current, setCurrent] = useState(entries.length - 1)
-  const e = entries[current]
-
-  return (
-    <SectionContainer id={sectionIds.background} labelledBy="background-title" tone="base" className="career">
-      <RevealOnScroll variant="clip">
-        <SectionHeading id="background-title" eyebrow={background.eyebrow} title={background.title} intro={background.intro} align="split" />
-      </RevealOnScroll>
-
-      <div className="career__layout">
-        <div className="career__timeline">
-          <ol className="career__track" style={{ '--sel': current, '--n': entries.length } as CSSProperties} aria-label="Career timeline">
-            {entries.map((x, i) => (
-              <li key={x.period}>
-                <button
-                  type="button"
-                  className={`career__node career__node--${x.track}`}
-                  aria-pressed={i === current}
-                  aria-controls="career-detail"
-                  onClick={() => setCurrent(i)}
-                >
-                  <span className="career__dot" aria-hidden="true" />
-                  <span className="career__period">{x.period}</span>
-                  <span className="career__role-short">{x.role}</span>
-                </button>
-              </li>
-            ))}
-          </ol>
-
-          <article id="career-detail" className={`career__detail career__detail--${e.track}`} aria-live="polite" key={e.period}>
-            <p className="career__detail-period">{e.period}</p>
-            <h3 className="career__detail-role">{e.role}</h3>
-            <p>{e.body}</p>
-          </article>
-        </div>
-
-        <RevealOnScroll variant="slide-right" className="career__applies">
-          <GlassCard as="aside" tone="accent">
-            <h3>{background.applies.title}</h3>
-            {background.applies.paragraphs.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </GlassCard>
-        </RevealOnScroll>
       </div>
     </SectionContainer>
   )

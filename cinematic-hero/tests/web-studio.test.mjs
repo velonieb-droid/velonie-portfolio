@@ -5,29 +5,20 @@
 import { after, before, beforeEach, test } from 'node:test'
 import assert from 'node:assert/strict'
 import { statSync } from 'node:fs'
-import { createElement } from 'react'
-import { renderToString } from 'react-dom/server'
 import { createServer } from 'vite'
 
 const STUDIO = 'https://studio.velonieautomation.com/'
-const LOCATIONS = ['navigation', 'service_card', 'website_development', 'footer', 'homepage_section']
+const LOCATIONS = ['navigation', 'website_development', 'footer', 'homepage_section']
 
 let vite
 let home
 let websitePage
-let serviceCard
 before(async () => {
   vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, logLevel: 'error', optimizeDeps: { noDiscovery: true } })
   const { render, ROUTES } = await vite.ssrLoadModule('/src/entry-server.tsx')
   const page = async (path) => (await render(ROUTES.find((r) => r.path === path))).html
   home = await page('/')
   websitePage = await page('/website-development/')
-
-  // The explorer renders the chosen service only, so the websites card is rendered on its own.
-  const { ServiceExplorer } = await vite.ssrLoadModule('/src/sections/ServiceExplorer.tsx')
-  const { roles } = await vite.ssrLoadModule('/src/content/services.ts')
-  const services = roles.filter((s) => s.id === 'websites')
-  serviceCard = renderToString(createElement(ServiceExplorer, { idBase: 't', services, icons: ['website'], diagram: 'flow', label: 'Services' }))
 })
 after(() => vite?.close())
 
@@ -51,13 +42,6 @@ test('navigation: the desktop bar and the mobile menu each link to the studio on
   }
 })
 
-test('service card: the websites service gains the studio CTA and keeps its project examples', () => {
-  const [cta, ...rest] = at(serviceCard, 'service_card')
-  assert.equal(rest.length, 0)
-  assert.match(cta.text, /^Explore Velonie Web Studio/)
-  assert.match(serviceCard, /href="#projects"[^>]*><span>See conversion-focused work/)
-})
-
 test('website development page: one studio block with the primary CTA; other pages have none', () => {
   const [cta, ...rest] = at(websitePage, 'website_development')
   assert.equal(rest.length, 0)
@@ -74,7 +58,7 @@ test('footer: one compact brand reference on every page', () => {
 })
 
 test('every studio link goes to the plain homepage or its work section, in a new tab, announced, with a known location', () => {
-  const all = [home, websitePage, serviceCard].flatMap(studioLinks)
+  const all = [home, websitePage].flatMap(studioLinks)
   assert.ok(all.length >= 8, `found ${all.length}`)
   for (const l of all) {
     assert.ok([STUDIO, `${STUDIO}#work`].includes(l.attr('href')), l.attr('href')) // no utm_ or other query
@@ -90,9 +74,9 @@ test('every studio link goes to the plain homepage or its work section, in a new
 /** The section's HTML. */
 const section = () => /<section id="web-studio"[\s\S]*?<\/section>/.exec(home)?.[0] ?? ''
 
-test('homepage section: between the live websites and the services, on the homepage only', () => {
+test('homepage section: right after the Meet Velonie introduction', () => {
   const ids = [...home.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1])
-  assert.deepEqual(ids.slice(ids.indexOf('works'), ids.indexOf('roles') + 1), ['works', 'web-studio', 'roles'])
+  assert.equal(ids.indexOf('web-studio'), ids.indexOf('intro-video') + 1)
 })
 
 test('homepage section: approved headline and both calls to action', () => {

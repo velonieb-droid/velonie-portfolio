@@ -11,22 +11,18 @@ import { MotionControl } from '../ui/MotionControl'
 import { WebStudioLink } from '../ui/WebStudioLink'
 
 /** Which nav item a section belongs to (for the active indicator). */
-type NavGroup = 'work' | 'services' | 'cases' | 'about' | 'contact' | 'tools' | 'employers'
+type NavGroup = 'work' | 'services' | 'cases' | 'about' | 'contact' | 'tools'
 const SECTION_GROUP: Record<string, NavGroup | undefined> = {
-  [sectionIds.featuredWork]: 'work',
   [sectionIds.projects]: 'work',
   [sectionIds.sampleWorks]: 'work',
   [sectionIds.works]: 'work',
   [sectionIds.webStudio]: 'work',
   [sectionIds.howISolveIt]: 'services',
-  [sectionIds.roles]: 'services',
-  [sectionIds.marketingAnalytics]: 'services',
   [sectionIds.packages]: 'services',
   [sectionIds.why]: 'about',
   [sectionIds.process]: 'about',
   [sectionIds.stack]: 'about',
   [sectionIds.about]: 'about',
-  [sectionIds.background]: 'about',
   [sectionIds.faq]: 'contact',
   [sectionIds.book]: 'contact',
   [sectionIds.contact]: 'contact',
@@ -35,7 +31,7 @@ const WATCHED = Object.keys(SECTION_GROUP)
 const NO_SECTIONS: string[] = []
 
 /** Nav group of each page type away from the homepage. */
-const ROUTE_GROUP: Partial<Record<RouteKind, NavGroup>> = { service: 'services', 'case-study': 'cases', tools: 'tools', tool: 'tools', 'hire-me': 'employers' }
+const ROUTE_GROUP: Partial<Record<RouteKind, NavGroup>> = { service: 'services', 'case-study': 'cases', tools: 'tools', tool: 'tools' }
 
 type MenuId = 'services' | 'cases' | null
 
@@ -181,7 +177,6 @@ export function SiteNavigation() {
               </WebStudioLink>
             </li>
             {plainLink('Free Tools', links.freeTools, 'tools')}
-            {plainLink('For Employers', links.hireMe, 'employers')}
             {plainLink('Contact', links.contact, 'contact')}
           </ul>
         </nav>
@@ -260,11 +255,6 @@ export function SiteNavigation() {
             <li>
               <a className="mnav__link" href={links.freeTools} onClick={closeAll}>
                 Free Tools
-              </a>
-            </li>
-            <li>
-              <a className="mnav__link" href={links.hireMe} onClick={closeAll}>
-                For Employers
               </a>
             </li>
           </ul>

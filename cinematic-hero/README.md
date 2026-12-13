@@ -86,10 +86,13 @@ preview only.
 
 ## Homepage structure
 
-Section order and ids match the live homepage (`#how-i-solve-it`, `#featured-work`,
-`#intro-video`, `#projects`, `#sample-works`, `#works`, `#roles`,
-`#marketing-analytics`, `#why`, `#process`, `#packages`, `#stack`, `#about`,
-`#background`, `#faq`, `#book`, `#contact`; new: `#free-tools`, `#pathways`, `#web-studio`).
+Sections after the hero, in order: `#free-tools`, `#intro-video` (Meet Velonie), `#web-studio`,
+`#how-i-solve-it`, `#pathways`, `#projects`, `#sample-works`, `#works`, `#why`, `#process`,
+`#packages`, `#stack`, `#about`, `#faq`, `#book`, `#contact`. The order, and that no link on the
+site points to a missing section, are checked in `tests/homepage-sections.test.mjs`.
+
+The owner removed four sections on 2026-12-13: Featured evidence (`#featured-work`), What I do
+(`#roles`), SEO, Search & Marketing Analytics (`#marketing-analytics`) and Career story (`#background`).
 
 ```
 src/

@@ -80,7 +80,7 @@ The live site defines the click classifier inline on each page. The React app in
 | `how_i_solve_it_tab` | Tab change in "How I solve it" | `tab` | yes |
 | `how_i_solve_it_video_play` | Play in "How I solve it" | `video` | yes |
 | `tool_open`, `tool_generate`, `tool_copy`, `tool_download`, `tool_print`, `tool_analyze` | Free tools (`createToolTracker(toolId)`). `tool_open` fires once per page view, guarded against StrictMode double effects. `tool_generate` fires once per page view. | `tool_id` (plus `analyze_source` for the analyzer). Nothing the visitor typed is ever sent. | yes |
-| `web_studio_click` | Click on a link to Velonie Web Studio (`data-web-studio`, rendered by `components/ui/WebStudioLink.tsx`). Trusted clicks only, 1 s double-click guard. | `location`: `navigation \| service_card \| website_development \| footer \| homepage_section`. Nothing else. | no (added 12 December 2026) |
+| `web_studio_click` | Click on a link to Velonie Web Studio (`data-web-studio`, rendered by `components/ui/WebStudioLink.tsx`). Trusted clicks only, 1 s double-click guard. | `location`: `navigation \| website_development \| footer \| homepage_section`. Nothing else. | no (added 12 December 2026) |
 
 Links to the studio carry no `utm_` values: they would replace the visitor's original acquisition source. They use `rel="noopener"` without `noreferrer`, so the studio sees this site as the referrer.
 

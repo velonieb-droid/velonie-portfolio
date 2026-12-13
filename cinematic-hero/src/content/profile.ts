@@ -59,7 +59,7 @@ export const stackGroups: StackGroup[] = [
     title: 'Analytics & Search',
     copy: 'Google Search Console, GA4, GTM, Google Ads and Keyword Planner, used to check what happens after the click.',
     items: [{ name: 'GA4' }, { name: 'Google Search Console' }, { name: 'GTM' }, { name: 'Google Ads' }, { name: 'Keyword Planner' }],
-    source: 'Homepage · SEO, Search & Marketing Analytics and How I solve it',
+    source: 'How I solve it and About',
   },
   {
     id: 'ops',
@@ -88,50 +88,6 @@ export const about = {
     },
   ],
   location: 'Philippines-based, available for remote projects with US-based businesses.',
-}
-
-/* ───────── Career story (#background) ───────── */
-
-export const background = {
-  eyebrow: 'Career story',
-  title: 'From engineering project delivery to digital systems.',
-  intro:
-    'Before building digital workflows, I spent years coordinating technical projects, estimates, schedules and operations. That experience shaped how I plan, test and document systems today.',
-  applies: {
-    title: 'How this applies to your build',
-    paragraphs: [
-      'In CRM work, a small detail can change the outcome. A tag, wait condition or appointment status can send a contact down the wrong path.',
-      'I trace inputs, decisions, actions and exits before changing anything. Then I test the relevant scenarios and record what happened.',
-      'I learned to work this way managing engineering projects, where unclear requirements and missed handoffs cause expensive rework.',
-    ],
-  },
-  /** Newest first, as published. Roles/companies only where the live copy names them. */
-  timeline: [
-    {
-      period: '2024–Now',
-      role: 'Freelance CRM & Automation Specialist',
-      body: 'GoHighLevel lifecycle systems, B2B email automation, Voice AI, n8n social workflows, SEO/AEO, GSC, GA4, Google Ads research and documented QA for service businesses.',
-      track: 'digital',
-    },
-    {
-      period: '2019–2024',
-      role: 'Project Manager, Inovus Building Solutions',
-      body: 'HVAC design, BIM coordination, estimates, schedules, suppliers, subcontractors, and client management across multiple concurrent technical projects.',
-      track: 'engineering',
-    },
-    {
-      period: '2013–2019',
-      role: 'Operations & Maintenance Manager, Pristine Energy Transfer',
-      body: 'Led O&M, preventive maintenance, troubleshooting, estimates, proposals, staff training, and project execution.',
-      track: 'engineering',
-    },
-    {
-      period: '2002–2013',
-      role: 'Technical operations, field coordination and client delivery',
-      body: 'The foundation for my process-first approach to automation.',
-      track: 'engineering',
-    },
-  ],
 }
 
 /* ───────── FAQ (#faq) ───────── */
