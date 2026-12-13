@@ -22,7 +22,8 @@ before(async () => {
 })
 after(() => vite.close())
 
-const file = (src) => src.replace(/^.*\/@fs\//, '').replace(/\?.*$/, '')
+// '/@fs/D:/x' is 'D:/x' on Windows; '/@fs/home/x' is '/home/x' on Linux, where CI runs.
+const file = (src) => src.replace(/^.*\/@fs\/(?=[a-z]:)|^.*\/@fs(?=\/)/i, '').replace(/\?.*$/, '')
 
 function size(path) {
   const b = readFileSync(path)
