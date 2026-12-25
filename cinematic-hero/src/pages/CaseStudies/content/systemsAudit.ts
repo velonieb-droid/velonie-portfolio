@@ -138,7 +138,10 @@ export const systemsAuditContent: PageContent = {
       type: 'cta',
       eyebrow: 'Open for work',
       title: 'Need a second look at your GHL account?',
-      body: 'An audit can help separate urgent issues from improvements that can wait. I document what is wrong before recommending a rebuild.',
+      body: [
+        'An audit can help separate urgent issues from improvements that can wait. I document what is wrong before recommending a rebuild.',
+        'See what a [GoHighLevel CRM audit and cleanup plan](/ghl-systems-audit/) covers, or [hire a GoHighLevel automation specialist](/go-highlevel-automation-specialist/) for the repair work.',
+      ],
       actions: [
         { label: 'Email Me', href: 'mailto:velonieb@gmail.com?subject=Portfolio%20Inquiry', variant: 'primary' },
         { label: 'Next case study: Automation Build', href: '/case-study-automation-build.html', variant: 'secondary' },

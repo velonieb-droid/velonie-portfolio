@@ -6,7 +6,7 @@ import { closingActions, flowNodes, serviceHeroActions, serviceHeroNote } from '
 export const ghlCrmSetup: PageContent = {
   hero: {
     eyebrow: 'GoHighLevel CRM Setup',
-    title: 'Set up GoHighLevel around the way your team handles leads.',
+    title: 'GoHighLevel CRM setup built around how your team handles leads.',
     lede: 'I organize contact fields, pipelines, lead sources, calendars and permissions around the steps your team already follows.',
     actions: serviceHeroActions,
     note: serviceHeroNote,
@@ -16,7 +16,10 @@ export const ghlCrmSetup: PageContent = {
       type: 'cards',
       eyebrow: 'Direct answer',
       title: 'What is included in a GoHighLevel CRM setup?',
-      intro: 'A GHL setup starts with the sales process. Then I map the pipelines, stages, contact fields, tags, forms, calendars, routing rules and permissions. The CRM structure is built first so future workflows have reliable data and clear operating rules.',
+      intro: [
+        'A GHL setup starts with the sales process. Then I map the pipelines, stages, contact fields, tags, forms, calendars, routing rules and permissions. The CRM structure is built first so future workflows have reliable data and clear operating rules.',
+        'Already using GHL and not sure the account can be trusted? Start with a [GoHighLevel CRM audit](/ghl-systems-audit/). Larger follow-up, nurture and booking sequences are built on top of this foundation as [GoHighLevel workflow automation](/ghl-workflow-automation/).',
+      ],
       atmos: 'page',
       columns: 3,
       items: [
@@ -56,7 +59,7 @@ export const ghlCrmSetup: PageContent = {
     {
       type: 'cards',
       eyebrow: 'What I deliver',
-      title: 'A CRM foundation your team can understand and use.',
+      title: 'What you get: a documented CRM foundation your team can use.',
       atmos: 'services',
       columns: 3,
       items: [
@@ -80,7 +83,7 @@ export const ghlCrmSetup: PageContent = {
     {
       type: 'steps',
       eyebrow: 'Process',
-      title: 'How I build the CRM foundation.',
+      title: 'CRM setup process: map, configure, validate.',
       atmos: 'process',
       layout: 'row',
       items: [
@@ -104,13 +107,13 @@ export const ghlCrmSetup: PageContent = {
     {
       type: 'links',
       eyebrow: 'Related services',
-      title: 'Build the right part of your GHL system.',
+      title: 'Related GoHighLevel services.',
       atmos: 'services',
       items: [
-        { label: 'GHL Automation Specialist', href: links.ghlSpecialist },
-        { label: 'GHL Systems Audit', href: links.ghlSystemsAudit },
-        { label: 'n8n + GHL Integration', href: links.n8nGhlIntegration },
-        { label: 'GHL Workflow Automation', href: links.ghlWorkflowAutomation },
+        { label: 'Hire a GoHighLevel automation specialist', href: links.ghlSpecialist },
+        { label: 'GoHighLevel CRM audit and cleanup plan', href: links.ghlSystemsAudit },
+        { label: 'n8n + GoHighLevel integration', href: links.n8nGhlIntegration },
+        { label: 'GoHighLevel workflow automation', href: links.ghlWorkflowAutomation },
         { label: 'Free tool: Automation ROI Calculator', href: links.toolRoi },
       ],
     },

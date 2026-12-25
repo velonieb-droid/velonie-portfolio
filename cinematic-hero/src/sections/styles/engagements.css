@@ -149,6 +149,15 @@
   font: 500 0.86rem/1.4 var(--font-text);
 }
 
+.engagement__related {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
 .engagement__foot .btn {
   justify-content: center;
 }

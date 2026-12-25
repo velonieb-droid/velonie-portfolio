@@ -1,4 +1,5 @@
 /** Why clients hire me, How I work and Ways to work together: exact copy. */
+import { links } from '../config/links'
 
 /* ───────── Why clients hire me (#why) ───────── */
 
@@ -66,6 +67,7 @@ export const engagements = [
     ],
     terms: 'Typical turnaround: 1–2 weeks',
     featured: false,
+    related: [{ label: 'GoHighLevel CRM audit details', href: links.ghlSystemsAudit }],
   },
   {
     id: 'build',
@@ -79,6 +81,10 @@ export const engagements = [
     ],
     terms: 'Typical turnaround: 2–6 weeks depending on scope',
     featured: true,
+    related: [
+      { label: 'GoHighLevel CRM setup details', href: links.ghlCrmSetup },
+      { label: 'GoHighLevel workflow automation details', href: links.ghlWorkflowAutomation },
+    ],
   },
   {
     id: 'management',
@@ -92,6 +98,7 @@ export const engagements = [
     ],
     terms: 'Monthly, cancel anytime',
     featured: false,
+    related: [{ label: 'Working with a remote GoHighLevel specialist', href: links.ghlSpecialist }],
   },
 ]
 

@@ -6,7 +6,7 @@ import { closingActions, flowNodes, proofBlock, serviceHeroActions, serviceHeroN
 export const ghlSystemsAudit: PageContent = {
   hero: {
     eyebrow: 'GoHighLevel Systems Audit',
-    title: 'Find out why your GHL follow-up or booking flow is not working as expected.',
+    title: 'A GoHighLevel CRM audit that shows why follow-up or booking is not working.',
     lede: 'I review GHL pipelines, workflow triggers, calendars, forms, user access, integrations and lead handoffs. The result is a list of findings with recommended fixes in priority order.',
     actions: serviceHeroActions,
     note: serviceHeroNote,
@@ -15,8 +15,11 @@ export const ghlSystemsAudit: PageContent = {
     {
       type: 'cards',
       eyebrow: 'Direct answer',
-      title: 'What is included in a GoHighLevel systems audit?',
-      intro: 'A GoHighLevel systems audit is a structured review of how leads enter, move through, and exit your CRM. It checks configuration, automation logic, booking paths, access controls, integrations, failure points, and maintainability, then separates urgent fixes from longer-term improvements.',
+      title: 'What is included in a GoHighLevel account audit?',
+      intro: [
+        'A GoHighLevel systems audit is a structured review of how leads enter, move through, and exit your CRM. It checks configuration, automation logic, booking paths, access controls, integrations, failure points, and maintainability, then separates urgent fixes from longer-term improvements.',
+        'Cleanup follows the audit: findings can become a scoped repair project, or the account can be rebuilt with a new [GoHighLevel CRM setup](/ghl-crm-setup/) and [GoHighLevel workflow automation](/ghl-workflow-automation/).',
+      ],
       atmos: 'page',
       columns: 3,
       items: [
@@ -62,13 +65,13 @@ export const ghlSystemsAudit: PageContent = {
       ],
       actions: [
         { label: 'Read the Systems Audit Case Study', href: links.caseSystemsAudit, variant: 'secondary' },
-        { label: 'Explore GHL Automation Services', href: links.ghlSpecialist, variant: 'secondary' },
+        { label: 'Explore GoHighLevel Automation Services', href: links.ghlSpecialist, variant: 'secondary' },
       ],
     }),
     {
       type: 'steps',
       eyebrow: 'Process',
-      title: 'How I conduct the audit.',
+      title: 'Audit process: map, test, prioritize.',
       atmos: 'process',
       layout: 'row',
       items: [
@@ -92,13 +95,13 @@ export const ghlSystemsAudit: PageContent = {
     {
       type: 'links',
       eyebrow: 'Related services',
-      title: 'Build the right part of your GHL system.',
+      title: 'Related GoHighLevel services.',
       atmos: 'services',
       items: [
-        { label: 'GHL Automation Specialist', href: links.ghlSpecialist },
-        { label: 'GHL CRM Setup', href: links.ghlCrmSetup },
-        { label: 'GHL Workflow Automation', href: links.ghlWorkflowAutomation },
-        { label: 'n8n + GHL Integration', href: links.n8nGhlIntegration },
+        { label: 'Hire a GoHighLevel automation specialist', href: links.ghlSpecialist },
+        { label: 'GoHighLevel CRM setup', href: links.ghlCrmSetup },
+        { label: 'GoHighLevel workflow automation', href: links.ghlWorkflowAutomation },
+        { label: 'n8n + GoHighLevel integration', href: links.n8nGhlIntegration },
         { label: 'Free tool: Automation ROI Calculator', href: links.toolRoi },
       ],
     },
