@@ -431,11 +431,11 @@
   "ghlSpecialist": {
     "source": "go-highlevel-automation-specialist/index.html",
     "lang": "en",
-    "title": "GoHighLevel Automation Specialist | Velonie Automation",
+    "title": "Hire a GoHighLevel Automation Specialist | Velonie Automation",
     "meta": [
       {
         "name": "description",
-        "content": "Remote GoHighLevel automation specialist for US service businesses: CRM setup, lead follow-up, booking workflows, n8n integrations, testing and handover."
+        "content": "Hire a remote GoHighLevel automation specialist for your US service business: CRM setup, follow-up and booking workflows, audits, integrations and handover."
       },
       {
         "property": "og:type",
@@ -443,7 +443,7 @@
       },
       {
         "property": "og:title",
-        "content": "GoHighLevel Automation Specialist | Velonie Automation"
+        "content": "Hire a GoHighLevel Automation Specialist | Velonie Automation"
       },
       {
         "property": "og:description",
@@ -463,7 +463,7 @@
       },
       {
         "name": "twitter:title",
-        "content": "GoHighLevel Automation Specialist | Velonie Automation"
+        "content": "Hire a GoHighLevel Automation Specialist | Velonie Automation"
       },
       {
         "name": "twitter:description",
@@ -505,49 +505,50 @@
               "name": "United States"
             },
             "url": "https://velonieautomation.com/go-highlevel-automation-specialist/",
-            "description": "GoHighLevel CRM setup, lead follow-up automation, booking workflows, pipelines, funnels, n8n integrations, and documented handover for service businesses."
+            "description": "Remote GoHighLevel automation specialist for US service businesses: CRM setup, follow-up and booking workflows, account audits, n8n and API integrations, testing and documented handover."
           },
           {
             "@type": "FAQPage",
+            "@id": "https://velonieautomation.com/go-highlevel-automation-specialist/#faq",
             "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "What does a GoHighLevel automation specialist do?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "A GoHighLevel automation specialist designs and builds CRM pipelines, lead routing, automated SMS and email follow-up, booking workflows, calendars, forms, funnels, integrations, and reporting so leads move through the sales process with less manual work."
-                }
-              },
               {
                 "@type": "Question",
                 "name": "Can GoHighLevel automate lead follow-up?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. GoHighLevel can trigger SMS, email, task creation, pipeline updates, reminders, and internal notifications based on form submissions, calls, appointments, tags, and opportunity-stage changes."
+                  "text": "Yes. GHL can automatically send SMS and email, create tasks, move opportunities, notify team members, and trigger different paths based on forms, calls, appointments, tags, and pipeline stages."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Should I fix or rebuild my GoHighLevel account?",
+                "name": "Should I fix or rebuild my current GHL account?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Most accounts should be audited first. Existing workflows can often be repaired if the underlying logic is trustworthy. Rebuilding makes sense when duplicated automations, broken triggers, poor naming, or unclear dependencies make the current system risky to maintain."
+                  "text": "Audit it first. If the current workflow logic is understandable and reliable, repairing is usually faster and less disruptive. Rebuilding is better when duplicated automations, broken triggers, inconsistent naming, or hidden dependencies make the account difficult to trust."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Can GoHighLevel connect with n8n?",
+                "name": "Can GoHighLevel work with n8n?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. GoHighLevel can connect with n8n through APIs, webhooks, and HTTP requests to extend CRM workflows into external systems, AI tools, databases, spreadsheets, and custom services."
+                  "text": "Yes. n8n can extend GoHighLevel through APIs, HTTP requests, and webhooks. This is useful for AI workflows, complex data transformation, spreadsheets, databases, custom applications, and integrations that are not available natively."
                 }
               },
               {
                 "@type": "Question",
-                "name": "What should be included in a GoHighLevel build?",
+                "name": "What should be included in a professional GHL setup?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "A production-ready build should include requirements mapping, pipeline structure, contact fields and tags, lead routing, follow-up automation, calendars and forms, testing, error handling, documentation, and a clean handover process."
+                  "text": "A strong setup includes requirements mapping, pipeline design, fields and tags, lead routing, follow-up automation, booking logic, forms, integrations, testing, documentation, and handover."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you work only with new GHL accounts?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. I work with both new builds and existing accounts that need auditing, cleanup, workflow repair, or better documentation."
                 }
               }
             ]
@@ -571,11 +572,11 @@
   "ghlCrmSetup": {
     "source": "ghl-crm-setup/index.html",
     "lang": "en",
-    "title": "GoHighLevel CRM Setup Specialist | Velonie Automation",
+    "title": "GoHighLevel CRM Setup & Configuration | Velonie Automation",
     "meta": [
       {
         "name": "description",
-        "content": "GoHighLevel CRM setup for service businesses: pipelines, custom fields, calendars, forms, lead routing and permissions, tested and documented for your team."
+        "content": "GoHighLevel CRM setup for US service businesses: pipelines, custom fields, tags, calendars, forms, lead routing and user permissions, tested and documented."
       },
       {
         "property": "og:type",
@@ -583,7 +584,7 @@
       },
       {
         "property": "og:title",
-        "content": "GoHighLevel CRM Setup Specialist | Velonie Automation"
+        "content": "GoHighLevel CRM Setup & Configuration | Velonie Automation"
       },
       {
         "property": "og:description",
@@ -603,7 +604,7 @@
       },
       {
         "name": "twitter:title",
-        "content": "GoHighLevel CRM Setup Specialist | Velonie Automation"
+        "content": "GoHighLevel CRM Setup & Configuration | Velonie Automation"
       },
       {
         "name": "twitter:description",
@@ -645,7 +646,7 @@
               "name": "United States"
             },
             "url": "https://velonieautomation.com/ghl-crm-setup/",
-            "description": "GoHighLevel CRM setup for service businesses: pipelines, opportunity stages, custom fields, tags, calendars, forms, lead routing, permissions, testing, and documentation."
+            "description": "GoHighLevel CRM setup and configuration for US service businesses: pipelines, opportunity stages, custom fields, tags, calendars, forms, lead routing, user permissions, testing and documentation."
           },
           {
             "@type": "FAQPage",
@@ -700,11 +701,11 @@
   "ghlWorkflowAutomation": {
     "source": "ghl-workflow-automation/index.html",
     "lang": "en",
-    "title": "GoHighLevel CRM Workflow Automation | Velonie Automation",
+    "title": "GoHighLevel Workflow Automation Services | Velonie Automation",
     "meta": [
       {
         "name": "description",
-        "content": "GoHighLevel CRM workflow automation for lead routing, SMS and email follow-up, booking reminders and pipeline updates, with clear rules and pre-launch testing."
+        "content": "GoHighLevel workflow automation for lead routing, SMS and email follow-up, booking reminders and pipeline updates, built with stop conditions and tested first."
       },
       {
         "property": "og:type",
@@ -712,7 +713,7 @@
       },
       {
         "property": "og:title",
-        "content": "GoHighLevel CRM Workflow Automation | Velonie Automation"
+        "content": "GoHighLevel Workflow Automation Services | Velonie Automation"
       },
       {
         "property": "og:description",
@@ -732,7 +733,7 @@
       },
       {
         "name": "twitter:title",
-        "content": "GoHighLevel CRM Workflow Automation | Velonie Automation"
+        "content": "GoHighLevel Workflow Automation Services | Velonie Automation"
       },
       {
         "name": "twitter:description",
@@ -774,7 +775,7 @@
               "name": "United States"
             },
             "url": "https://velonieautomation.com/ghl-workflow-automation/",
-            "description": "GoHighLevel workflow automation for lead routing, SMS and email follow-up, booking reminders, pipeline updates, onboarding, nurture, testing, and documented handover."
+            "description": "GoHighLevel workflow automation for lead routing, SMS and email follow-up, booking reminders, no-show follow-up, pipeline updates, onboarding and nurture, with stop conditions, scenario testing and documented handover."
           },
           {
             "@type": "FAQPage",
@@ -958,11 +959,11 @@
   "ghlSystemsAudit": {
     "source": "ghl-systems-audit/index.html",
     "lang": "en",
-    "title": "GoHighLevel Systems Audit | Velonie Automation",
+    "title": "GoHighLevel CRM Audit & Account Cleanup | Velonie Automation",
     "meta": [
       {
         "name": "description",
-        "content": "GoHighLevel systems audit for broken workflows, missed leads, booking failures, pipeline gaps, permissions risks, and a prioritized remediation plan."
+        "content": "GoHighLevel CRM audit and cleanup plan: a review of workflows, pipelines, calendars, forms and user access, with lead and booking issues ranked by priority."
       },
       {
         "property": "og:type",
@@ -970,7 +971,7 @@
       },
       {
         "property": "og:title",
-        "content": "GoHighLevel Systems Audit | Velonie Automation"
+        "content": "GoHighLevel CRM Audit & Account Cleanup | Velonie Automation"
       },
       {
         "property": "og:description",
@@ -990,7 +991,7 @@
       },
       {
         "name": "twitter:title",
-        "content": "GoHighLevel Systems Audit | Velonie Automation"
+        "content": "GoHighLevel CRM Audit & Account Cleanup | Velonie Automation"
       },
       {
         "name": "twitter:description",
@@ -1032,7 +1033,7 @@
               "name": "United States"
             },
             "url": "https://velonieautomation.com/ghl-systems-audit/",
-            "description": "GoHighLevel systems audit for broken workflows, missed leads, booking failures, pipeline gaps, permissions risks, and a prioritized remediation plan."
+            "description": "GoHighLevel CRM and account audit: a review of workflows, pipelines, calendars, forms, user access and integrations, with findings ranked by priority and a phased cleanup and remediation plan."
           },
           {
             "@type": "FAQPage",

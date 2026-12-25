@@ -6,7 +6,7 @@ import { closingActions, flowNodes, serviceHeroActions, serviceHeroNote } from '
 export const ghlWorkflowAutomation: PageContent = {
   hero: {
     eyebrow: 'GoHighLevel Workflow Automation',
-    title: 'GHL follow-up and booking workflows with clear rules and stop conditions.',
+    title: 'GoHighLevel workflow automation for follow-up and booking, with clear stop conditions.',
     lede: 'I build and review GHL workflows for lead assignment, email/SMS follow-up, booking, onboarding and internal alerts. I pay particular attention to opt-outs, duplicate enrollments and conflicting actions.',
     actions: serviceHeroActions,
     note: serviceHeroNote,
@@ -16,7 +16,10 @@ export const ghlWorkflowAutomation: PageContent = {
       type: 'cards',
       eyebrow: 'Direct answer',
       title: 'What can GoHighLevel workflow automation do?',
-      intro: 'GoHighLevel workflows can respond to forms, calls, appointments, tags, contact changes, and opportunity stages. They can route leads, send SMS and email, create tasks, notify team members, update records, manage booking follow-up, and stop or branch based on a contact’s behavior.',
+      intro: [
+        'GoHighLevel workflows can respond to forms, calls, appointments, tags, contact changes, and opportunity stages. They can route leads, send SMS and email, create tasks, notify team members, update records, manage booking follow-up, and stop or branch based on a contact’s behavior.',
+        'Workflows depend on a clean account structure. A new account starts with [GoHighLevel CRM setup](/ghl-crm-setup/); an account whose existing workflows are hard to trust starts with a [GoHighLevel account audit](/ghl-systems-audit/).',
+      ],
       atmos: 'page',
       columns: 3,
       items: [
@@ -57,7 +60,7 @@ export const ghlWorkflowAutomation: PageContent = {
     {
       type: 'cards',
       eyebrow: 'What I deliver',
-      title: 'Workflows with clear triggers, decisions and exits.',
+      title: 'What you get: a logic map, configured workflows and test results.',
       atmos: 'services',
       columns: 3,
       items: [
@@ -81,7 +84,7 @@ export const ghlWorkflowAutomation: PageContent = {
     {
       type: 'steps',
       eyebrow: 'Process',
-      title: 'How I build dependable GHL workflows.',
+      title: 'Workflow automation process: design, build, test.',
       atmos: 'process',
       layout: 'row',
       items: [
@@ -105,13 +108,13 @@ export const ghlWorkflowAutomation: PageContent = {
     {
       type: 'links',
       eyebrow: 'Related services',
-      title: 'Build the right part of your GHL system.',
+      title: 'Related GoHighLevel services.',
       atmos: 'services',
       items: [
-        { label: 'GHL Automation Specialist', href: links.ghlSpecialist },
-        { label: 'GHL Systems Audit', href: links.ghlSystemsAudit },
-        { label: 'n8n + GHL Integration', href: links.n8nGhlIntegration },
-        { label: 'GHL CRM Setup', href: links.ghlCrmSetup },
+        { label: 'Hire a GoHighLevel automation specialist', href: links.ghlSpecialist },
+        { label: 'GoHighLevel CRM audit and cleanup plan', href: links.ghlSystemsAudit },
+        { label: 'n8n + GoHighLevel integration', href: links.n8nGhlIntegration },
+        { label: 'GoHighLevel CRM setup', href: links.ghlCrmSetup },
         { label: 'Free tool: SMS Segment Calculator', href: links.toolSms },
       ],
     },

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { links, sectionIds } from '../config/links'
 import { engagementCta, engagements, packagesIntro } from '../content/services'
 import { Icon } from '../components/ui/Icon'
-import { InteractiveCard, PrimaryButton, SecondaryButton, SectionContainer, SectionHeading } from '../components/ui/primitives'
+import { InteractiveCard, PrimaryButton, SecondaryButton, SectionContainer, SectionHeading, TextLink } from '../components/ui/primitives'
 import { RevealOnScroll } from '../components/ui/RevealOnScroll'
 import { Tabs } from '../components/ui/Tabs'
 import { panelId, tabId } from '../components/ui/tabIds'
@@ -53,6 +53,15 @@ function Engagement({ e, index }: { e: (typeof engagements)[number]; index: numb
 
       <div className="engagement__foot">
         <p className="engagement__terms-inline">{e.terms}</p>
+        <ul className="engagement__related" aria-label={`${e.title}: service details`}>
+          {e.related.map((r) => (
+            <li key={r.href}>
+              <TextLink href={r.href} event={{ name: 'service_interest_click', params: { location: 'packages', engagement: e.id } }}>
+                {r.label}
+              </TextLink>
+            </li>
+          ))}
+        </ul>
         <Button href={links.bookCall} event={{ name: 'booking_intent', params: { location: 'packages', engagement: e.id } }}>
           {engagementCta}
         </Button>

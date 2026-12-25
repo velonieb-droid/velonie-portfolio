@@ -191,7 +191,10 @@ export const automationBuildContent: PageContent = {
       type: 'cta',
       eyebrow: 'Open for work',
       title: 'Need your CRM and content tools connected?',
-      body: 'This project brought together GHL configuration, an n8n posting workflow and a small FastAPI service for image branding.',
+      body: [
+        'This project brought together GHL configuration, an n8n posting workflow and a small FastAPI service for image branding.',
+        'Related services: [GoHighLevel CRM setup](/ghl-crm-setup/) and [GoHighLevel workflow automation](/ghl-workflow-automation/).',
+      ],
       actions: [
         { label: 'Email Me', href: 'mailto:velonieb@gmail.com?subject=Portfolio%20Inquiry', variant: 'primary' },
         { label: 'Next case study: Systems Audit', href: '/case-study-systems-audit.html', variant: 'secondary' },

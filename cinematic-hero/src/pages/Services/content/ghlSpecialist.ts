@@ -7,7 +7,7 @@ import { closingActions, flowNodes, proofBlock, serviceHeroActions, serviceHeroN
 export const ghlSpecialist: PageContent = {
   hero: {
     eyebrow: 'GoHighLevel CRM & Automation Specialist',
-    title: 'GoHighLevel CRM setup, follow-up and booking workflows for service businesses.',
+    title: 'Hire a remote GoHighLevel automation specialist for your service business.',
     lede: 'I set up GHL pipelines, forms, calendars, follow-up workflows and integrations. I also review existing accounts when routing, booking or notifications are not behaving as expected.',
     actions: serviceHeroActions,
     note: serviceHeroNote,
@@ -29,7 +29,10 @@ export const ghlSpecialist: PageContent = {
       type: 'cards',
       eyebrow: 'Direct answer',
       title: 'What does a GoHighLevel automation specialist do?',
-      intro: 'A GHL automation specialist works out where leads enter, how they should be assigned and when follow-up should stop. The work can include pipelines, forms, calendars, workflow branches, integrations and testing.',
+      intro: [
+        'A GHL automation specialist works out where leads enter, how they should be assigned and when follow-up should stop. The work can include pipelines, forms, calendars, workflow branches, integrations and testing.',
+        'Each part is also available as a focused project: [CRM setup](/ghl-crm-setup/), [workflow automation](/ghl-workflow-automation/), or a [CRM audit and cleanup plan](/ghl-systems-audit/) for an existing account.',
+      ],
       atmos: 'page',
       columns: 3,
       items: [
@@ -69,7 +72,7 @@ export const ghlSpecialist: PageContent = {
     {
       type: 'cards',
       eyebrow: 'What I build',
-      title: 'What I configure and test in GoHighLevel.',
+      title: 'What you get: configured and tested in your GoHighLevel account.',
       atmos: 'services',
       columns: 3,
       items: [
@@ -121,7 +124,7 @@ export const ghlSpecialist: PageContent = {
     {
       type: 'steps',
       eyebrow: 'Process',
-      title: 'How I approach a GHL build.',
+      title: 'How a GoHighLevel project runs: discover, build, test and document.',
       atmos: 'process',
       layout: 'row',
       items: [
@@ -154,13 +157,13 @@ export const ghlSpecialist: PageContent = {
     {
       type: 'links',
       eyebrow: 'Related services',
-      title: 'Build the right part of your GHL system.',
+      title: 'Related GoHighLevel services.',
       atmos: 'services',
       items: [
-        { label: 'GHL CRM Setup', href: links.ghlCrmSetup },
-        { label: 'GHL Workflow Automation', href: links.ghlWorkflowAutomation },
-        { label: 'n8n + GHL Integration', href: links.n8nGhlIntegration },
-        { label: 'GHL Systems Audit', href: links.ghlSystemsAudit },
+        { label: 'GoHighLevel CRM setup', href: links.ghlCrmSetup },
+        { label: 'GoHighLevel workflow automation', href: links.ghlWorkflowAutomation },
+        { label: 'n8n + GoHighLevel integration', href: links.n8nGhlIntegration },
+        { label: 'GoHighLevel CRM audit and cleanup plan', href: links.ghlSystemsAudit },
         { label: 'Free tool: Invoice Generator', href: links.toolInvoice },
       ],
     },
