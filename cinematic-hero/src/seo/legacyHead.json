@@ -133,8 +133,8 @@
                 "@type": "Offer",
                 "itemOffered": {
                   "@type": "Service",
-                  "name": "GoHighLevel CRM Setup",
-                  "serviceType": "GoHighLevel CRM Setup",
+                  "name": "GoHighLevel CRM Setup & Configuration",
+                  "serviceType": "CRM Setup and Configuration",
                   "url": "https://velonieautomation.com/ghl-crm-setup/",
                   "provider": {
                     "@id": "https://velonieautomation.com/#person"
@@ -149,8 +149,8 @@
                 "@type": "Offer",
                 "itemOffered": {
                   "@type": "Service",
-                  "name": "GoHighLevel Systems Audit",
-                  "serviceType": "GoHighLevel Systems Audit",
+                  "name": "GoHighLevel CRM Audit & Account Cleanup",
+                  "serviceType": "GoHighLevel CRM Audit",
                   "url": "https://velonieautomation.com/ghl-systems-audit/",
                   "provider": {
                     "@id": "https://velonieautomation.com/#person"
@@ -165,8 +165,8 @@
                 "@type": "Offer",
                 "itemOffered": {
                   "@type": "Service",
-                  "name": "CRM Automation",
-                  "serviceType": "CRM Automation",
+                  "name": "GoHighLevel Automation Specialist",
+                  "serviceType": "GoHighLevel CRM Automation",
                   "url": "https://velonieautomation.com/go-highlevel-automation-specialist/",
                   "provider": {
                     "@id": "https://velonieautomation.com/#person"
@@ -181,8 +181,8 @@
                 "@type": "Offer",
                 "itemOffered": {
                   "@type": "Service",
-                  "name": "Lead Follow-Up Automation",
-                  "serviceType": "Lead Follow-Up Automation",
+                  "name": "GoHighLevel Workflow Automation",
+                  "serviceType": "CRM Workflow Automation",
                   "url": "https://velonieautomation.com/ghl-workflow-automation/",
                   "provider": {
                     "@id": "https://velonieautomation.com/#person"
@@ -197,24 +197,8 @@
                 "@type": "Offer",
                 "itemOffered": {
                   "@type": "Service",
-                  "name": "Booking Workflow Automation",
-                  "serviceType": "Booking Workflow Automation",
-                  "url": "https://velonieautomation.com/ghl-workflow-automation/",
-                  "provider": {
-                    "@id": "https://velonieautomation.com/#person"
-                  },
-                  "areaServed": {
-                    "@type": "Country",
-                    "name": "United States"
-                  }
-                }
-              },
-              {
-                "@type": "Offer",
-                "itemOffered": {
-                  "@type": "Service",
-                  "name": "n8n Integration",
-                  "serviceType": "n8n Integration",
+                  "name": "n8n and GoHighLevel Integration",
+                  "serviceType": "CRM and Workflow Integration",
                   "url": "https://velonieautomation.com/n8n-go-highlevel-integration/",
                   "provider": {
                     "@id": "https://velonieautomation.com/#person"
@@ -229,8 +213,9 @@
                 "@type": "Offer",
                 "itemOffered": {
                   "@type": "Service",
-                  "name": "Website & Funnel Design",
-                  "serviceType": "Website & Funnel Design",
+                  "name": "Website Development",
+                  "serviceType": "Website Development",
+                  "url": "https://velonieautomation.com/website-development/",
                   "provider": {
                     "@id": "https://velonieautomation.com/#person"
                   },
@@ -295,7 +280,7 @@
                 "name": "Do I need a GoHighLevel account before we start?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "No. On the call I'll tell you whether GHL is the right tool for your situation; if it is, I'll walk you through getting the account and take it from there."
+                  "text": "No. If you don't have one, I'll tell you on the call whether GHL is even the right tool for your situation. If it is, I'll walk you through getting the account and take it from there."
                 }
               },
               {
@@ -303,7 +288,7 @@
                 "name": "My GHL is half-built and half-working. Do you fix or rebuild?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Usually fix. The Systems Audit maps what's there, finds where leads and follow-ups leak, and ranks fixes by business impact. Rebuilds only happen when the underlying logic can't be trusted."
+                  "text": "I prefer to inspect the current setup first. If a workflow can be repaired safely, I keep it. If duplicated triggers or hidden dependencies make it unreliable, I explain the rebuild options before changing anything."
                 }
               },
               {
@@ -311,31 +296,31 @@
                 "name": "How do you price?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Fixed scope for audits and builds, quoted in writing after the systems call. Ongoing management is a flat monthly rate."
+                  "text": "Fixed scope for audits and builds, quoted in writing after the systems call once I've seen your account and workflow. Ongoing management is a flat monthly rate. You won't get an hourly bill that grows."
                 }
               },
               {
                 "@type": "Question",
-                "name": "What time zone are you in?",
+                "name": "What time zone are you in, and will we overlap?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Philippines (GMT+8). Calls are scheduled around the client's calendar; day-to-day progress is shared in written updates."
+                  "text": "I work from the Philippines (GMT+8) and coordinate call times with clients in other regions. I also share written progress notes between meetings."
                 }
               },
               {
                 "@type": "Question",
-                "name": "What happens after handover?",
+                "name": "What happens after handover? Do you keep access?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "You receive SOPs, annotated workflows, and a recorded walkthrough. Account access stays with you; nothing depends on me staying in the loop."
+                  "text": "The handover includes operating notes and walkthroughs based on the scope. Your account remains yours. Access can be reduced or removed after the work is complete, unless ongoing support is agreed."
                 }
               },
               {
                 "@type": "Question",
-                "name": "What do I get on the free systems call?",
+                "name": "What do I actually get on the free call?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "A 20-minute review of your current lead flow and a written next-step plan, whether or not we work together."
+                  "text": "We review where your leads come from, how they are assigned and what happens before booking. I follow up with the practical next steps discussed on the call."
                 }
               }
             ]
@@ -407,7 +392,7 @@
           "jobTitle": "GoHighLevel CRM & AI Automation Specialist",
           "url": "https://velonieautomation.com/",
           "sameAs": [
-            "https://www.linkedin.com/in/velonie-baluarte/",
+            "https://www.linkedin.com/in/velonie-baluarte",
             "https://github.com/velonieb-droid"
           ],
           "knowsAbout": [
@@ -564,6 +549,24 @@
             "duration": "PT1M12S",
             "uploadDate": "2026-11-04T21:48:33Z",
             "isAccessibleForFree": true
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://velonieautomation.com/go-highlevel-automation-specialist/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://velonieautomation.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "GoHighLevel CRM & Automation Specialist",
+                "item": "https://velonieautomation.com/go-highlevel-automation-specialist/"
+              }
+            ]
           }
         ]
       }
@@ -691,6 +694,24 @@
                   "@type": "Answer",
                   "text": "Core routing and operational automation can be included. Larger nurture, booking, and multi-branch workflows are scoped under GHL workflow automation."
                 }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://velonieautomation.com/ghl-crm-setup/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://velonieautomation.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "GoHighLevel CRM Setup",
+                "item": "https://velonieautomation.com/ghl-crm-setup/"
               }
             ]
           }
@@ -822,6 +843,24 @@
                 }
               }
             ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://velonieautomation.com/ghl-workflow-automation/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://velonieautomation.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "GoHighLevel Workflow Automation",
+                "item": "https://velonieautomation.com/ghl-workflow-automation/"
+              }
+            ]
           }
         ]
       }
@@ -949,6 +988,24 @@
                   "@type": "Answer",
                   "text": "Yes. Professional delivery includes workflow logic, credentials and dependency notes, error paths, test scenarios, and handover guidance."
                 }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://velonieautomation.com/n8n-go-highlevel-integration/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://velonieautomation.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "n8n + GoHighLevel Integration",
+                "item": "https://velonieautomation.com/n8n-go-highlevel-integration/"
               }
             ]
           }
@@ -1080,6 +1137,24 @@
                 }
               }
             ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://velonieautomation.com/ghl-systems-audit/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://velonieautomation.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "GoHighLevel Systems Audit",
+                "item": "https://velonieautomation.com/ghl-systems-audit/"
+              }
+            ]
           }
         ]
       }
@@ -1141,7 +1216,7 @@
           {
             "@type": "Article",
             "@id": "https://velonieautomation.com/case-study-systems-audit.html#article",
-            "headline": "A CRM cleanup request led to findings in  account access, booking and lead-source tracking.",
+            "headline": "A CRM cleanup request led to findings in account access, booking and lead-source tracking.",
             "description": "A GHL and website audit found undocumented administrator access, a booking error and a 46% missed-call rate. Findings were ranked by risk.",
             "author": {
               "@type": "Person",
@@ -1231,7 +1306,7 @@
           {
             "@type": "Article",
             "@id": "https://velonieautomation.com/case-study-automation-build.html#article",
-            "headline": "Connected a nonprofit's content queue to  image generation, branding and Facebook publishing.",
+            "headline": "Connected a nonprofit's content queue to image generation, branding and Facebook publishing.",
             "description": "Full GHL buildout plus an n8n + FastAPI + OpenAI content pipeline that posts, brands, and publishes to Facebook with zero manual steps.",
             "author": {
               "@type": "Person",
